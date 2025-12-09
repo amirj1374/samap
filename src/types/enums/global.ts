@@ -171,7 +171,7 @@ export type CreditContractType = (typeof CreditContractTypeEnum)[keyof typeof Cr
 
 export const CreditContractTypeOptions = [
   { title: 'داخلی دیداری', value: CreditContractTypeEnum.SIGHT_PAYMENT },
-  { title: 'دیداری وارداتی', value: CreditContractTypeEnum.SIGHT_PAYMENT_EXPORT },
+  { title: 'وارداتی دیداری', value: CreditContractTypeEnum.SIGHT_PAYMENT_EXPORT },
   { title: 'داخلی مدت دار', value: CreditContractTypeEnum.DEFERRED_PAYMENT },
   { title: 'وارداتی مدت دار', value: CreditContractTypeEnum.DEFERRED_PAYMENT_EXPORT },
 ];
