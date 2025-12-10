@@ -21,7 +21,7 @@ export interface CustomButtonAction {
 }
 
 export interface ActionOptions {
-  actions?: ('create' | 'edit' | 'delete' | 'view')[];
+  actions?: ('create' | 'edit' | 'delete' | 'view' | 'filter')[];
   routes?: Record<string, string>;
   downloadLink?: Record<string, string>;
   customActions?: CustomAction[];

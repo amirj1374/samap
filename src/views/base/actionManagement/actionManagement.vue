@@ -8,7 +8,7 @@
         :auto-fetch="true"
         :show-pagination="true"
         :height="550"
-        :actions="['create', 'edit', 'delete']"
+        :actions="['create', 'edit', 'delete', 'filter']"
         :form-component="CreateActionManagement"
         :filter-component="FilterActionManagment"
         :show-refresh-button="true"

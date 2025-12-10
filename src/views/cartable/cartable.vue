@@ -8,7 +8,7 @@ import Sign from '@/components/sections/cartable/sign/Sign.vue';
 import SignList from '@/components/sections/cartable/signList/SignList.vue';
 import UploadList from '@/components/sections/cartable/uploadList/uploadList.vue';
 //kit
-import { CustomDataTable,BaseBreadcrumb } from '@amirjalili1374/ui-kit';
+import { CustomDataTable, BaseBreadcrumb } from '@amirjalili1374/ui-kit';
 import { api } from '@/services/api';
 import { usePermissionsStore } from '@/stores/permissions';
 import { CartableStatusTypeOptions, CustomerTypeOptions } from '@/types/enums/global';
@@ -76,21 +76,20 @@ const header = ref([
     key: 'customerName',
     sortable: true,
     editable: true,
-    width: 200,
-
+    width: 200
   },
   {
     title: 'کد مشتری',
     key: 'customerCode',
     sortable: true,
     editable: true,
-    width: 150,
+    width: 150
   },
   {
     title: 'گروه مشتری',
     key: 'customerGroup',
     sortable: true,
-    width: 200,
+    width: 200
   },
   {
     title: 'نوع مشتری',
@@ -104,7 +103,7 @@ const header = ref([
     title: 'شعبه ثبت کننده درخواست',
     key: 'branchName',
     sortable: true,
-    editable: true,
+    editable: true
   },
   {
     title: 'کد شعبه ثبت کننده درخواست',
@@ -188,7 +187,7 @@ const customActions = computed(() => [
         onSuccess: handleReferenceSuccess
       }),
     condition: (item: any) => {
-      return permissionsStore.hasMenuPermission('uploadExpertReport') && item.status === 'IN_PROGRESS'
+      return permissionsStore.hasMenuPermission('uploadExpertReport') && item.status === 'IN_PROGRESS';
     }
   },
   {
@@ -227,7 +226,7 @@ const getDynamicRoutes = (item: any) => {
 };
 function getCustomButtons(cartable: any) {
   const buttons = [];
-  if (permissionsStore.hasMenuPermission('regenerate1016')&& cartable.status === 'IN_PROGRESS') {
+  if (permissionsStore.hasMenuPermission('regenerate1016') && cartable.status === 'IN_PROGRESS') {
     buttons.push({
       label: '🔄 بروزرسانی فرم 1016',
       color: 'white',
@@ -246,7 +245,7 @@ function getCustomButtons(cartable: any) {
     });
   }
 
-  if (permissionsStore.hasMenuPermission('regenerateRegionApproval')&& cartable.status === 'IN_PROGRESS') {
+  if (permissionsStore.hasMenuPermission('regenerateRegionApproval') && cartable.status === 'IN_PROGRESS') {
     buttons.push({
       label: '🔄 بروزرسانی پیش مصوبه منطقه',
       color: 'white',
@@ -284,7 +283,7 @@ function getCustomButtons(cartable: any) {
     });
   }
 
-  if (permissionsStore.hasMenuPermission('regenerateDirective')&& cartable.status === 'IN_PROGRESS') {
+  if (permissionsStore.hasMenuPermission('regenerateDirective') && cartable.status === 'IN_PROGRESS') {
     buttons.push({
       label: '🔄 بروزرسانی گزارش ابلاغیه',
       color: 'white',
@@ -325,6 +324,7 @@ function getCustomButtons(cartable: any) {
       :bulkMode="true"
       :custom-actions="customActions"
       :routes="getDynamicRoutes"
+      :actions="['filter']"
     />
   </div>
 

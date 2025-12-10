@@ -12,6 +12,7 @@
       :routes="routes"
       :filter-component="ApprovalEdit"
       :custom-buttons-fn="getCustomButtons"
+      :actions="['filter']"
     />
   </div>
   <!-- Success/Error Messages -->
@@ -40,7 +41,7 @@
 
 <script lang="ts" setup>
 import ApprovalEdit from '@/components/sections/approval/approvalEdit/approvalEdit.vue';
-import { CustomDataTable,BaseBreadcrumb } from '@amirjalili1374/ui-kit';
+import { CustomDataTable, BaseBreadcrumb } from '@amirjalili1374/ui-kit';
 import { useRouteGuard } from '@/composables/useRouteGuard';
 import { api } from '@/services/api';
 import type { ApprovalRequest } from '@/types/approval/approvalType';
@@ -87,23 +88,21 @@ const confirmDelete = async () => {
 
   try {
     console.log('Deleting approval request:', selectedApproval.value.id);
-    
+
     const res = await api.approval.deleteApprovalRequest(selectedApproval.value.id);
-    
+
     if (res.status === 200) {
       // Show success message
       snackbarMessage.value = 'درخواست با موفقیت حذف شد';
       snackbarColor.value = 'success';
       showSnackbar.value = true;
-      
+
       // Refresh the data table to reflect the changes
       if (dataTableRef.value) {
         dataTableRef.value.fetchData();
       }
-      
     }
   } catch (error) {
-
     // Show error message
     snackbarMessage.value = 'خطا در حذف درخواست. لطفاً دوباره تلاش کنید';
     snackbarColor.value = 'error';
