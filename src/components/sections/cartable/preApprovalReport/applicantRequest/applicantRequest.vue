@@ -29,7 +29,7 @@
 import { ref, onMounted } from 'vue';
 import { api } from '@/services/api';
 import type { ApplicantRequestDTO } from '@/types/preApproval/preApprovalTypes';
-import ShamsiDatePicker from '@/components/shared/ShamsiDatePicker.vue';
+import { ShamsiDatePicker } from '@amirjalili1374/ui-kit';
 
 const props = defineProps<{
   cartableId: string;
@@ -78,7 +78,7 @@ const submitData = async () => {
   try {
     // Use local form data for submission
     const payload = {
-      ...form.value,
+      ...form.value
     } as unknown as ApplicantRequestDTO;
 
     // Call saveCreditApproval API

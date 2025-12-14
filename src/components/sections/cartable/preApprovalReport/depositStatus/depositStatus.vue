@@ -11,7 +11,7 @@
   </div>
 </template>
 <script lang="ts" setup>
-import CustomDataTable from '@/components/shared/CustomDataTable.vue';
+import { CustomDataTable } from '@amirjalili1374/ui-kit';
 
 const props = defineProps({
   loanRequestId: {
@@ -30,7 +30,7 @@ const props = defineProps({
     type: Number,
     required: true
   }
-})
+});
 
 const headers = [
   {
@@ -62,7 +62,7 @@ const headers = [
     title: 'میانگین موجودی شش ماه گذشته',
     key: 'finalBalance',
     sortable: true,
-    width: 500,
+    width: 500
   },
   {
     title: 'مبلغ گردش بدهکار',
@@ -101,12 +101,12 @@ const submitData = async () => {
   try {
     // Add your validation and submission logic here
     console.log('Submitting deposit status data for loan request:', props.loanRequestId);
-    
+
     // Example: Validate data before proceeding
     // if (!someRequiredData) {
     //   throw new Error('اطلاعات الزامی وارد نشده است');
     // }
-    
+
     return Promise.resolve();
   } catch (error) {
     return Promise.reject(error);

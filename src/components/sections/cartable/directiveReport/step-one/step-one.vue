@@ -1,58 +1,48 @@
 <template>
   <div class="approval-section">
-        <v-form ref="formRef" @submit.prevent="submitForm">
-          <v-row>
-            <v-col cols="12">
-              <v-textarea
-                v-model="formData.templateBody"
-                label="متن پیشنهاد اعتباری"
-                placeholder="متن پیشنهاد اعتباری را وارد کنید..."
-                variant="outlined"
-                :rows="8"
-                :maxlength="2000"
-                counter
-                :rules="[required]"
-                auto-grow
-              />
-            </v-col>
-            
-            <v-col cols="12">
-              <DescriptionInput
-                v-model="formData.conditions"
-                label="سایر شرایط و ملاحظات پیشنهاد اعتباری"
-                placeholder="سایر شرایط و ملاحظات را وارد کنید..."
-                variant="outlined"
-                :start-number="1"
-                :rows="6"
-                :maxlength="1500"
-                counter
-                :rules="[required]"
-                auto-grow
-              />
-            </v-col>
-          </v-row>
-        </v-form>
-    
+    <v-form ref="formRef" @submit.prevent="submitForm">
+      <v-row>
+        <v-col cols="12">
+          <v-textarea
+            v-model="formData.templateBody"
+            label="متن پیشنهاد اعتباری"
+            placeholder="متن پیشنهاد اعتباری را وارد کنید..."
+            variant="outlined"
+            :rows="8"
+            :maxlength="2000"
+            counter
+            :rules="[required]"
+            auto-grow
+          />
+        </v-col>
+
+        <v-col cols="12">
+          <DescriptionInput
+            v-model="formData.conditions"
+            label="سایر شرایط و ملاحظات پیشنهاد اعتباری"
+            placeholder="سایر شرایط و ملاحظات را وارد کنید..."
+            variant="outlined"
+            :start-number="1"
+            :rows="6"
+            :maxlength="1500"
+            counter
+            :rules="[required]"
+            auto-grow
+          />
+        </v-col>
+      </v-row>
+    </v-form>
+
     <!-- Success Snackbar -->
-    <v-snackbar
-      v-model="showSuccess"
-      color="success"
-      timeout="3000"
-      location="top"
-    >
+    <v-snackbar v-model="showSuccess" color="success" timeout="3000" location="top">
       <div class="d-flex align-center">
         <v-icon class="me-2" :icon="icons.checkCircle"></v-icon>
         {{ successMessage }}
       </div>
     </v-snackbar>
-    
+
     <!-- Error Snackbar -->
-    <v-snackbar
-      v-model="showError"
-      color="error"
-      timeout="5000"
-      location="top"
-    >
+    <v-snackbar v-model="showError" color="error" timeout="5000" location="top">
       <div class="d-flex align-center">
         <v-icon class="me-2" :icon="icons.alertCircle"></v-icon>
         {{ errorMessage }}
@@ -64,7 +54,7 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue';
 import { api } from '@/services/api';
-import DescriptionInput from '@/components/shared/DescriptionInput.vue';
+import { DescriptionInput } from '@amirjalili1374/ui-kit';
 import { icons } from '@/plugins/mdi-icon';
 
 interface Props {
@@ -105,11 +95,11 @@ const errorMessage = ref('');
 // Fetch existing data
 const fetchData = async () => {
   if (!props.cartableId) return;
-  
+
   try {
     loading.value = true;
     const response = await api.cartable.getCreditSuggestion(String(props.cartableId));
-    
+
     if (response.status === 200 && response.data) {
       formData.value = {
         templateBody: response.data.templateBody || '',
@@ -127,22 +117,22 @@ const fetchData = async () => {
 // Submit form
 const submitForm = async () => {
   const { valid } = await formRef.value?.validate();
-  
+
   if (!valid) {
     return;
   }
-  
+
   try {
     loading.value = true;
-    
+
     const payload = {
       cartableId: props.cartableId,
       templateBody: formData.value.templateBody,
       conditions: formData.value.conditions
     };
-    
+
     const response = await api.cartable.submitCreditSuggestion(String(props.cartableId), payload);
-    
+
     if (response.status === 200) {
       successMessage.value = 'پیشنهاد اعتباری با موفقیت ذخیره شد';
       showSuccess.value = true;
@@ -168,30 +158,30 @@ onMounted(() => {
 // Expose submitData method for parent component to call
 const submitData = async () => {
   console.log('submitData called with cartableId:', props.cartableId);
-  
+
   if (!props.cartableId) {
     throw new Error('شناسه کارتابل یافت نشد');
   }
-  
+
   const { valid } = await formRef.value?.validate();
-  
+
   if (!valid) {
     throw new Error('لطفاً خطاهای فرم را برطرف کنید');
   }
-  
+
   try {
     const payload = {
       cartableId: props.cartableId,
       templateBody: formData.value.templateBody,
       conditions: formData.value.conditions
     };
-    
+
     console.log('Submitting payload:', payload);
-    
+
     const response = await api.cartable.submitCreditSuggestion(String(props.cartableId), payload);
-    
+
     console.log('API response:', response);
-    
+
     if (response.status === 200) {
       console.log('Credit suggestion submitted successfully');
       // Don't show success message or close dialog when called from parent

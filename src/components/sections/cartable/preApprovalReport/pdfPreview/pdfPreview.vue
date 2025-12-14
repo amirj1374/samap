@@ -1,6 +1,5 @@
 <template>
   <div class="pdf-preview">
-    
     <!-- PDF Viewer -->
     <PdfViewer
       v-if="pdfUrl"
@@ -25,31 +24,13 @@
     />
     <!-- Action Buttons -->
     <div class="pdf-actions">
-      <v-btn
-        color="primary"
-        @click="generatePdf"
-        :loading="generating"
-        :disabled="!props.loanRequestId"
-      >
+      <v-btn color="primary" @click="generatePdf" :loading="generating" :disabled="!props.loanRequestId">
         {{ pdfUrl ? 'تولید مجدد گزارش PDF' : 'تولید گزارش PDF' }}
       </v-btn>
-      
-      <v-btn
-        color="secondary"
-        @click="downloadPdf"
-        :disabled="!pdfUrl"
-        :loading="downloading"
-      >
-        دانلود گزارش
-      </v-btn>
-      
-      <v-btn
-        color="success"
-        @click="printPdf"
-        :disabled="!pdfUrl"
-      >
-        چاپ گزارش
-      </v-btn>
+
+      <v-btn color="secondary" @click="downloadPdf" :disabled="!pdfUrl" :loading="downloading"> دانلود گزارش </v-btn>
+
+      <v-btn color="success" @click="printPdf" :disabled="!pdfUrl"> چاپ گزارش </v-btn>
     </div>
     <!-- Success Snackbar -->
     <v-snackbar v-model="showSuccess" color="success" timeout="3000" location="top">
@@ -63,7 +44,7 @@
 
 <script lang="ts" setup>
 import { ref, computed, onMounted } from 'vue';
-import PdfViewer from '@/components/shared/PdfViewer.vue';
+import { PdfViewer } from '@amirjalili1374/ui-kit';
 import { api } from '@/services/api';
 import { useRouter } from 'vue-router';
 import { icons } from '@/plugins/mdi-icon';
@@ -95,11 +76,10 @@ const pdfUrl = ref<string>('');
 const pdfTitle = ref<string>('گزارش پیش مصوبه');
 const generating = ref(false);
 const downloading = ref(false);
-const debugMode = ref(false);// Router instance
+const debugMode = ref(false); // Router instance
 const showSuccess = ref(false);
 const successMessage = ref('');
 const router = useRouter();
-
 
 // Computed properties
 const downloadFileName = computed(() => {
@@ -112,20 +92,20 @@ const generatePdf = async () => {
     console.error('Cartable ID is required');
     return;
   }
-  
+
   generating.value = true;
-  
+
   try {
     console.log('Generating PDF for cartable ID:', props.cartableId);
     console.log('Loan Request ID:', props.loanRequestId);
-    
+
     // Call API to generate PDF report
     const response = await api.cartable.getCreditApprovalReport(props.cartableId);
-    
+
     console.log('API Response:', response);
     console.log('Response data type:', typeof response.data);
     console.log('Response data:', response.data);
-    
+
     if (response.status === 200 && response.data) {
       // Check if the response is already a blob or base64 data
       if (response.data instanceof Blob) {
@@ -169,7 +149,7 @@ const generatePdf = async () => {
         console.log('Response data keys:', Object.keys(response.data));
         throw new Error('PDF data not found in response. Please check the API response format.');
       }
-      
+
       pdfTitle.value = `گزارش پیش مصوبه - ${props.cartableId}`;
       console.log('PDF generated successfully:', pdfUrl.value);
     } else {
@@ -244,7 +224,7 @@ const createSamplePdf = () => {
       297
       %%EOF
     `;
-    
+
     const blob = new Blob([pdfContent], { type: 'application/pdf' });
     pdfUrl.value = URL.createObjectURL(blob);
     pdfTitle.value = `گزارش نمونه - ${props.cartableId}`;
@@ -256,21 +236,21 @@ const createSamplePdf = () => {
 
 const downloadPdf = async () => {
   if (!pdfUrl.value) return;
-  
+
   downloading.value = true;
-  
+
   try {
     const response = await fetch(pdfUrl.value);
     const blob = await response.blob();
     const url = window.URL.createObjectURL(blob);
-    
+
     const link = document.createElement('a');
     link.href = url;
     link.download = downloadFileName.value;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-    
+
     window.URL.revokeObjectURL(url);
     console.log('PDF downloaded successfully');
   } catch (error) {
@@ -282,7 +262,7 @@ const downloadPdf = async () => {
 
 const printPdf = () => {
   if (!pdfUrl.value) return;
-  
+
   const printWindow = window.open(pdfUrl.value, '_blank');
   if (printWindow) {
     printWindow.onload = () => {
@@ -339,7 +319,7 @@ const submitData = async () => {
 // Lifecycle
 onMounted(() => {
   console.log('PdfPreview component mounted with props:', props);
-  
+
   // Auto-generate PDF when component mounts if we have the required data
   if (props.loanRequestId && props.cartableId) {
     console.log('Auto-generating PDF on mount...');

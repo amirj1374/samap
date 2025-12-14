@@ -13,12 +13,7 @@
     <v-divider />
     <v-row class="mt-2">
       <v-col cols="12" md="4">
-        <v-text-field
-          label="شرح مصوبات اخیر"
-          v-model="formData.recentApprovalsDesc"
-          variant="outlined"
-          density="comfortable"
-        />
+        <v-text-field label="شرح مصوبات اخیر" v-model="formData.recentApprovalsDesc" variant="outlined" density="comfortable" />
       </v-col>
       <v-col cols="12" md="4">
         <v-text-field
@@ -29,18 +24,13 @@
         />
       </v-col>
       <v-col cols="12" md="4">
-        <v-text-field
-          label="ظرفیت سنجی اعتباری"
-          v-model="formData.creditEstimation"
-          variant="outlined"
-          density="comfortable"
-        />
+        <v-text-field label="ظرفیت سنجی اعتباری" v-model="formData.creditEstimation" variant="outlined" density="comfortable" />
       </v-col>
     </v-row>
   </div>
 </template>
 <script lang="ts" setup>
-import CustomDataTable from '@/components/shared/CustomDataTable.vue';
+import { CustomDataTable } from '@amirjalili1374/ui-kit';
 import FilterRecentApproval from '@/components/sections/cartable/preApprovalReport/recentApproval/FilterRecentApproval.vue';
 import { onMounted, reactive } from 'vue';
 import { api } from '@/services/api';
@@ -53,12 +43,12 @@ onMounted(async () => {
     formData.remainDebtParsian = response.data.remainDebtParsian;
     formData.creditEstimation = response.data.creditEstimation;
   }
-})
+});
 
 const formData = reactive({
   recentApprovalsDesc: '',
   remainDebtParsian: '',
-  creditEstimation: '',
+  creditEstimation: ''
 });
 const props = defineProps({
   loanRequestId: {
@@ -77,7 +67,7 @@ const props = defineProps({
     type: Number,
     required: true
   }
-})
+});
 
 const headers = [
   {
@@ -118,7 +108,7 @@ const headers = [
     title: 'مانده فعال',
     key: 'activeRemainAmount',
     sortable: true,
-    width: 200,
+    width: 200
   },
   {
     title: 'ضمانت نامه / سپرده',
@@ -143,7 +133,7 @@ const headers = [
     key: 'promissoryNoteAmount',
     sortable: true,
     width: 250
-  },
+  }
 ];
 
 // Submit data method for stepper
@@ -161,7 +151,6 @@ const submitData = async () => {
     // if (!someRequiredData) {
     //   throw new Error('اطلاعات الزامی وارد نشده است');
     // }
-    
   } catch (error) {
     return Promise.reject(error);
   }

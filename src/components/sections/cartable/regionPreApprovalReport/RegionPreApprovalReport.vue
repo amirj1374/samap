@@ -1,23 +1,11 @@
 <template>
   <BaseBreadcrumb :title="page.title" :breadcrumbs="breadcrumbs"></BaseBreadcrumb>
-  <AppStepper
-    v-model="stepper"
-    :steps="steps"
-    :step-props="stepProps"
-    contentMinHeight="60vh"
-    ref="stepperRef"
-  />
+  <AppStepper v-model="stepper" :steps="steps" :step-props="stepProps" contentMinHeight="60vh" ref="stepperRef" />
 
   <div class="actions">
-    <v-btn v-if="stepper < totalSteps" color="secondary" @click="nextStep" :loading="submitting">
-      مرحله بعد
-    </v-btn>
-    <v-btn v-else color="secondary" @click="handleSubmit" :loading="submitting">
-      ثبت گزارش
-    </v-btn>
-    <v-btn @click="prevStep" :disabled="stepper === 1">
-      مرحله قبلی
-    </v-btn>
+    <v-btn v-if="stepper < totalSteps" color="secondary" @click="nextStep" :loading="submitting"> مرحله بعد </v-btn>
+    <v-btn v-else color="secondary" @click="handleSubmit" :loading="submitting"> ثبت گزارش </v-btn>
+    <v-btn @click="prevStep" :disabled="stepper === 1"> مرحله قبلی </v-btn>
   </div>
 
   <v-snackbar v-model="showError" color="error" timeout="2500">
@@ -26,11 +14,9 @@
 </template>
 
 <script lang="ts" setup>
-import { ref, computed, defineAsyncComponent, onMounted } from 'vue';
+import { ref, computed, defineAsyncComponent } from 'vue';
 import { useRoute } from 'vue-router';
-import { api } from '@/services/api';
-import AppStepper from '@/components/common/AppStepper.vue';
-import BaseBreadcrumb from '@/components/shared/BaseBreadcrumb.vue';
+import { AppStepper, BaseBreadcrumb } from '@amirjalili1374/ui-kit';
 
 const { id } = useRoute().params;
 const stepper = ref(1);
@@ -109,7 +95,6 @@ const handleSubmit = async () => {
 
     // You can navigate back to cartable or show success message
     // await router.push('/cartable');
-
   } catch (err) {
     error.value = typeof err === 'string' ? err : 'خطا در ثبت گزارش';
     showError.value = true;
@@ -132,7 +117,6 @@ const breadcrumbs = ref([
 ]);
 
 const page = ref({ title: 'گزارش پیش مصوبه منطقه' });
-
 </script>
 
 <style scoped>

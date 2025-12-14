@@ -2,7 +2,13 @@
   <div class="approval-section">
     <div class="section-header">
       <h4 class="section-title">ضمانت نامه</h4>
-      <v-btn color="secondary" @click="openDialog" :disabled="loading || guarantee.length >= 1 || approvalStore.loanRequestStatus === 'CORRECT_FROM_REGION'"> افزودن ضمانت نامه</v-btn>    
+      <v-btn
+        color="secondary"
+        @click="openDialog"
+        :disabled="loading || guarantee.length >= 1 || approvalStore.loanRequestStatus === 'CORRECT_FROM_REGION'"
+      >
+        افزودن ضمانت نامه</v-btn
+      >
     </div>
 
     <v-data-table-virtual
@@ -16,13 +22,13 @@
       class="approval-table elevation-1"
     >
       <template #item.approvalType="{ item }">
-        {{ ApprovalTypeOptions.find(opt => opt.value === item.approvalType)?.title || '-' }}
+        {{ ApprovalTypeOptions.find((opt) => opt.value === item.approvalType)?.title || '-' }}
       </template>
       <template #item.currency="{ item }">
-        {{ baseStore.currency.find(cur => cur.code === item.currency)?.description || '-' }}
+        {{ baseStore.currency.find((cur) => cur.code === item.currency)?.description || '-' }}
       </template>
       <template #item.repaymentType="{ item }">
-        {{ RepaymentTypeOptions.find(opt => opt.value === (item as any).repaymentType)?.title || '-' }}
+        {{ RepaymentTypeOptions.find((opt) => opt.value === (item as any).repaymentType)?.title || '-' }}
       </template>
       <template #item.amount="{ item }">
         {{ formatNumberWithCommas(item.amount) }}
@@ -32,7 +38,12 @@
           <v-btn size="small" variant="text" @click="editItem(item)" :disabled="approvalStore.loanRequestStatus === 'CORRECT_FROM_REGION'">
             <IconPencil color="blue" size="20" />
           </v-btn>
-          <v-btn size="small" variant="text" @click="deleteItem(item)" :disabled="approvalStore.loanRequestStatus === 'CORRECT_FROM_REGION'">
+          <v-btn
+            size="small"
+            variant="text"
+            @click="deleteItem(item)"
+            :disabled="approvalStore.loanRequestStatus === 'CORRECT_FROM_REGION'"
+          >
             <IconTrash color="red" size="20" />
           </v-btn>
         </div>
@@ -44,7 +55,13 @@
         <v-card-title class="d-flex align-center py-5 px-5">
           <span class="text-h3">{{ isEditing ? 'ویرایش ضمانت نامه' : 'افزودن ضمانت نامه' }}</span>
           <v-spacer></v-spacer>
-          <v-btn icon size="small" variant="text" @click="closeDialog" :disabled="approvalStore.loanRequestStatus === 'CORRECT_FROM_REGION'">
+          <v-btn
+            icon
+            size="small"
+            variant="text"
+            @click="closeDialog"
+            :disabled="approvalStore.loanRequestStatus === 'CORRECT_FROM_REGION'"
+          >
             <IconX color="red" size="20" />
           </v-btn>
         </v-card-title>
@@ -80,7 +97,7 @@
                   variant="outlined"
                   density="comfortable"
                   hide-details="auto"
-                   :suffix="dynamicSuffix"
+                  :suffix="dynamicSuffix"
                 />
               </v-col>
             </v-row>
@@ -135,14 +152,7 @@
             </v-row>
             <v-row>
               <v-col cols="12">
-                <v-btn
-                  color="primary"
-                  variant="tonal"
-                  @click="showCollateralInputDialog = true"
-                  class="mb-4"
-                >
-                  افزودن وثیقه
-                </v-btn>
+                <v-btn color="primary" variant="tonal" @click="showCollateralInputDialog = true" class="mb-4"> افزودن وثیقه </v-btn>
               </v-col>
             </v-row>
             <v-data-table-virtual
@@ -163,23 +173,14 @@
               <template v-slot:item.amount="{ item }">
                 {{ formatNumberWithCommas(item.amount) }}
               </template>
-              <template v-slot:item.percent="{ item }">
-                {{ item.percent }}%
-              </template>
+              <template v-slot:item.percent="{ item }"> {{ item.percent }}% </template>
               <template v-slot:item.equivalentValue="{ item }">
                 {{ item.equivalentValue.toLocaleString() }}
               </template>
               <template v-slot:item.actions="{ index }">
                 <v-tooltip location="top" text="حذف وثیقه">
                   <template v-slot:activator="{ props: tooltipProps }">
-                    <v-btn
-                      icon
-                      variant="text"
-                      size="small"
-                      color="error"
-                      v-bind="tooltipProps"
-                      @click="removeCollateralItem(index)"
-                    >
+                    <v-btn icon variant="text" size="small" color="error" v-bind="tooltipProps" @click="removeCollateralItem(index)">
                       ❌
                     </v-btn>
                   </template>
@@ -189,7 +190,7 @@
           </v-form>
         </v-card-text>
         <v-card-actions>
-          <div style="display: flex; justify-content: space-evenly; width: 100%;">
+          <div style="display: flex; justify-content: space-evenly; width: 100%">
             <v-btn color="primary" @click="saveGuarantee" :loading="loading" :disabled="!isDirty">
               {{ 'ذخیره' }}
             </v-btn>
@@ -200,37 +201,17 @@
     </v-dialog>
 
     <!-- CollateralInputDialog component -->
-    <CollateralInputDialog
-      v-model="showCollateralInputDialog"
-      :collateral-options="baseStore.collateral"
-      @save="onCollateralDialogSave"
-    />
+    <CollateralInputDialog v-model="showCollateralInputDialog" :collateral-options="baseStore.collateral" @save="onCollateralDialogSave" />
 
     <!-- Confirmation Dialog -->
     <v-dialog v-model="showDeleteConfirm" max-width="400">
       <v-card>
-        <v-card-title class="text-h5">
-          حذف وثیقه
-        </v-card-title>
-        <v-card-text>
-          آیا از حذف این وثیقه اطمینان دارید؟
-        </v-card-text>
+        <v-card-title class="text-h5"> حذف وثیقه </v-card-title>
+        <v-card-text> آیا از حذف این وثیقه اطمینان دارید؟ </v-card-text>
         <v-card-actions>
           <v-spacer></v-spacer>
-          <v-btn
-            color="error"
-            variant="text"
-            @click="confirmDeleteCollateral"
-          >
-            حذف
-          </v-btn>
-          <v-btn
-            color="primary"
-            variant="text"
-            @click="cancelDeleteCollateral"
-          >
-            انصراف
-          </v-btn>
+          <v-btn color="error" variant="text" @click="confirmDeleteCollateral"> حذف </v-btn>
+          <v-btn color="primary" variant="text" @click="cancelDeleteCollateral"> انصراف </v-btn>
         </v-card-actions>
       </v-card>
     </v-dialog>
@@ -244,7 +225,7 @@
 
 <script setup lang="ts">
 import CollateralInputDialog from '@/components/approval/CollateralInputDialog.vue';
-import MoneyInput from '@/components/shared/MoneyInput.vue';
+import { MoneyInput } from '@amirjalili1374/ui-kit';
 import { ApprovalTypeOptions } from '@/constants/enums/approval';
 import { RepaymentTypeOptions } from '@/constants/enums/repaymentType';
 import { api } from '@/services/api';
@@ -268,14 +249,16 @@ const showDeleteConfirm = ref(false);
 const collateralToDelete = ref<number | null>(null);
 const error = ref('');
 const showError = ref(false);
-const selectedCollaterals = ref<Array<{
-  collateral: CollateralDto;
-  amount: number;
-  percent: number;
-}>>([]);
+const selectedCollaterals = ref<
+  Array<{
+    collateral: CollateralDto;
+    amount: number;
+    percent: number;
+  }>
+>([]);
 const collateralList = ref<CollateralDto[]>([]);
 const collateralTableItems = computed(() =>
-  selectedCollaterals.value.map(item => ({
+  selectedCollaterals.value.map((item) => ({
     ...item,
     equivalentValue: (item.amount * item.percent) / 100
   }))
@@ -299,7 +282,7 @@ const formData = reactive({
   day: '',
   durationDay: '',
   amount: 0,
-  collateral: true,
+  collateral: true
 });
 
 const initialFormData = ref({});
@@ -407,10 +390,10 @@ function editItem(item: Guarantee) {
   dialog.value = true;
 }
 
-  // Dynamic suffix based on currency code
-  const dynamicSuffix = computed(() => {
-    return formData.currency === 'IRR' ? ' میلیون ریال' : '';
-  });
+// Dynamic suffix based on currency code
+const dynamicSuffix = computed(() => {
+  return formData.currency === 'IRR' ? ' میلیون ریال' : '';
+});
 
 function saveGuarantee() {
   if (!isFormValid.value) return;
@@ -455,19 +438,23 @@ onMounted(() => {
 });
 
 // Watch for customer info changes to load existing data
-watch(() => approvalStore.customerInfo, (newCustomerInfo) => {
-  if (newCustomerInfo?.guarantee) {
-    if (Array.isArray(newCustomerInfo.guarantee)) {
-      guarantee.value = newCustomerInfo.guarantee;
-    } else if (!isObjectEmpty(newCustomerInfo.guarantee)) {
-      // Handle legacy single guarantee format
-      guarantee.value = [newCustomerInfo.guarantee];
+watch(
+  () => approvalStore.customerInfo,
+  (newCustomerInfo) => {
+    if (newCustomerInfo?.guarantee) {
+      if (Array.isArray(newCustomerInfo.guarantee)) {
+        guarantee.value = newCustomerInfo.guarantee;
+      } else if (!isObjectEmpty(newCustomerInfo.guarantee)) {
+        // Handle legacy single guarantee format
+        guarantee.value = [newCustomerInfo.guarantee];
+      }
+    } else {
+      // Don't reset guarantee when customer changes - preserve existing data
+      // guarantee.value = [];
     }
-  } else {
-    // Don't reset guarantee when customer changes - preserve existing data
-    // guarantee.value = [];
-  }
-}, { immediate: true });
+  },
+  { immediate: true }
+);
 
 watch(guarantee, (newVal) => {
   emit('update:guarantee', newVal);

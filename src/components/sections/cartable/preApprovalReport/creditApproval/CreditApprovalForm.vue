@@ -208,7 +208,7 @@
 import { ref, onMounted } from 'vue';
 import { api } from '@/services/api';
 import type { CreditApprovalFinancialSummaryDTO } from '@/types/preApproval/preApprovalTypes';
-import ShamsiDatePicker from '@/components/shared/ShamsiDatePicker.vue';
+import { ShamsiDatePicker } from '@amirjalili1374/ui-kit';
 
 const props = defineProps<{
   cartableId: string;

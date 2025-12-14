@@ -2,7 +2,14 @@
   <div class="approval-section">
     <div class="section-header">
       <h4 class="section-title">اعتبار اسنادی</h4>
-      <v-btn v-if="!props.readonly" color="secondary" @click="openDialog" :disabled="loading || approvalStore.loanRequestStatus === 'CORRECT_FROM_REGION' || lc.length >= 4"> افزودن اعتبار اسنادی</v-btn>
+      <v-btn
+        v-if="!props.readonly"
+        color="secondary"
+        @click="openDialog"
+        :disabled="loading || approvalStore.loanRequestStatus === 'CORRECT_FROM_REGION' || lc.length >= 4"
+      >
+        افزودن اعتبار اسنادی</v-btn
+      >
     </div>
 
     <v-data-table-virtual
@@ -39,7 +46,7 @@
       <template #item.actions="{ item }">
         <div class="d-flex gap-2">
           <v-btn size="small" variant="text" @click="editItem(item)">
-            <IconPencil  color="blue" size="20" />
+            <IconPencil color="blue" size="20" />
           </v-btn>
           <v-btn v-if="!props.readonly" size="small" variant="text" @click="deleteItem(item)">
             <IconTrash color="red" size="20" />
@@ -82,7 +89,7 @@
                   item-value="code"
                   :items="baseStore.currency"
                   :rules="[required]"
-                    :disabled="props.readonly"
+                  :disabled="props.readonly"
                 />
               </v-col>
               <v-col cols="12" md="4">
@@ -95,7 +102,7 @@
                   density="comfortable"
                   :items="CreditContractTypeOptions || []"
                   :rules="[required]"
-                    :disabled="props.readonly"
+                  :disabled="props.readonly"
                 />
               </v-col>
             </v-row>
@@ -148,7 +155,7 @@
                   readonly
                   suffix="روز"
                   :rules="[required]"
-                    :disabled="props.readonly"
+                  :disabled="props.readonly"
                 ></v-text-field>
               </v-col>
             </v-row>
@@ -163,7 +170,7 @@
                   hide-details="auto"
                   :suffix="dynamicSuffix"
                   :rules="[required]"
-                    :disabled="props.readonly"
+                  :disabled="props.readonly"
                 />
               </v-col>
               <v-col cols="12" md="4">
@@ -178,8 +185,7 @@
                   min="1"
                   max="100"
                   :rules="[percentRule]"
-                    :disabled="props.readonly"
-
+                  :disabled="props.readonly"
                 />
               </v-col>
               <v-col cols="12" md="4">
@@ -194,13 +200,15 @@
                   min="1"
                   max="100"
                   :rules="[percentRule]"
-                    :disabled="props.readonly"
+                  :disabled="props.readonly"
                 />
               </v-col>
             </v-row>
             <v-row>
               <v-col cols="12">
-                <v-btn color="primary" variant="tonal" :disabled="props.readonly" @click="showCollateralInputDialog = true" class="mb-4"> افزودن وثیقه </v-btn>
+                <v-btn color="primary" variant="tonal" :disabled="props.readonly" @click="showCollateralInputDialog = true" class="mb-4">
+                  افزودن وثیقه
+                </v-btn>
               </v-col>
             </v-row>
             <v-data-table-virtual
@@ -228,7 +236,16 @@
               <template v-slot:item.actions="{ index }">
                 <v-tooltip location="top" text="حذف وثیقه">
                   <template v-slot:activator="{ props: tooltipProps }">
-                    <v-btn v-if="!props.readonly" variant="text" size="small" color="error" v-bind="tooltipProps" @click="removeCollateralItem(index)"> ❌ </v-btn>
+                    <v-btn
+                      v-if="!props.readonly"
+                      variant="text"
+                      size="small"
+                      color="error"
+                      v-bind="tooltipProps"
+                      @click="removeCollateralItem(index)"
+                    >
+                      ❌
+                    </v-btn>
                   </template>
                 </v-tooltip>
               </template>
@@ -237,19 +254,29 @@
         </v-card-text>
         <v-card-actions>
           <div style="display: flex; justify-content: space-evenly; width: 100%">
-            <v-btn v-if="!props.readonly" color="primary" @click="saveLc" :loading="loading" :disabled="!isFormValid || !collateralRequired">
+            <v-btn
+              v-if="!props.readonly"
+              color="primary"
+              @click="saveLc"
+              :loading="loading"
+              :disabled="!isFormValid || !collateralRequired"
+            >
               {{ 'ذخیره' }}
             </v-btn>
             <v-btn v-if="!props.readonly" color="error" variant="text" @click="closeDialog"> انصراف</v-btn>
             <v-btn v-if="props.readonly" color="error" variant="text" @click="closeDialog"> بستن</v-btn>
-
           </div>
         </v-card-actions>
       </v-card>
     </v-dialog>
 
     <!-- CollateralInputDialog component -->
-    <CollateralInputDialog v-model="showCollateralInputDialog" :collateral-options="baseStore.collateral" @save="onCollateralDialogSave" :existing-collaterals="selectedCollaterals.map(item => item.collateral)" />
+    <CollateralInputDialog
+      v-model="showCollateralInputDialog"
+      :collateral-options="baseStore.collateral"
+      @save="onCollateralDialogSave"
+      :existing-collaterals="selectedCollaterals.map((item) => item.collateral)"
+    />
 
     <!-- Confirmation Dialog -->
     <v-dialog v-model="showDeleteConfirm" max-width="400">
@@ -273,7 +300,7 @@
 
 <script setup lang="ts">
 import CollateralInputDialog from '@/components/approval/CollateralInputDialog.vue';
-import MoneyInput from '@/components/shared/MoneyInput.vue';
+import { MoneyInput } from '@amirjalili1374/ui-kit';
 import { ApprovalTypeOptions } from '@/constants/enums/approval';
 import { RepaymentTypeOptions } from '@/constants/enums/repaymentType';
 import { api } from '@/services/api';
@@ -306,7 +333,7 @@ const selectedCollaterals = ref<
   }>
 >([]);
 const required = (v: any) => !!v || 'این فیلد الزامی است';
-const percentRule = (v: string) => ((Number(v) >= 0 && Number(v) <= 100) || 'درصد باید بین 1 تا 100 باشد');
+const percentRule = (v: string) => (Number(v) >= 0 && Number(v) <= 100) || 'درصد باید بین 1 تا 100 باشد';
 const contractTypes = ref<ContractType[]>([]);
 const facilityList = ref<FacilityDto[]>([]);
 const collateralTableItems = computed(() =>
@@ -338,7 +365,7 @@ const formData = reactive({
   collateral: true,
   intermediatePayment: '',
   advancePayment: '',
-  creditContractType : ''
+  creditContractType: ''
 });
 
 const headers = [
@@ -440,15 +467,15 @@ function editItem(item: LcRequest) {
   selectedCollaterals.value = item.collaterals ? item.collaterals : [];
   formData.intermediatePayment = item.intermediatePayment;
   formData.advancePayment = item.advancePayment;
-  (formData as any).creditContractType  = (item as any).creditContractType;
+  (formData as any).creditContractType = (item as any).creditContractType;
   dialog.value = true;
 }
 
-  // Dynamic suffix based on currency code
-  const dynamicSuffix = computed(() => {
-    return formData.currency === 'IRR' ? ' میلیون ریال' : '';
-  });
-  
+// Dynamic suffix based on currency code
+const dynamicSuffix = computed(() => {
+  return formData.currency === 'IRR' ? ' میلیون ریال' : '';
+});
+
 function saveLc() {
   if (!isFormValid.value) return;
   const facilityData: LcRequest = {
@@ -507,12 +534,9 @@ watch(
   { immediate: false }
 );
 
-watch(
-  lc,
-  (newVal) => {
-    emit('update:lc', newVal);
-  }
-);
+watch(lc, (newVal) => {
+  emit('update:lc', newVal);
+});
 
 defineExpose({ lc });
 </script>

@@ -40,7 +40,7 @@ const sidebarItem: menu[] = [
     permissionKey: 'approval_new',
   },
   {
-    title: 'ویرایش درخواست مصوبه',
+    title: 'ویرایش مصوبه',
     icon: IconBookmarkEdit,
     to: '/approval/edit',
     permissionKey: 'approval_edit'

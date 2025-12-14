@@ -3,7 +3,7 @@
 defineOptions({
   name: 'SignComponent'
 });
-import DownloadButton from '@/components/shared/DownloadButton.vue';
+import { DownloadButton } from '@amirjalili1374/ui-kit';
 import { api } from '@/services/api';
 import { usePermissionsStore } from '@/stores/permissions';
 import type { SubmitSignPayload } from '@/types/cartable/cartableTypes';
@@ -37,7 +37,6 @@ const needsComment = computed(() => actionType.value === 'DISAGREED' || actionTy
 
 // Show field error instead of snackbar for this validation
 const descriptionErrors = computed(() => (needsComment.value && !description.value ? ['این فیلد الزامی است'] : []));
-
 
 // Function to determine expertReportIsSeen value based on conditions
 const getExpertReportIsSeenValue = (): boolean | null => {
@@ -88,7 +87,7 @@ const submitForm = async () => {
   }
 };
 // Form validation (Vuetify rule)
-const required = (v: any) => (needsComment.value ? (!!v || 'این فیلد الزامی است') : true);
+const required = (v: any) => (needsComment.value ? !!v || 'این فیلد الزامی است' : true);
 </script>
 
 <template>
@@ -101,8 +100,8 @@ const required = (v: any) => (needsComment.value ? (!!v || 'این فیلد ال
           <v-radio color="warning" label="عودت" :value="'RETURNED'"></v-radio>
         </v-radio-group>
       </v-col>
-        <v-col cols="12" md="3" v-if="props.item.expertReportUrl && permissionsStore.hasMenuPermission('downloadExpertReport')">
-        <DownloadButton 
+      <v-col cols="12" md="3" v-if="props.item.expertReportUrl && permissionsStore.hasMenuPermission('downloadExpertReport')">
+        <DownloadButton
           :url="props.item.expertReportUrl"
           title="دانلود گزارش کارشناسی"
           color="secondary"
@@ -111,7 +110,7 @@ const required = (v: any) => (needsComment.value ? (!!v || 'این فیلد ال
         />
       </v-col>
       <v-col cols="12" md="3" v-if="props.item.report1016Url && permissionsStore.hasMenuPermission('download1016')">
-        <DownloadButton 
+        <DownloadButton
           :url="props.item.report1016Url"
           title="دانلود فرم 1016"
           color="secondary"
@@ -120,7 +119,7 @@ const required = (v: any) => (needsComment.value ? (!!v || 'این فیلد ال
         />
       </v-col>
       <v-col cols="12" md="3" v-if="props.item.formLetterUrl && permissionsStore.hasMenuPermission('downloadDirectiveReport')">
-        <DownloadButton 
+        <DownloadButton
           :url="props.item.formLetterUrl"
           title="دانلود گزارش ابلاغیه"
           color="secondary"
@@ -129,7 +128,7 @@ const required = (v: any) => (needsComment.value ? (!!v || 'این فیلد ال
         />
       </v-col>
       <v-col cols="12" md="3" v-if="props.item.formCreditApprovalUrl && permissionsStore.hasMenuPermission('downloadApprovalReport')">
-        <DownloadButton 
+        <DownloadButton
           :url="props.item.formCreditApprovalUrl"
           title="دانلود فرم پیش مصوبه اعتبارات"
           color="secondary"
@@ -144,13 +143,7 @@ const required = (v: any) => (needsComment.value ? (!!v || 'این فیلد ال
         <ApprovalRequestViewer :loan-request-id="props.item.loanRequestId" />
       </v-col>
       <v-col cols="12" md="12">
-        <v-textarea
-          v-model="description"
-          label="توضیحات"
-          variant="outlined"
-          clearable
-          :error-messages="descriptionErrors"
-        />
+        <v-textarea v-model="description" label="توضیحات" variant="outlined" clearable :error-messages="descriptionErrors" />
       </v-col>
     </v-row>
 

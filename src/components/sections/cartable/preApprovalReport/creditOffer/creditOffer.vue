@@ -57,9 +57,15 @@
 import { ref, onMounted } from 'vue';
 import { api } from '@/services/api';
 import type { CreditApprovalLastDecisionDTO } from '@/types/preApproval/preApprovalTypes';
-import ShamsiDatePicker from '@/components/shared/ShamsiDatePicker.vue';
+import { ShamsiDatePicker } from '@amirjalili1374/ui-kit';
 
-const props = defineProps<{ cartableId: string; loanRequestId: string; currentStep: number; totalSteps: number; loanRequestTypeOptions?: string[] }>();
+const props = defineProps<{
+  cartableId: string;
+  loanRequestId: string;
+  currentStep: number;
+  totalSteps: number;
+  loanRequestTypeOptions?: string[];
+}>();
 
 const formRef = ref();
 const isValid = ref(false);
@@ -73,15 +79,13 @@ const lastDecisionForm = ref({
   // تاریخ نامه
   attachedByLetterNoDate: '',
   // پیشنهاد سرپرستی منطقه/ مدیریت بانکداری شرکتی
-  regionOrCorpBankingSuggestion: '',
+  regionOrCorpBankingSuggestion: ''
 });
 
 onMounted(async () => {
   try {
     const res = await api.cartable.getCreditApproval(props.cartableId);
     if (res?.status === 200 && res.data) {
-
-
       // Populate last decision form with store data
       const lastDecisionData = res.data.creditApprovalLastDecisionDTO;
       if (lastDecisionData) {
@@ -89,7 +93,7 @@ onMounted(async () => {
           finalApprovalReference: lastDecisionData.finalApprovalReference || '',
           attachedByLetterNo: lastDecisionData.attachedByLetterNo || '',
           attachedByLetterNoDate: lastDecisionData.attachedByLetterNoDate || '',
-          regionOrCorpBankingSuggestion: lastDecisionData.regionOrCorpBankingSuggestion || '',
+          regionOrCorpBankingSuggestion: lastDecisionData.regionOrCorpBankingSuggestion || ''
         };
       }
 
@@ -114,7 +118,7 @@ const submitData = async () => {
       updatedAt: null,
       createdBy: null,
       updatedBy: null,
-      id: null,
+      id: null
     } as unknown as CreditApprovalLastDecisionDTO;
 
     // Call saveLastDecision API

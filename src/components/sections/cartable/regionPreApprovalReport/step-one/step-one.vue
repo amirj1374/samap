@@ -49,7 +49,6 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue';
 import { api } from '@/services/api';
-import DescriptionInput from '@/components/shared/DescriptionInput.vue';
 import { icons } from '@/plugins/mdi-icon';
 
 interface Props {

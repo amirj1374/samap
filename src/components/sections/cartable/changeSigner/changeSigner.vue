@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import SelectSigner from '@/components/sections/cartable/changeSigner/selectSigner/SelectSigner.vue';
-import BaseBreadcrumb from '@/components/shared/BaseBreadcrumb.vue';
-import CustomDataTable from '@/components/shared/CustomDataTable.vue';
+import { CustomDataTable, BaseBreadcrumb } from '@amirjalili1374/ui-kit';
 import { BooleanEnumOptions } from '@/types/enums/global';
 import { h, ref } from 'vue';
 import { useRoute } from 'vue-router';
@@ -25,19 +24,19 @@ const header = ref([
     title: 'نام امضا دار',
     key: 'name',
     sortable: true,
-    editable: true,
+    editable: true
   },
   {
     title: 'توضیحات',
     key: 'comment',
     sortable: true,
-    editable: true,
+    editable: true
   },
   {
     title: 'نام اقدام',
     key: 'actionTypeName',
     sortable: true,
-    editable: true,
+    editable: true
   },
   {
     title: 'وضعیت اقدام',
@@ -46,7 +45,7 @@ const header = ref([
     editable: true,
     translate: true,
     options: BooleanEnumOptions
-  },
+  }
 ]);
 
 const tableRef = ref();
@@ -71,8 +70,8 @@ function handleChangeSignerSuccess() {
       :custom-actions="[
         {
           title: '⚙️ تغییر امضا دار',
-          component: (props: any) => h(SelectSigner, { ...props, id: id, onSuccess: handleChangeSignerSuccess }),
-        },
+          component: (props: any) => h(SelectSigner, { ...props, id: id, onSuccess: handleChangeSignerSuccess })
+        }
       ]"
     />
   </div>

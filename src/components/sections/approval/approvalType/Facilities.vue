@@ -2,12 +2,7 @@
   <div class="approval-section">
     <div class="section-header">
       <h4 class="section-title">تسهیلات</h4>
-      <v-btn
-        v-if="!props.readonly"
-        color="secondary"
-        @click="openDialog"
-        :disabled="customizerStore.loading || facilities.length >= 4"
-      >
+      <v-btn v-if="!props.readonly" color="secondary" @click="openDialog" :disabled="customizerStore.loading || facilities.length >= 4">
         افزودن تسهیلات
       </v-btn>
     </div>
@@ -259,19 +254,21 @@
                 />
               </v-col>
               <v-col cols="12" md="6">
-                  <v-checkbox
-                    :model-value="Boolean(formData.considerPreviousDebt)"
-                    @update:model-value="(value: any) => formData.considerPreviousDebt = Boolean(value)"
-                    label="بدهی قبلی لحاظ شود؟"
-                    density="comfortable"
-                    :disabled="props.readonly"
-                    v-if="formData.approvalType === 'ANNUAL_LIMIT'"
-                  />
-                </v-col>
+                <v-checkbox
+                  :model-value="Boolean(formData.considerPreviousDebt)"
+                  @update:model-value="(value: any) => (formData.considerPreviousDebt = Boolean(value))"
+                  label="بدهی قبلی لحاظ شود؟"
+                  density="comfortable"
+                  :disabled="props.readonly"
+                  v-if="formData.approvalType === 'ANNUAL_LIMIT'"
+                />
+              </v-col>
             </v-row>
             <v-row>
               <v-col cols="12">
-                <v-btn color="primary" variant="tonal" :disabled="props.readonly" @click="showCollateralInputDialog = true" class="mb-4"> افزودن وثیقه </v-btn>
+                <v-btn color="primary" variant="tonal" :disabled="props.readonly" @click="showCollateralInputDialog = true" class="mb-4">
+                  افزودن وثیقه
+                </v-btn>
               </v-col>
             </v-row>
             <v-data-table-virtual
@@ -299,7 +296,16 @@
               <template v-slot:item.actions="{ index }">
                 <v-tooltip location="top" text="حذف وثیقه">
                   <template v-slot:activator="{ props: tooltipProps }">
-                    <v-btn :disabled="props.readonly" variant="text" size="small" color="error" v-bind="tooltipProps" @click="removeCollateralItem(index)"> ❌ </v-btn>
+                    <v-btn
+                      :disabled="props.readonly"
+                      variant="text"
+                      size="small"
+                      color="error"
+                      v-bind="tooltipProps"
+                      @click="removeCollateralItem(index)"
+                    >
+                      ❌
+                    </v-btn>
                   </template>
                 </v-tooltip>
               </template>
@@ -357,20 +363,14 @@
 <script setup lang="ts">
 import CollateralInputDialog from '@/components/approval/CollateralInputDialog.vue';
 import FacilityProductDialog from '@/components/approval/FacilityProductDialog.vue';
-import MoneyInput from '@/components/shared/MoneyInput.vue';
+import { MoneyInput } from '@amirjalili1374/ui-kit';
 import { ApprovalTypeOptions } from '@/constants/enums/approval';
 import { RepaymentTypeOptions } from '@/constants/enums/repaymentType';
 import { api } from '@/services/api';
 import { useApprovalStore } from '@/stores/approval';
 import { useBaseStore } from '@/stores/base';
 import { useCustomizerStore } from '@/stores/customizer';
-import type {
-  CollateralDto,
-  ContractType,
-  FacilitiesRequest,
-  FacilityDto,
-  FacilitySelection
-} from '@/types/approval/approvalType';
+import type { CollateralDto, ContractType, FacilitiesRequest, FacilityDto, FacilitySelection } from '@/types/approval/approvalType';
 import { formatNumberWithCommas } from '@/utils/number-formatter';
 import { IconPencil, IconTrash, IconX } from '@tabler/icons-vue';
 import { computed, onMounted, reactive, ref, watch } from 'vue';
@@ -406,7 +406,7 @@ const collateralTableItems = computed(() =>
     equivalentValue: (item.amount * item.percent) / 100
   }))
 );
-const percentRule = (v: string) =>  (Number(v) >= 0 && Number(v) <= 100) || 'درصد باید بین 1 تا 100 باشد';
+const percentRule = (v: string) => (Number(v) >= 0 && Number(v) <= 100) || 'درصد باید بین 1 تا 100 باشد';
 
 const props = defineProps<{
   loading?: boolean;
@@ -555,10 +555,10 @@ const dayCalculate = async () => {
   }
 };
 
-  // Dynamic suffix based on currency code
-  const dynamicSuffix = computed(() => {
-    return formData.currency === 'IRR' ? ' میلیون ریال' : '';
-  });
+// Dynamic suffix based on currency code
+const dynamicSuffix = computed(() => {
+  return formData.currency === 'IRR' ? ' میلیون ریال' : '';
+});
 
 watch(
   () => formData.approvalType,
@@ -626,11 +626,12 @@ function editItem(item: FacilitiesRequest) {
   formData.day = item.day || '';
   formData.durationDay = item.durationDay || '';
   selectedCollaterals.value = item.collaterals ? item.collaterals : [];
-  const existingSelections = Array.isArray(item.contractTypeAndFacilityList) && item.contractTypeAndFacilityList.length > 0
-    ? item.contractTypeAndFacilityList
-    : item.contractType && item.facility
-      ? [{ contractType: item.contractType, facility: item.facility }]
-      : [];
+  const existingSelections =
+    Array.isArray(item.contractTypeAndFacilityList) && item.contractTypeAndFacilityList.length > 0
+      ? item.contractTypeAndFacilityList
+      : item.contractType && item.facility
+        ? [{ contractType: item.contractType, facility: item.facility }]
+        : [];
 
   contractTypeAndFacilityList.value = existingSelections.map((selection) => ({
     contractType: selection.contractType,
@@ -750,12 +751,9 @@ watch(
   { immediate: false }
 );
 
-watch(
-  facilities,
-  (newVal) => {
-    emit('update:facilities', newVal);
-  }
-);
+watch(facilities, (newVal) => {
+  emit('update:facilities', newVal);
+});
 
 defineExpose({ facilities });
 </script>

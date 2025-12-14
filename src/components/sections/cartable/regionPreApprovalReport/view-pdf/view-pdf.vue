@@ -1,6 +1,5 @@
 <template>
   <div class="pdf-preview">
-
     <!-- PDF Viewer -->
     <PdfViewer
       v-if="pdfUrl"
@@ -25,31 +24,13 @@
     />
     <!-- Action Buttons -->
     <div class="pdf-actions">
-      <v-btn
-        color="primary"
-        @click="generatePdf"
-        :loading="generating"
-        :disabled="!props.loanRequestId"
-      >
+      <v-btn color="primary" @click="generatePdf" :loading="generating" :disabled="!props.loanRequestId">
         {{ pdfUrl ? 'تولید مجدد گزارش PDF' : 'تولید گزارش PDF' }}
       </v-btn>
 
-      <v-btn
-        color="secondary"
-        @click="downloadPdf"
-        :disabled="!pdfUrl"
-        :loading="downloading"
-      >
-        دانلود گزارش
-      </v-btn>
+      <v-btn color="secondary" @click="downloadPdf" :disabled="!pdfUrl" :loading="downloading"> دانلود گزارش </v-btn>
 
-      <v-btn
-        color="success"
-        @click="printPdf"
-        :disabled="!pdfUrl"
-      >
-        چاپ گزارش
-      </v-btn>
+      <v-btn color="success" @click="printPdf" :disabled="!pdfUrl"> چاپ گزارش </v-btn>
     </div>
     <v-snackbar v-model="showSuccess" color="success" timeout="3000" location="top">
       <div class="d-flex align-center">
@@ -62,7 +43,7 @@
 
 <script lang="ts" setup>
 import { ref, computed, onMounted } from 'vue';
-import PdfViewer from '@/components/shared/PdfViewer.vue';
+import { PdfViewer } from '@amirjalili1374/ui-kit';
 import { api } from '@/services/api';
 import { useRouter } from 'vue-router';
 import { icons } from '@/plugins/mdi-icon';
@@ -321,10 +302,9 @@ const submitData = async () => {
     } else {
       throw new Error(response.statusText || 'خطا در آپلود گزارش');
     }
-    
+
     // You can add additional validation or submission logic here
     // For example, saving the PDF URL to the database
-
   } catch (error) {
     return Promise.reject(error);
   }

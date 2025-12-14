@@ -1,23 +1,11 @@
 <template>
   <BaseBreadcrumb :title="page.title" :breadcrumbs="breadcrumbs"></BaseBreadcrumb>
-  <AppStepper
-    v-model="stepper"
-    :steps="steps"
-    :step-props="stepProps"
-    contentMinHeight="60vh"
-    ref="stepperRef"
-  />
+  <AppStepper v-model="stepper" :steps="steps" :step-props="stepProps" contentMinHeight="60vh" ref="stepperRef" />
 
   <div class="actions">
-    <v-btn v-if="stepper < totalSteps" color="secondary" @click="nextStep" :loading="submitting">
-      مرحله بعد
-    </v-btn>
-    <v-btn v-else color="secondary" @click="handleSubmit" :loading="submitting">
-      ثبت گزارش
-    </v-btn>
-    <v-btn @click="prevStep" :disabled="stepper === 1">
-      مرحله قبلی
-    </v-btn>
+    <v-btn v-if="stepper < totalSteps" color="secondary" @click="nextStep" :loading="submitting"> مرحله بعد </v-btn>
+    <v-btn v-else color="secondary" @click="handleSubmit" :loading="submitting"> ثبت گزارش </v-btn>
+    <v-btn @click="prevStep" :disabled="stepper === 1"> مرحله قبلی </v-btn>
   </div>
 
   <v-snackbar v-model="showError" color="error" timeout="2500">
@@ -27,7 +15,7 @@
 
 <script lang="ts" setup>
 import AppStepper from '@/components/common/AppStepper.vue';
-import BaseBreadcrumb from '@/components/shared/BaseBreadcrumb.vue';
+import { BaseBreadcrumb } from '@amirjalili1374/ui-kit';
 import { api } from '@/services/api';
 import { computed, defineAsyncComponent, onMounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
@@ -73,11 +61,11 @@ const nextStep = async () => {
   submitting.value = true;
   try {
     console.log('nextStep called, current step:', stepper.value);
-    
+
     // Try to call submitData on the current step component if it exists
     const currentStepComponent = stepperRef.value?.currentStepComponentRef;
     console.log('currentStepComponent:', currentStepComponent);
-    
+
     if (currentStepComponent && typeof currentStepComponent.submitData === 'function') {
       console.log('Calling submitData on current step component');
       await currentStepComponent.submitData();
@@ -85,7 +73,7 @@ const nextStep = async () => {
     } else {
       console.log('No submitData method found on current step component');
     }
-    
+
     if (stepper.value < totalSteps) {
       console.log('Moving to next step');
       stepper.value++;
@@ -118,7 +106,6 @@ const handleSubmit = async () => {
 
     // You can navigate back to cartable or show success message
     // await router.push('/cartable');
-
   } catch (err) {
     error.value = typeof err === 'string' ? err : 'خطا در ثبت گزارش';
     showError.value = true;
@@ -141,7 +128,6 @@ const breadcrumbs = ref([
 ]);
 
 const page = ref({ title: 'گزارش ابلاغیه' });
-
 </script>
 
 <style scoped>

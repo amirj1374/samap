@@ -13,7 +13,6 @@
 </template>
 
 <script lang="ts" setup>
-import { ref } from 'vue';
 
 // Define props for the component
 const props = defineProps({

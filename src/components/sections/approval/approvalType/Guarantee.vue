@@ -321,8 +321,7 @@
 
 <script setup lang="ts">
 import CollateralInputDialog from '@/components/approval/CollateralInputDialog.vue';
-import CustomAutocomplete from '@/components/shared/CustomAutocomplete.vue';
-import MoneyInput from '@/components/shared/MoneyInput.vue';
+import { CustomAutocomplete , MoneyInput} from '@amirjalili1374/ui-kit';
 import { ApprovalTypeOptions } from '@/constants/enums/approval';
 import { RepaymentTypeOptions } from '@/constants/enums/repaymentType';
 import { api } from '@/services/api';
@@ -645,12 +644,9 @@ watch(
   { immediate: false }
 );
 
-watch(
-  guarantee,
-  (newVal: GuaranteeRow[]) => {
-    emit('update:guarantee', newVal);
-  }
-);
+watch(guarantee, (newVal: GuaranteeRow[]) => {
+  emit('update:guarantee', newVal);
+});
 
 defineExpose({ guarantee });
 </script>

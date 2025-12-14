@@ -1,12 +1,10 @@
 <script setup lang="ts">
-import ShamsiDatePicker from '@/components/shared/ShamsiDatePicker.vue';
+import { ShamsiDatePicker, ConfirmDialog, DownloadButton } from '@amirjalili1374/ui-kit';
 import { api } from '@/services/api';
 import type { ActionData, SubmitReferencePayload, ValidRole } from '@/types/cartable/cartableTypes';
 import { onMounted, ref, watch, computed } from 'vue';
 import ApprovalRequestViewer from '@/components/approval/ApprovalRequestViewer.vue';
 import { usePermissionsStore } from '@/stores/permissions';
-import ConfirmDialog from '@/components/shared/ConfirmDialog.vue';
-import DownloadButton from '@/components/shared/DownloadButton.vue';
 
 const confirmDialog = ref(false);
 const permissionsStore = usePermissionsStore();
@@ -34,7 +32,6 @@ const props = defineProps<{
 }>();
 
 const id = ref(props.item?.id ?? '');
-
 
 const fetchValidUsers = async (selectedValue: string) => {
   const res = await api.cartable.getValidRoles(Number(selectedValue));
@@ -166,17 +163,17 @@ const userSelectionHelperText = computed(() => {
 const isFormValid = computed(() => {
   // Check if action is selected
   if (!selectedAction.value) return false;
-  
+
   // Check if role is selected
   if (!selectedRole.value) return false;
-  
+
   // Check if users are selected and meet validation requirements
   if (userSelectionError.value) return false;
-  
+
   // If role has minimum user requirements, ensure users are selected
   const minUsers = selectedRole.value.minUserNumber || 0;
   if (minUsers > 0 && selectedValidUser.value.length < minUsers) return false;
-  
+
   return true;
 });
 
@@ -205,7 +202,6 @@ const roleOptions = computed(() =>
     : []
 );
 
-
 watch(validUserOptions, (newOptions) => {
   if (newOptions.length > 0) {
     selectedValidUser.value = []; // Reset to empty array instead of selecting first item
@@ -213,7 +209,6 @@ watch(validUserOptions, (newOptions) => {
     selectedValidUser.value = [];
   }
 });
-
 </script>
 
 <template>
@@ -280,7 +275,7 @@ watch(validUserOptions, (newOptions) => {
     </v-row>
     <v-row>
       <v-col cols="12" md="3" v-if="props.item.formLetterUrl && permissionsStore.hasMenuPermission('downloadDirectiveReport')">
-        <DownloadButton 
+        <DownloadButton
           :url="props.item.formLetterUrl"
           title="دانلود گزارش ابلاغیه"
           color="secondary"
@@ -289,7 +284,7 @@ watch(validUserOptions, (newOptions) => {
         />
       </v-col>
       <v-col cols="12" md="3" v-if="props.item.expertReportUrl && permissionsStore.hasMenuPermission('downloadExpertReport')">
-        <DownloadButton 
+        <DownloadButton
           :url="props.item.expertReportUrl"
           title="دانلود گزارش کارشناسی"
           color="secondary"
@@ -298,7 +293,7 @@ watch(validUserOptions, (newOptions) => {
         />
       </v-col>
       <v-col cols="12" md="3" v-if="props.item.report1016Url && permissionsStore.hasMenuPermission('download1016')">
-        <DownloadButton 
+        <DownloadButton
           :url="props.item.report1016Url"
           title="دانلود فرم 1016"
           color="secondary"
@@ -307,7 +302,7 @@ watch(validUserOptions, (newOptions) => {
         />
       </v-col>
       <v-col cols="12" md="3" v-if="props.item.formCreditApprovalUrl && permissionsStore.hasMenuPermission('formCreditApprovalUrl')">
-        <DownloadButton 
+        <DownloadButton
           :url="props.item.formCreditApprovalUrl"
           title="دانلود فرم پیش مصوبه اعتبارات"
           color="secondary"

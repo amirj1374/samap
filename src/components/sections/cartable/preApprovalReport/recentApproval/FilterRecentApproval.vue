@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { reactive, watch } from 'vue';
-import ShamsiDatePicker from '@/components/shared/ShamsiDatePicker.vue';
+import { ShamsiDatePicker } from '@amirjalili1374/ui-kit';
 
 interface ModelShape {
   creditApprovalNo?: string;
@@ -53,7 +53,7 @@ function reset() {
   <v-form @submit.prevent="apply">
     <v-row>
       <v-col cols="12" md="4">
-        <v-text-field v-model="model.creditApprovalNo" label="شماره مصوبه" variant="outlined" hide-details="auto" type="number"/>
+        <v-text-field v-model="model.creditApprovalNo" label="شماره مصوبه" variant="outlined" hide-details="auto" type="number" />
       </v-col>
       <v-col cols="12" md="4">
         <ShamsiDatePicker

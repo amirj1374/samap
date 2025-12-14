@@ -23,7 +23,7 @@
 import { ref, onMounted } from 'vue';
 import { api } from '@/services/api';
 import type { ConditionsDTO } from '@/types/preApproval/preApprovalTypes';
-import DescriptionInput from '@/components/shared/DescriptionInput.vue';
+import { DescriptionInput } from '@amirjalili1374/ui-kit';
 
 const props = defineProps<{
   cartableId: string;
@@ -72,7 +72,7 @@ const submitData = async () => {
     // Use local form data for submission
     const payload = {
       ...form.value,
-      cartableId: parseInt(props.cartableId),
+      cartableId: parseInt(props.cartableId)
     } as unknown as ConditionsDTO;
 
     // Call saveCreditApproval API

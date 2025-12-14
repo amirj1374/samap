@@ -1,6 +1,5 @@
 <template>
   <div class="pdf-preview">
-
     <!-- PDF Viewer -->
     <PdfViewer
       v-if="pdfUrl"
@@ -25,31 +24,13 @@
     />
     <!-- Action Buttons -->
     <div class="pdf-actions">
-      <v-btn
-        color="primary"
-        @click="generatePdf"
-        :loading="generating"
-        :disabled="!props.loanRequestId"
-      >
+      <v-btn color="primary" @click="generatePdf" :loading="generating" :disabled="!props.loanRequestId">
         {{ pdfUrl ? 'تولید مجدد گزارش PDF' : 'تولید گزارش PDF' }}
       </v-btn>
 
-      <v-btn
-        color="secondary"
-        @click="downloadPdf"
-        :disabled="!pdfUrl"
-        :loading="downloading"
-      >
-        دانلود گزارش
-      </v-btn>
+      <v-btn color="secondary" @click="downloadPdf" :disabled="!pdfUrl" :loading="downloading"> دانلود گزارش </v-btn>
 
-      <v-btn
-        color="success"
-        @click="printPdf"
-        :disabled="!pdfUrl"
-      >
-        چاپ گزارش
-      </v-btn>
+      <v-btn color="success" @click="printPdf" :disabled="!pdfUrl"> چاپ گزارش </v-btn>
     </div>
 
     <!-- Success Snackbar -->
@@ -65,7 +46,7 @@
 <script lang="ts" setup>
 import { ref, computed, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
-import PdfViewer from '@/components/shared/PdfViewer.vue';
+import { PdfViewer } from '@amirjalili1374/ui-kit';
 import { api } from '@/services/api';
 import { icons } from '@/plugins/mdi-icon';
 
@@ -118,10 +99,8 @@ const generatePdf = async () => {
   generating.value = true;
 
   try {
-
     // Call API to generate PDF report
     const response = await api.cartable.getCreditSuggestionReport(props.cartableId);
-
 
     if (response.status === 200 && response.data) {
       // Check if the response is already a blob or base64 data
@@ -277,18 +256,15 @@ const printPdf = () => {
 };
 
 // PDF Viewer event handlers
-const onPdfLoad = (pdfData: any) => {
-};
+const onPdfLoad = (pdfData: any) => {};
 
 const onPdfError = (error: string) => {
   console.error('PDF error:', error);
 };
 
-const onPdfDownload = (url: string) => {
-};
+const onPdfDownload = (url: string) => {};
 
-const onPdfPrint = (url: string) => {
-};
+const onPdfPrint = (url: string) => {};
 
 // Submit data method for stepper
 const submitData = async () => {
@@ -303,12 +279,12 @@ const submitData = async () => {
       // Show success message
       successMessage.value = 'گزارش با موفقیت آپلود شد';
       showSuccess.value = true;
-      
+
       // Route to cartable after a short delay to show the message
       setTimeout(() => {
         router.push({ name: 'Cartable' });
       }, 1000);
-      
+
       return Promise.resolve('گزارش با موفقیت آپلود شد');
     } else {
       throw new Error('خطا در آپلود گزارش');
@@ -320,12 +296,10 @@ const submitData = async () => {
 
 // Lifecycle
 onMounted(() => {
-
   // Auto-generate PDF when component mounts if we have the required data
   if (props.cartableId) {
     generatePdf();
   } else {
-
   }
 });
 

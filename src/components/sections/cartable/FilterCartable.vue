@@ -88,12 +88,8 @@
     <!-- Filter Actions -->
     <v-row class="mt-4">
       <v-col cols="12" class="d-flex justify-center gap-2">
-        <v-btn color="error" variant="outlined" @click="clearFilters">
-          پاک کردن فیلترها
-        </v-btn>
-        <v-btn color="primary" @click="applyFilters">
-          اعمال فیلتر
-        </v-btn>
+        <v-btn color="error" variant="outlined" @click="clearFilters"> پاک کردن فیلترها </v-btn>
+        <v-btn color="primary" @click="applyFilters"> اعمال فیلتر </v-btn>
       </v-col>
     </v-row>
 
@@ -105,8 +101,8 @@
 </template>
 
 <script setup lang="ts">
-import ShamsiDatePicker from '@/components/shared/ShamsiDatePicker.vue';
 import { computed, reactive, ref, watch } from 'vue';
+import { ShamsiDatePicker } from '@amirjalili1374/ui-kit';
 
 interface FilterModel {
   dateFrom: string;
@@ -123,7 +119,7 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   'update:modelValue': [value: FilterModel];
-  'apply': [value: FilterModel];
+  apply: [value: FilterModel];
 }>();
 
 // Filter model
@@ -141,7 +137,7 @@ const statusOptions = ref([
   { title: 'در حال بررسی', value: 'IN_PROGRESS' },
   { title: 'تایید شده', value: 'ACCEPTED' },
   { title: 'رد شده', value: 'REJECTED' },
-  { title: 'بسته شده', value: 'CLOSED' },
+  { title: 'بسته شده', value: 'CLOSED' }
 ]);
 
 // Date validation
@@ -179,20 +175,28 @@ const validateDates = () => {
 };
 
 // Watch for external changes to modelValue
-watch(() => props.modelValue, (newValue) => {
-  if (newValue) {
-    Object.assign(filterModel, newValue);
-  }
-}, { immediate: true, deep: true });
+watch(
+  () => props.modelValue,
+  (newValue) => {
+    if (newValue) {
+      Object.assign(filterModel, newValue);
+    }
+  },
+  { immediate: true, deep: true }
+);
 
 // Watch for date changes to validate
-watch([() => filterModel.dateFrom, () => filterModel.dateTo], () => {
-  validateDates();
-}, { deep: true });
+watch(
+  [() => filterModel.dateFrom, () => filterModel.dateTo],
+  () => {
+    validateDates();
+  },
+  { deep: true }
+);
 
 // Clear all filters
 const clearFilters = () => {
-  Object.keys(filterModel).forEach(key => {
+  Object.keys(filterModel).forEach((key) => {
     filterModel[key as keyof FilterModel] = '';
   });
   // Clear validation errors
@@ -206,7 +210,7 @@ const clearFilters = () => {
 const applyFilters = () => {
   // Validate dates before applying
   validateDates();
-  
+
   // Check if there are validation errors
   if (hasDateValidationErrors.value) {
     // Show error message in snackbar
@@ -214,7 +218,7 @@ const applyFilters = () => {
     showErrorSnackbar.value = true;
     return;
   }
-  
+
   // Apply filters if validation passes
   emit('update:modelValue', { ...filterModel });
   emit('apply', { ...filterModel });
@@ -229,4 +233,4 @@ const applyFilters = () => {
 .gap-2 {
   gap: 8px;
 }
-</style> 
+</style>
