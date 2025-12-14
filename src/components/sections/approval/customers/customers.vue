@@ -307,6 +307,7 @@ defineExpose({ submitData });
             v-model="formData.cif"
             label="شماره مشتری"
             density="comfortable"
+            type="number"
             :disabled="customizerStore.loading || approvalStore.loanRequestStatus === 'CORRECT_FROM_REGION'"
             :error-messages="errors.cif"
           />
