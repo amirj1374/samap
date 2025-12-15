@@ -61,7 +61,7 @@ const sidebarItem: menu[] = [
     title: 'گزارش عملیات',
     icon: IconCheckupList,
     to: '/flowReport',
-    permissionKey: 'approvalSignerReport'
+    permissionKey: ''
   },
   {
     title: 'اطلاعات پایه',

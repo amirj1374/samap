@@ -13,6 +13,7 @@
           density="comfortable"
           hide-details="auto"
           clearable
+          :menu-props="{ attach: 'body', zIndex: 10000 }"
           @update:model-value="
             (val: string | null) => {
               filterModel.branchCode = '';
@@ -34,6 +35,7 @@
           clearable
           :rules="[branchCodeValidation]"
           ref="branchAutocomplete"
+          :menu-props="{ attach: 'body', zIndex: 10000 }"
         />
       </v-col>
       <v-col cols="12" md="6">
@@ -64,13 +66,7 @@
     <v-row class="mt-4">
       <v-col cols="12" class="d-flex justify-center gap-2">
         <v-btn color="error" variant="outlined" @click="clearFilters"> پاک کردن فیلترها </v-btn>
-        <v-btn 
-          color="primary" 
-          @click="applyFilters"
-          :disabled="!canApplyFilters"
-        > 
-          اعمال فیلتر 
-        </v-btn>
+        <v-btn color="primary" @click="applyFilters" :disabled="!canApplyFilters"> اعمال فیلتر </v-btn>
       </v-col>
     </v-row>
   </div>
@@ -135,7 +131,7 @@ const filterModel = reactive<FilterModel>({
   regionBranchCode: '',
   branchCode: '',
   trackingCode: '',
-  customerCode: '',
+  customerCode: ''
 });
 
 // Computed property to determine if filters can be applied
@@ -144,12 +140,8 @@ const canApplyFilters = computed(() => {
   // 1. branchCode is selected (regardless of region)
   // 2. trackingCode is provided
   // 3. customerCode is provided
-  
-  return !!(
-    filterModel.branchCode ||
-    filterModel.trackingCode ||
-    filterModel.customerCode
-  );
+
+  return !!(filterModel.branchCode || filterModel.trackingCode || filterModel.customerCode);
 });
 
 // Watch for external changes to modelValue

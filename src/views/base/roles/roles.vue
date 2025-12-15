@@ -84,8 +84,8 @@ function handleReferenceSuccess() {
       :show-pagination="true"
       :show-refresh-button="true"
       :custom-actions="[
-        { 
-          title: 'ویرایش', 
+        {
+          title: 'ویرایش',
           component: (props: any) => h(FilterRole, { ...props, onSuccess: handleReferenceSuccess }),
         },
       ]"

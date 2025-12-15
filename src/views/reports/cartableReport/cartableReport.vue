@@ -10,11 +10,12 @@
       :height="550"
       :filter-component="FilterCartable"
       :custom-actions="customActions"
+      :actions="['filter']"
     />
   </div>
 </template>
 <script lang="ts" setup>
-import { CustomDataTable,BaseBreadcrumb } from '@amirjalili1374/ui-kit';
+import { CustomDataTable, BaseBreadcrumb } from '@amirjalili1374/ui-kit';
 import FilterCartable from '@/views/reports/cartableReport/cartableReportFilter.vue';
 import { CartableStatusTypeOptions, CustomerTypeOptions } from '@/types/enums/global';
 import Details from '@/components/sections/report/details/Details.vue';

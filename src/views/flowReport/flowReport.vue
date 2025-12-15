@@ -10,6 +10,7 @@
       :height="550"
       :show-refresh-button="true"
       :routes="routes"
+      :actions="['filter']"
       :filter-component="FilterFlowReport"
     />
   </div>
@@ -21,7 +22,7 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue';
-import { CustomDataTable,BaseBreadcrumb } from '@amirjalili1374/ui-kit';
+import { CustomDataTable, BaseBreadcrumb } from '@amirjalili1374/ui-kit';
 import { CartableStatusTypeOptions } from '@/types/enums/global';
 import FilterFlowReport from '@/components/sections/flowReport/FilterFlowReport.vue';
 
