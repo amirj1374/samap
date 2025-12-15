@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import CustomAutocomplete from '@/components/shared/CustomAutocomplete.vue';
+import { CustomAutocomplete } from '@amirjalili1374/ui-kit';
 import { api } from '@/services/api';
 import type { ContractType, FacilityDto } from '@/types/approval/approvalType';
 import { computed, ref, watch } from 'vue';
@@ -75,8 +75,7 @@ const handleSave = () => {
 
   const duplicate = props.existingSelections?.some(
     (item) =>
-      item.contractType.coreId === selectedContractType.value?.coreId &&
-      item.facility.facilityCode === selectedFacility.value?.facilityCode
+      item.contractType.coreId === selectedContractType.value?.coreId && item.facility.facilityCode === selectedFacility.value?.facilityCode
   );
 
   if (duplicate) {
@@ -169,5 +168,3 @@ watch(
     </v-card>
   </v-dialog>
 </template>
-
-

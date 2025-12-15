@@ -1,6 +1,5 @@
 <script lang="ts" setup>
-import CustomAutocomplete from '@/components/shared/CustomAutocomplete.vue';
-import MoneyInput from '@/components/shared/MoneyInput.vue';
+import {CustomAutocomplete,MoneyInput} from '@amirjalili1374/ui-kit';
 import type { CollateralDto } from '@/types/approval/approvalType'; // Import your CollateralDto
 import { ref, watch, type PropType } from 'vue';
 
@@ -86,7 +85,7 @@ const handleSave = () => {
   if (groupId !== null && groupId !== undefined) {
     // Check if we're trying to add a group when subitems already exist
     if (isGroup) {
-      const hasSubitems = props.existingCollaterals.some((c: any) => 
+      const hasSubitems = props.existingCollaterals.some((c: any) =>
         c.groupId === groupId && !c.isMainGroup
       );
       if (hasSubitems) {
@@ -94,10 +93,10 @@ const handleSave = () => {
         return;
       }
     }
-    
+
     // Check if we're trying to add a subitem when its group already exists
     if (!isGroup) {
-      const hasGroup = props.existingCollaterals.some((c: any) => 
+      const hasGroup = props.existingCollaterals.some((c: any) =>
         c.groupId === groupId && !!c.isMainGroup
       );
       if (hasGroup) {
@@ -125,16 +124,10 @@ watch(() => props.modelValue, (isVisible) => {
     resetForm(); // For now, always reset on open
   }
 });
-
 </script>
 
 <template>
-  <v-dialog
-    :model-value="props.modelValue"
-    @update:model-value="closeDialog"
-    max-width="700px"
-    persistent
-  >
+  <v-dialog :model-value="props.modelValue" @update:model-value="closeDialog" max-width="700px" persistent>
     <v-card>
       <v-card-title>
         <span class="text-h5">افزودن وثیقه</span>
@@ -151,7 +144,7 @@ watch(() => props.modelValue, (isVisible) => {
                   title: 'description',
                   value: 'collateralTypeCode',
                   group: 'groupId',
-                  isMainGroup: 'isMainGroup',
+                  isMainGroup: 'isMainGroup'
                 }"
                 displayStyle="detailed"
                 label="نوع وثیقه"
@@ -177,7 +170,7 @@ watch(() => props.modelValue, (isVisible) => {
             </v-col>
 
             <v-col cols="12" md="6">
-              <v-text-field 
+              <v-text-field
                 v-model="percent"
                 label="درصد پوشش"
                 placeholder="0"
@@ -186,9 +179,7 @@ watch(() => props.modelValue, (isVisible) => {
                 hide-details="auto"
                 suffix="%"
                 type="number"
-                :rules="[
-                  (v: string) => !v || (Number(v) >= 1 && Number(v) <= 100) || 'درصد باید بین 1 تا 100 باشد'
-                ]"
+                :rules="[(v: string) => !v || (Number(v) >= 1 && Number(v) <= 100) || 'درصد باید بین 1 تا 100 باشد']"
                 min="1"
                 max="100"
               />
@@ -207,12 +198,8 @@ watch(() => props.modelValue, (isVisible) => {
       <v-card-actions>
         <v-spacer></v-spacer>
         <div style="display: flex; justify-content: space-evenly; width: 100%">
-          <v-btn color="primary" variant="outlined" @click="handleSave">
-            ذخیره
-          </v-btn>
-          <v-btn color="error" variant="tonal" @click="closeDialog">
-            انصراف
-          </v-btn>
+          <v-btn color="primary" variant="outlined" @click="handleSave"> ذخیره </v-btn>
+          <v-btn color="error" variant="tonal" @click="closeDialog"> انصراف </v-btn>
         </div>
       </v-card-actions>
     </v-card>
