@@ -45,7 +45,7 @@ import { CustomDataTable, BaseBreadcrumb } from '@amirjalili1374/ui-kit';
 import { useRouteGuard } from '@/composables/useRouteGuard';
 import { api } from '@/services/api';
 import type { ApprovalRequest } from '@/types/approval/approvalType';
-import type { TableItem } from '@/types/componentTypes/DataTableTypes';
+import type { TableItem } from '@amirjalili1374/ui-kit';
 import { LoanRequestStatusOptions } from '@/types/enums/global';
 import { onMounted, ref } from 'vue';
 

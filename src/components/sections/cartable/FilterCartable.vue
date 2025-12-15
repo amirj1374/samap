@@ -81,6 +81,7 @@
           hide-details="auto"
           clearable
           placeholder="انتخاب وضعیت"
+          :menu-props="{ attach: 'body', zIndex: 10000 }"
         />
       </v-col>
     </v-row>
@@ -101,8 +102,8 @@
 </template>
 
 <script setup lang="ts">
-import { computed, reactive, ref, watch } from 'vue';
 import { ShamsiDatePicker } from '@amirjalili1374/ui-kit';
+import { computed, reactive, ref, watch } from 'vue';
 
 interface FilterModel {
   dateFrom: string;
@@ -232,5 +233,17 @@ const applyFilters = () => {
 
 .gap-2 {
   gap: 8px;
+}
+</style>
+
+<style>
+/* Fix z-index for v-select menu inside dialog */
+.v-overlay__content .v-menu__content {
+  z-index: 10000 !important;
+}
+
+/* Ensure select menu appears above dialog */
+.v-dialog .v-select .v-menu__content {
+  z-index: 10000 !important;
 }
 </style>

@@ -38,6 +38,7 @@
           hide-details="auto"
           clearable
           placeholder="انتخاب وضعیت"
+          :menu-props="{ attach: 'body', zIndex: 10000 }"
         />
       </v-col>
     </v-row>

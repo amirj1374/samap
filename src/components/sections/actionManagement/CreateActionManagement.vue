@@ -12,6 +12,7 @@
           density="comfortable"
           :rules="[required]"
           @update:model-value="updateForm"
+          :menu-props="{ attach: 'body', zIndex: 10000 }"
         />
       </v-col>
       <v-col cols="12" md="4">
@@ -25,6 +26,7 @@
           density="comfortable"
           :rules="[required]"
           @update:model-value="updateForm"
+          :menu-props="{ attach: 'body', zIndex: 10000 }"
         />
       </v-col>
       <v-col cols="12" md="4">
@@ -39,6 +41,7 @@
           :rules="[required]"
           @update:model-value="updateForm"
           return-object
+          :menu-props="{ attach: 'body', zIndex: 10000 }"
         />
       </v-col>
       <v-col cols="12" md="4">
@@ -53,6 +56,7 @@
           :rules="[required]"
           @update:model-value="updateForm"
           return-object
+          :menu-props="{ attach: 'body', zIndex: 10000 }"
         />
       </v-col>
       <v-col cols="12" md="4">
@@ -66,6 +70,7 @@
           density="comfortable"
           :rules="[required]"
           @update:model-value="updateForm"
+          :menu-props="{ attach: 'body', zIndex: 10000 }"
         />
       </v-col>
     </v-row>
