@@ -451,13 +451,13 @@ const facilitySelectionValid = computed(() => !requiresFacilitySelection.value |
 const headers = [
   { title: 'نوع مصوبه', key: 'approvalType', width: '200px' },
   { title: 'نوع ارز', key: 'currency', width: '200px' },
-  { title: 'نوع عقد', key: 'contractType', width: '150px' },
+  { title: 'نوع عقد', key: 'contractType', width: '400px' },
   { title: 'نوع محصول', key: 'facility', width: '500px' },
-  { title: 'نحوه بازپرداخت', key: 'repaymentType', width: '250px' },
+  { title: 'نحوه بازپرداخت', key: 'repaymentType', width: '200px' },
   { title: 'نرخ ترجیحی', key: 'preferentialRate', width: '200px' },
-  { title: 'پیش دریافت', key: 'advancePayment', width: '250px' },
+  { title: 'پیش دریافت', key: 'advancePayment', width: '200px' },
   { title: 'مدت (روز)', key: 'durationDay', width: '200px' },
-  { title: 'مبلغ', key: 'amount', width: '200px' },
+  { title: 'مبلغ', key: 'amount', width: '50px' },
   { title: 'عملیات', key: 'actions', align: 'center' as const, width: '100px' }
 ];
 

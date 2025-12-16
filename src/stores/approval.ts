@@ -30,6 +30,36 @@ export const useApprovalStore = defineStore('approvalStore', {
       }
     },
 
+    removeCustomerFacilities() {
+      this.customerInfo = {
+        ...this.customerInfo,
+        facilities: undefined
+      };
+    },
+
+    removeCustomerGuarantee() {
+      this.customerInfo = {
+        ...this.customerInfo,
+        guarantee: undefined
+      };
+    },
+    
+
+    removeCustomerLc() {
+      this.customerInfo = {
+        ...this.customerInfo,
+        lc: undefined
+      };
+    },
+    
+
+    removeCustomerGreenLicense() {
+      this.customerInfo = {
+        ...this.customerInfo,
+        greenLicense: undefined
+      };
+    },
+
     setRequestItems(payload: { facilities?: Facility[]; guarantee?: Guarantee[]; lc?: Lc[]; greenLicense?: GreenLicense[] }) {
       if (payload.facilities !== undefined) {
         this.facilitiesItems = payload.facilities

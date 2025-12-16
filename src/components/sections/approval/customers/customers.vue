@@ -245,7 +245,8 @@ function handleSaveFacility(data: any) {
 }
 
 function handleDeleteFacility(item: any) {
-  // Handle deleting facility
+  approvalStore.removeCustomerFacilities();
+  facilitiesData.value = [];
 }
 
 function handleSaveLC(data: any) {
@@ -253,7 +254,8 @@ function handleSaveLC(data: any) {
 }
 
 function handleDeleteLC(item: any) {
-  // Handle deleting LC
+  approvalStore.removeCustomerLc();
+  lcData.value = [];
 }
 
 function handleSaveGuarantee(data: any) {
@@ -261,7 +263,8 @@ function handleSaveGuarantee(data: any) {
 }
 
 function handleDeleteGuarantee(item: any) {
-  // Handle deleting guarantee
+  approvalStore.removeCustomerGuarantee();
+  guaranteeData.value = [];
 }
 
 function handleSaveGreenLicense(data: any) {
@@ -269,7 +272,8 @@ function handleSaveGreenLicense(data: any) {
 }
 
 function handleDeleteGreenLicense(item: any) {
-  // Handle deleting green license
+  approvalStore.removeCustomerGreenLicense();
+  greenLicenseData.value = [];
 }
 
 defineExpose({ submitData });
