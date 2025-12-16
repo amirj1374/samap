@@ -79,7 +79,7 @@ export const useApprovalStore = defineStore('approvalStore', {
       if (!this.loanRequestDetailList) {
         this.loanRequestDetailList = {
           summaryRequest: {} as SummaryDto,
-          facilities: [] as FacilitiesRequest[],
+          facilities,
           guarantee: [] as GuaranteeRequest[],
           lc: [] as LcRequest[],
           greenLicense: [] as GreenLicense[]
@@ -94,7 +94,7 @@ export const useApprovalStore = defineStore('approvalStore', {
         this.loanRequestDetailList = {
           summaryRequest: {} as SummaryDto,
           facilities: [] as FacilitiesRequest[],
-          guarantee: [] as GuaranteeRequest[],
+          guarantee,
           lc: [] as LcRequest[],
           greenLicense: [] as GreenLicense[]
         }
@@ -109,7 +109,7 @@ export const useApprovalStore = defineStore('approvalStore', {
           summaryRequest: {} as SummaryDto,
           facilities: [] as FacilitiesRequest[],
           guarantee: [] as GuaranteeRequest[],
-          lc: [] as LcRequest[],
+          lc,
           greenLicense: [] as GreenLicense[]
         }
       } else {
@@ -124,7 +124,7 @@ export const useApprovalStore = defineStore('approvalStore', {
           facilities: [] as FacilitiesRequest[],
           guarantee: [] as GuaranteeRequest[],
           lc: [] as LcRequest[],
-          greenLicense: [] as GreenLicense[]
+          greenLicense
         }
       } else {
         this.loanRequestDetailList.greenLicense = greenLicense

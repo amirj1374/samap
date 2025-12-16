@@ -363,7 +363,6 @@
 <script setup lang="ts">
 import CollateralInputDialog from '@/components/approval/CollateralInputDialog.vue';
 import FacilityProductDialog from '@/components/approval/FacilityProductDialog.vue';
-import { MoneyInput } from '@amirjalili1374/ui-kit';
 import { ApprovalTypeOptions } from '@/constants/enums/approval';
 import { RepaymentTypeOptions } from '@/constants/enums/repaymentType';
 import { api } from '@/services/api';
@@ -372,6 +371,7 @@ import { useBaseStore } from '@/stores/base';
 import { useCustomizerStore } from '@/stores/customizer';
 import type { CollateralDto, ContractType, FacilitiesRequest, FacilityDto, FacilitySelection } from '@/types/approval/approvalType';
 import { formatNumberWithCommas } from '@/utils/number-formatter';
+import { MoneyInput } from '@amirjalili1374/ui-kit';
 import { IconPencil, IconTrash, IconX } from '@tabler/icons-vue';
 import { computed, onMounted, reactive, ref, watch } from 'vue';
 const customizerStore = useCustomizerStore();
@@ -707,6 +707,8 @@ function saveFacility() {
       emit('edit', facilityData);
     }
   } else {
+    // Push locally so the first create immediately appears in the table
+    facilities.value = [...facilities.value, facilityData];
     emit('save', facilityData);
   }
   closeDialog();

@@ -300,7 +300,6 @@
 
 <script setup lang="ts">
 import CollateralInputDialog from '@/components/approval/CollateralInputDialog.vue';
-import { MoneyInput } from '@amirjalili1374/ui-kit';
 import { ApprovalTypeOptions } from '@/constants/enums/approval';
 import { RepaymentTypeOptions } from '@/constants/enums/repaymentType';
 import { api } from '@/services/api';
@@ -309,6 +308,7 @@ import { useBaseStore } from '@/stores/base';
 import type { CollateralDto, ContractType, FacilityDto, LcRequest } from '@/types/approval/approvalType';
 import { CreditContractTypeOptions } from '@/types/enums/global';
 import { formatNumberWithCommas } from '@/utils/number-formatter';
+import { MoneyInput } from '@amirjalili1374/ui-kit';
 import { IconPencil, IconTrash, IconX } from '@tabler/icons-vue';
 import { computed, onMounted, reactive, ref, watch } from 'vue';
 
@@ -490,7 +490,10 @@ function saveLc() {
       emit('edit', facilityData);
     }
   } else {
+    // For new records, update local list so the table shows the first item immediately
     lc.value = [...lc.value, facilityData];
+    // Also notify parent so it can update its refs/store, same pattern as other sections
+    emit('save', facilityData);
   }
   closeDialog();
 }

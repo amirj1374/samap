@@ -31,13 +31,13 @@ const sidebarItem: menu[] = [
   {
     title: 'داشبورد',
     icon: IconHome,
-    to: '/',
+    to: '/'
   },
   {
     title: 'درخواست مصوبه جدید',
     icon: IconPencilPlus,
     to: '/approval',
-    permissionKey: 'approval_new',
+    permissionKey: 'approval_new'
   },
   {
     title: 'ویرایش مصوبه',
@@ -61,7 +61,7 @@ const sidebarItem: menu[] = [
     title: 'گزارش عملیات',
     icon: IconCheckupList,
     to: '/flowReport',
-    permissionKey: ''
+    permissionKey: 'approvalSignerReport'
   },
   {
     title: 'اطلاعات پایه',
@@ -85,7 +85,7 @@ const sidebarItem: menu[] = [
         icon: IconDatabase,
         to: '/base/baseGroup',
         permissionKey: 'flowManagement'
-      },
+      }
       // {
       //   title: 'گروه ضمانتنامه',
       //   icon: IconDatabase,
