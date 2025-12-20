@@ -29,16 +29,17 @@ const showError = ref(false);
 const loanRequestId = ref<string>('');
 
 onMounted(async () => {
-  const response = await api.cartable.getApprovalByCase(id as string);
-  if (response.status === 200) {
-    console.log('Approval by case:', response.data);
-  }
+
 });
 // Steps array for AppStepper
 const steps = [
   {
+    title: 'مشاهده وضعیت پرونده ',
+    section: defineAsyncComponent(() => import('./review/review.vue'))
+  },
+  {
     title: 'پیشنهاد اعتباری',
-    section: defineAsyncComponent(() => import('@/components/sections/cartable/directiveReport/step-one/step-one.vue'))
+    section: defineAsyncComponent(() => import('./creditOffer/creditOffer.vue'))
   },
   {
     title: 'مشاهده گزارش ابلاغیه',

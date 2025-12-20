@@ -7,12 +7,15 @@ import { computed, defineAsyncComponent, nextTick, onMounted, ref, watch } from 
 const Facilities = defineAsyncComponent(() => import('@/components/sections/approval/approvalType/Facilities.vue'));
 const LetterOfCredit = defineAsyncComponent(() => import('@/components/sections/approval/approvalType/LetterOfCredit.vue'));
 const Guarantee = defineAsyncComponent(() => import('@/components/sections/approval/approvalType/Guarantee.vue'));
-const GreenLicenseComponent = defineAsyncComponent(() => import('@/components/sections/approval/approvalType/approvalGuaranteeLicense.vue'));
+const GreenLicenseComponent = defineAsyncComponent(
+  () => import('@/components/sections/approval/approvalType/approvalGuaranteeLicense.vue')
+);
 
 // Props
 const props = defineProps<{
   loanRequestId?: string;
   cartableId?: string;
+  cartableIdCase?: string;
 }>();
 
 // Tab Management
@@ -37,10 +40,7 @@ const greenLicenseData = ref<GreenLicense[]>([]);
 
 // Computed property to check if any data exists
 const hasAnyData = computed(() => {
-  return facilitiesData.value.length > 0 || 
-         guaranteeData.value.length > 0 || 
-         lcData.value.length > 0 || 
-         greenLicenseData.value.length > 0;
+  return facilitiesData.value.length > 0 || guaranteeData.value.length > 0 || lcData.value.length > 0 || greenLicenseData.value.length > 0;
 });
 
 // Computed property to determine request type
@@ -54,14 +54,14 @@ const requestType = computed(() => {
 const fetchApprovalRequestData = async () => {
   try {
     loading.value = true;
-    
+
     // Validate that at least one prop is provided
-    if (!props.loanRequestId && !props.cartableId) {
+    if (!props.loanRequestId && !props.cartableId && !props.cartableIdCase) {
       throw new Error('Either loanRequestId or cartableId must be provided');
     }
-    
+
     let response;
-    
+
     // Fetch data based on which prop is provided
     if (props.loanRequestId) {
       console.log('Fetching loan request detail for ID:', props.loanRequestId);
@@ -69,8 +69,11 @@ const fetchApprovalRequestData = async () => {
     } else if (props.cartableId) {
       console.log('Fetching cartable detail for ID:', props.cartableId);
       response = await api.cartable.getCarableIdtDetail(props.cartableId);
+    } else if (props.cartableIdCase) {
+      console.log('Fetching cartable detail for ID:', props.cartableIdCase);
+      response = await api.cartable.getApprovalByCase(props.cartableIdCase);
     }
-    
+
     if (response && response.status === 200 && response.data) {
       const data = response.data;
       console.log('data', data);
@@ -141,44 +144,52 @@ watch(activeTab, async (newTab) => {
 });
 
 // Watch for data changes and set in child components when they become available
-watch([facilitiesData, guaranteeData, lcData, greenLicenseData], async () => {
-  await nextTick();
-  if (facilitiesData.value.length > 0 && facilitiesRef.value) {
-    facilitiesRef.value.facilities = facilitiesData.value;
-  }
-  if (guaranteeData.value.length > 0 && guaranteeRef.value) {
-    guaranteeRef.value.guarantee = guaranteeData.value;
-  }
-  if (lcData.value.length > 0 && lcRef.value) {
-    lcRef.value.lc = lcData.value;
-  }
-  if (greenLicenseData.value.length > 0 && greenLicenseRef.value) {
-    greenLicenseRef.value.greenLicense = greenLicenseData.value;
-  }
-}, { deep: true });
+watch(
+  [facilitiesData, guaranteeData, lcData, greenLicenseData],
+  async () => {
+    await nextTick();
+    if (facilitiesData.value.length > 0 && facilitiesRef.value) {
+      facilitiesRef.value.facilities = facilitiesData.value;
+    }
+    if (guaranteeData.value.length > 0 && guaranteeRef.value) {
+      guaranteeRef.value.guarantee = guaranteeData.value;
+    }
+    if (lcData.value.length > 0 && lcRef.value) {
+      lcRef.value.lc = lcData.value;
+    }
+    if (greenLicenseData.value.length > 0 && greenLicenseRef.value) {
+      greenLicenseRef.value.greenLicense = greenLicenseData.value;
+    }
+  },
+  { deep: true }
+);
 
 // Watch for refs to be available and set data
-watch([facilitiesRef, guaranteeRef, lcRef, greenLicenseRef], async () => {
-  await nextTick();
-  if (facilitiesData.value.length > 0 && facilitiesRef.value) {
-    facilitiesRef.value.facilities = facilitiesData.value;
-  }
-  if (guaranteeData.value.length > 0 && guaranteeRef.value) {
-    guaranteeRef.value.guarantee = guaranteeData.value;
-  }
-  if (lcData.value.length > 0 && lcRef.value) {
-    lcRef.value.lc = lcData.value;
-  }
-  if (greenLicenseData.value.length > 0 && greenLicenseRef.value) {
-    greenLicenseRef.value.greenLicense = greenLicenseData.value;
-  }
-}, { immediate: true });
+watch(
+  [facilitiesRef, guaranteeRef, lcRef, greenLicenseRef],
+  async () => {
+    await nextTick();
+    if (facilitiesData.value.length > 0 && facilitiesRef.value) {
+      facilitiesRef.value.facilities = facilitiesData.value;
+    }
+    if (guaranteeData.value.length > 0 && guaranteeRef.value) {
+      guaranteeRef.value.guarantee = guaranteeData.value;
+    }
+    if (lcData.value.length > 0 && lcRef.value) {
+      lcRef.value.lc = lcData.value;
+    }
+    if (greenLicenseData.value.length > 0 && greenLicenseRef.value) {
+      greenLicenseRef.value.greenLicense = greenLicenseData.value;
+    }
+  },
+  { immediate: true }
+);
 
 // Watch for prop changes and refetch data
 watch(
-  () => [props.loanRequestId, props.cartableId],
+  () => [props.loanRequestId, props.cartableId, props.cartableIdCase],
   () => {
-    if (props.loanRequestId || props.cartableId) {
+    if (props.loanRequestId || props.cartableId || props.cartableIdCase) {
       fetchApprovalRequestData();
     }
   },
@@ -199,7 +210,7 @@ onMounted(async () => {
       <v-progress-circular indeterminate color="primary" size="64"></v-progress-circular>
       <p class="mt-4 text-body-1">در حال بارگذاری اطلاعات درخواست مصوبه...</p>
     </div>
-    
+
     <!-- Content when data is loaded -->
     <div v-else>
       <v-tabs v-model="activeTab" class="mb-2">
@@ -208,52 +219,50 @@ onMounted(async () => {
         <v-tab value="lc" v-if="lcData.length > 0">اعتبار اسنادی</v-tab>
         <v-tab value="greenLicense" v-if="greenLicenseData.length > 0">تضامین جواز سبز</v-tab>
       </v-tabs>
-      
+
       <!-- Use v-show to preserve component state when switching tabs -->
-      <Facilities 
-        v-show="activeTab === 'facilities'" 
+      <Facilities
+        v-show="activeTab === 'facilities'"
         ref="facilitiesRef"
         :loading="false"
         :readonly="true"
-        @save="handleSaveFacility" 
-        @delete="handleDeleteFacility" 
-        @update:facilities="facilitiesData = $event" 
+        @save="handleSaveFacility"
+        @delete="handleDeleteFacility"
+        @update:facilities="facilitiesData = $event"
       />
-      <Guarantee 
-        v-show="activeTab === 'guarantee'" 
+      <Guarantee
+        v-show="activeTab === 'guarantee'"
         ref="guaranteeRef"
         :loading="false"
         :readonly="true"
-        @save="handleSaveGuarantee" 
-        @delete="handleDeleteGuarantee" 
-        @update:guarantee="guaranteeData = $event" 
+        @save="handleSaveGuarantee"
+        @delete="handleDeleteGuarantee"
+        @update:guarantee="guaranteeData = $event"
       />
-      <LetterOfCredit 
-        v-show="activeTab === 'lc'" 
+      <LetterOfCredit
+        v-show="activeTab === 'lc'"
         ref="lcRef"
         :loading="false"
         :readonly="true"
-        @save="handleSaveLC" 
-        @delete="handleDeleteLC" 
-        @update:lc="lcData = $event" 
+        @save="handleSaveLC"
+        @delete="handleDeleteLC"
+        @update:lc="lcData = $event"
       />
-      <GreenLicenseComponent 
-        v-show="activeTab === 'greenLicense'" 
+      <GreenLicenseComponent
+        v-show="activeTab === 'greenLicense'"
         ref="greenLicenseRef"
         :loading="false"
         :readonly="true"
-        @save="handleSaveGreenLicense" 
-        @delete="handleDeleteGreenLicense" 
-        @update:greenLicense="greenLicenseData = $event" 
+        :period="true"
+        @save="handleSaveGreenLicense"
+        @delete="handleDeleteGreenLicense"
+        @update:greenLicense="greenLicenseData = $event"
       />
-      
-      <v-alert v-if="!hasAnyData" 
-               type="info" variant="tonal">
-        هیچ درخواست مصوبه‌ای یافت نشد
-      </v-alert>
+
+      <v-alert v-if="!hasAnyData" type="info" variant="tonal"> هیچ درخواست مصوبه‌ای یافت نشد </v-alert>
     </div>
   </div>
-  
+
   <v-snackbar v-model="showError" color="error" timeout="5500">
     {{ error }}
   </v-snackbar>

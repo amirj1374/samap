@@ -471,3 +471,8 @@ export interface ApprovalRequest {
   status: string;
   trackingCode: string;
 }
+
+export interface ExpiryDateDTO {
+  id: number;
+  expiryDate: string;
+}

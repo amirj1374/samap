@@ -133,8 +133,8 @@ const tableKey = ref(0);
 const preApprovalReport = {
   'گزارش پیش مصوبه اعتبارات': 'preApprovalReport/{id}'
 };
-const directiveReport = {
-  'گزارش ابلاغیه': 'directiveReport/{id}'
+const verification = {
+  'عملیات تایید': 'directiveReport/{id}'
 };
 
 const regionPreApprovalReport = {
@@ -212,7 +212,7 @@ async function handleReferenceSuccess() {
 const getDynamicRoutes = (item: any) => {
   const baseRoutes: Record<string, string> = {
     ...(permissionsStore.hasMenuPermission('preApprovalReport') && item.status === 'IN_PROGRESS' ? preApprovalReport : {}),
-    ...(permissionsStore.hasMenuPermission('directiveReport') && item.status === 'IN_PROGRESS' ? directiveReport : {}),
+    ...(permissionsStore.hasMenuPermission('directiveReport') && item.status === 'IN_PROGRESS' ? verification : {}),
     ...(permissionsStore.hasMenuPermission('regionPreApprovalReport') && item.status === 'IN_PROGRESS' ? regionPreApprovalReport : {}),
     ...(permissionsStore.hasMenuPermission('') ? flowReport : {})
   };

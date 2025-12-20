@@ -70,7 +70,7 @@ const MainRoutes = {
       name: 'directiveReport',
       path: '/directiveReport/:id',
       meta: { requiresAuth: false, permission: 'directiveReport' },
-      component: () => import('@/components/sections/cartable/directiveReport/directiveReport.vue')
+      component: () => import('@/components/sections/cartable/directiveReport/verification.vue')
     },
     {
       name: 'regionPreApprovalReport',
@@ -101,7 +101,7 @@ const MainRoutes = {
       path: '/base/baseGroup',
       meta: { requiresAuth: false, permission: '' },
       component: () => import('@/views/base/baseGroup/baseGroup.vue')
-    },
+    }
   ]
 };
 

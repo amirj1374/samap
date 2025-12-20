@@ -88,6 +88,17 @@
                   :disabled="props.readonly"
                 />
               </v-col>
+              <v-col cols="12" md="4">
+                <shamsi-date-picker
+                  v-if="props.period"
+                  v-model="formData.period"
+                  label="مدت"
+                  variant="outlined"
+                  density="comfortable"
+                  hide-details="auto"
+                  :rules="[required]"
+                />
+              </v-col>
             </v-row>
             <v-row>
               <v-col cols="12">
@@ -148,6 +159,16 @@
             >
               {{ 'ذخیره' }}
             </v-btn>
+            <v-btn
+              v-if="props.period"
+              color="primary"
+              @click="savePeriodGreenLicense"
+              :loading="loading"
+              :disabled="!isFormValid || !collateralRequired"
+            >
+              {{ 'ذخیره' }}
+            </v-btn>
+
             <v-btn v-if="!props.readonly" color="error" variant="text" @click="closeDialog"> انصراف</v-btn>
             <v-btn v-if="props.readonly" color="primary" variant="text" @click="closeDialog"> بستن</v-btn>
           </div>
@@ -185,7 +206,7 @@
 
 <script setup lang="ts">
 import CollateralInputDialog from '@/components/approval/CollateralInputDialog.vue';
-import { MoneyInput } from '@amirjalili1374/ui-kit';
+import { MoneyInput, ShamsiDatePicker } from '@amirjalili1374/ui-kit';
 import { ApprovalTypeOptions } from '@/constants/enums/approval';
 import { useApprovalStore } from '@/stores/approval';
 import { useBaseStore } from '@/stores/base';
@@ -193,6 +214,8 @@ import type { CollateralDto, GreenLicense } from '@/types/approval/approvalType'
 import { formatNumberWithCommas } from '@/utils/number-formatter';
 import { IconPencil, IconTrash, IconX } from '@tabler/icons-vue';
 import { computed, onMounted, reactive, ref, watch } from 'vue';
+import { number } from 'yup';
+import { api } from '@/services/api';
 
 const baseStore = useBaseStore();
 const approvalStore = useApprovalStore();
@@ -232,6 +255,7 @@ const dynamicSuffix = computed(() => {
 const props = defineProps<{
   loading?: boolean;
   readonly?: boolean;
+  period?: boolean;
 }>();
 const emit = defineEmits<{
   (e: 'save', data: GreenLicense): void;
@@ -244,7 +268,8 @@ const formData = reactive({
   approvalType: '',
   currency: '',
   amount: 0,
-  collateral: true
+  collateral: true,
+  period: ''
 });
 
 const headers = [
@@ -345,6 +370,15 @@ function saveGreenLicense() {
   }
   emit('update:greenLicense', greenLicense.value);
   closeDialog();
+}
+
+function savePeriodGreenLicense() {
+  if (!isFormValid.value) return;
+  const expiryDateData: any = {
+    id: editingId.value,
+    expiryDate: formData.period
+  };
+  const response = api.cartable.saveExpiryDate(expiryDateData);
 }
 
 function deleteItem(item: GreenLicense) {
