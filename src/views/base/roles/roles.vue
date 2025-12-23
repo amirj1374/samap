@@ -74,7 +74,6 @@ function handleReferenceSuccess() {
 <template>
   <BaseBreadcrumb :title="page.title" :breadcrumbs="breadcrumbs"></BaseBreadcrumb>
   <!-- Custom Data Table Component -->
-  <div class="upload-form">
     <CustomDataTable
       ref="tableRef"
       :apiResource="`back/api/v1/department-role`"
@@ -90,7 +89,6 @@ function handleReferenceSuccess() {
         },
       ]"
     />
-  </div>
 </template>
 <style scoped>
 .upload-page {

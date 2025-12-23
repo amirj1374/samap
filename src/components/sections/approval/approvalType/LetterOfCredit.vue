@@ -203,6 +203,17 @@
                   :disabled="props.readonly"
                 />
               </v-col>
+              <v-col cols="12" md="4" v-if="props.period">
+                <v-text-field
+                  v-model="formData.expiryDate"
+                  label=" مدت اعتبار مصوبه"
+                  variant="outlined"
+                  density="comfortable"
+                  hide-details="auto"
+                  type="number"
+                  :rules="[required]"
+                />
+              </v-col>
             </v-row>
             <v-row>
               <v-col cols="12">
@@ -263,6 +274,15 @@
             >
               {{ 'ذخیره' }}
             </v-btn>
+            <v-btn
+              v-if="props.period"
+              color="primary"
+              @click="savePeriodLc"
+              :loading="loading"
+              :disabled="!expiryDateValid"
+            >
+              {{ 'ذخیره' }}
+            </v-btn>
             <v-btn v-if="!props.readonly" color="error" variant="text" @click="closeDialog"> انصراف</v-btn>
             <v-btn v-if="props.readonly" color="error" variant="text" @click="closeDialog"> بستن</v-btn>
           </div>
@@ -291,8 +311,8 @@
       </v-card>
     </v-dialog>
 
-    <!-- Error Snackbar -->
-    <v-snackbar v-model="showError" color="error" timeout="3000">
+    <!-- Error/Success Snackbar -->
+    <v-snackbar v-model="showError" :color="snackbarColor" timeout="3000">
       {{ error }}
     </v-snackbar>
   </div>
@@ -325,6 +345,7 @@ const showDeleteConfirm = ref(false);
 const collateralToDelete = ref<number | null>(null);
 const error = ref('');
 const showError = ref(false);
+const snackbarColor = ref<'error' | 'success'>('error');
 const selectedCollaterals = ref<
   Array<{
     collateral: CollateralDto;
@@ -346,6 +367,7 @@ const collateralTableItems = computed(() =>
 const props = defineProps<{
   loading?: boolean;
   readonly?: boolean;
+  period?: boolean;
 }>();
 const emit = defineEmits<{
   (e: 'save', data: LcRequest): void;
@@ -354,6 +376,7 @@ const emit = defineEmits<{
   (e: 'update:lc', lc: LcRequest[]): void;
 }>();
 const collateralRequired = computed(() => selectedCollaterals.value.length > 0);
+const expiryDateValid = computed(() => formData.expiryDate && formData.expiryDate.trim() !== '');
 const formData = reactive({
   approvalType: '',
   currency: '',
@@ -365,7 +388,8 @@ const formData = reactive({
   collateral: true,
   intermediatePayment: '',
   advancePayment: '',
-  creditContractType: ''
+  creditContractType: '',
+  expiryDate: ''
 });
 
 const headers = [
@@ -450,6 +474,7 @@ function closeDialog() {
 
 function resetForm() {
   formData.amount = 0;
+  formData.expiryDate = '';
   selectedCollaterals.value = [];
   form.value?.reset();
 }
@@ -496,6 +521,30 @@ function saveLc() {
     emit('save', facilityData);
   }
   closeDialog();
+}
+
+async function savePeriodLc() {
+  try {
+    const expiryDateData: any = {
+      id: editingId.value,
+      expiryDate: Number(formData.expiryDate)
+    };
+    const response = await api.cartable.saveExpiryDate(expiryDateData);
+    if (response.status === 200) {
+      error.value = 'مدت اعتبار مصوبه با موفقیت ذخیره شد';
+      snackbarColor.value = 'success';
+      showError.value = true;
+      closeDialog();
+    } else {
+      error.value = 'خطا در ذخیره مدت اعتبار مصوبه';
+      snackbarColor.value = 'error';
+      showError.value = true;
+    }
+  } catch (err: any) {
+    error.value = err?.message || 'خطا در ذخیره مدت اعتبار مصوبه';
+    snackbarColor.value = 'error';
+    showError.value = true;
+  }
 }
 
 function deleteItem(item: LcRequest) {

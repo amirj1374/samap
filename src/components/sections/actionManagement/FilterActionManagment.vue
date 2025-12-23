@@ -10,6 +10,8 @@
           label="دپارتمان مبدا"
           variant="outlined"
           density="comfortable"
+          attach
+          :menu-props="{ zIndex: 20000 }"
         />
       </v-col>
       <v-col cols="12" md="4">
@@ -21,6 +23,8 @@
           label="دپارتمان مقصد"
           variant="outlined"
           density="comfortable"
+          attach
+          :menu-props="{ zIndex: 20000 }"
         />
       </v-col>
       <v-col cols="12" md="4">
@@ -32,6 +36,8 @@
           label="نقش مبدا"
           variant="outlined"
           density="comfortable"
+          attach
+          :menu-props="{ zIndex: 20000 }"
         />
       </v-col>
       <v-col cols="12" md="4">
@@ -43,7 +49,8 @@
           label="نقش مقصد"
           variant="outlined"
           density="comfortable"
-
+          attach
+          :menu-props="{ zIndex: 20000 }"
         />
       </v-col>
       <v-col cols="12" md="4">
@@ -55,18 +62,16 @@
           label="نوع عملیات"
           variant="outlined"
           density="comfortable"
+          attach
+          :menu-props="{ zIndex: 20000 }"
         />
       </v-col>
     </v-row>
     <!-- Filter Actions -->
     <v-row class="mt-4">
       <v-col cols="12" class="d-flex justify-center gap-2">
-        <v-btn color="error" variant="outlined" @click="clearFilters">
-          پاک کردن فیلترها
-        </v-btn>
-        <v-btn color="primary" @click="applyFilters">
-          اعمال فیلتر
-        </v-btn>
+        <v-btn color="error" variant="outlined" @click="clearFilters"> پاک کردن فیلترها </v-btn>
+        <v-btn color="primary" @click="applyFilters"> اعمال فیلتر </v-btn>
       </v-col>
     </v-row>
   </div>
@@ -98,12 +103,12 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   'update:modelValue': [value: FilterModel];
-  'apply': [value: FilterModel];
+  apply: [value: FilterModel];
 }>();
 
 // Clear all filters
 const clearFilters = () => {
-  Object.keys(filterModel).forEach(key => {
+  Object.keys(filterModel).forEach((key) => {
     filterModel[key as keyof FilterModel] = '';
   });
   emit('update:modelValue', { ...filterModel });
@@ -120,7 +125,7 @@ const filterModel = reactive<FilterModel>({
   toDepartmentLevel: '',
   fromRole: '',
   toRole: '',
-  actionType: '',
+  actionType: ''
 });
 
 // Update form when modelValue changes (for editing)

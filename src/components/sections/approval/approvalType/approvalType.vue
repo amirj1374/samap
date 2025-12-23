@@ -11,7 +11,7 @@ const customizerStore = useCustomizerStore();
 const Facilities = defineAsyncComponent(() => import('./Facilities.vue'));
 const LetterOfCredit = defineAsyncComponent(() => import('./LetterOfCredit.vue'));
 const Guarantee = defineAsyncComponent(() => import('./Guarantee.vue'));
-const GreenLicense = defineAsyncComponent(() => import('./approvalGuaranteeLicense.vue'));
+const GreenLicense = defineAsyncComponent(() => import('./approvalGreenLicense.vue'));
 const approvalStore = useApprovalStore();
 
 // Environment detection

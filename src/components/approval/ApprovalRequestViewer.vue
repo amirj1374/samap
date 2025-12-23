@@ -7,9 +7,7 @@ import { computed, defineAsyncComponent, nextTick, onMounted, ref, watch } from 
 const Facilities = defineAsyncComponent(() => import('@/components/sections/approval/approvalType/Facilities.vue'));
 const LetterOfCredit = defineAsyncComponent(() => import('@/components/sections/approval/approvalType/LetterOfCredit.vue'));
 const Guarantee = defineAsyncComponent(() => import('@/components/sections/approval/approvalType/Guarantee.vue'));
-const GreenLicenseComponent = defineAsyncComponent(
-  () => import('@/components/sections/approval/approvalType/approvalGuaranteeLicense.vue')
-);
+const GreenLicenseComponent = defineAsyncComponent(() => import('@/components/sections/approval/approvalType/approvalGreenLicense.vue'));
 
 // Props
 const props = defineProps<{
@@ -244,6 +242,7 @@ onMounted(async () => {
         ref="lcRef"
         :loading="false"
         :readonly="true"
+        :period="true"
         @save="handleSaveLC"
         @delete="handleDeleteLC"
         @update:lc="lcData = $event"

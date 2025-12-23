@@ -1,6 +1,5 @@
 <template>
   <BaseBreadcrumb :title="page.title" :breadcrumbs="breadcrumbs"></BaseBreadcrumb>
-  <div class="upload-form">
     <CustomDataTable
       ref="dataTableRef"
       :headers="headers"
@@ -8,9 +7,8 @@
       :show-pagination="true"
       :auto-fetch="true"
       :height="550"
-      :actions="['create', 'edit', 'delete']"
+      :actions="[ 'edit', 'delete']"
     />
-  </div>
 </template>
 
 <script lang="ts" setup>

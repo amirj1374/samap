@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { ShamsiDatePicker, ConfirmDialog, DownloadButton } from '@amirjalili1374/ui-kit';
-import { api } from '@/services/api';
-import type { ActionData, SubmitReferencePayload, ValidRole } from '@/types/cartable/cartableTypes';
-import { onMounted, ref, watch, computed } from 'vue';
 import ApprovalRequestViewer from '@/components/approval/ApprovalRequestViewer.vue';
+import { api } from '@/services/api';
 import { usePermissionsStore } from '@/stores/permissions';
+import type { ActionData, SubmitReferencePayload, ValidRole } from '@/types/cartable/cartableTypes';
+import { ConfirmDialog, DownloadButton, ShamsiDatePicker } from '@amirjalili1374/ui-kit';
+import { computed, onMounted, ref, watch } from 'vue';
 
 const confirmDialog = ref(false);
 const permissionsStore = usePermissionsStore();
@@ -19,7 +19,7 @@ const snackbarColor = ref<string>('');
 const snackbar = ref<boolean>(false);
 const error = ref<string>('');
 const showError = ref(false);
-const selectedDate = ref<string | null>(null);
+const selectedDate = ref<string | undefined>(undefined);
 
 // Watch for error changes
 watch(error, (newError) => {
@@ -186,6 +186,7 @@ const handleValidUser = async (role: ValidRole) => {
   });
   if (res?.data) {
     validUserOptions.value = res.data;
+    console.log(validUserOptions.value);
     selectedValidUser.value = []; // Reset to empty array instead of null
   } else {
     validUserOptions.value = [];
@@ -202,13 +203,13 @@ const roleOptions = computed(() =>
     : []
 );
 
-watch(validUserOptions, (newOptions) => {
-  if (newOptions.length > 0) {
-    selectedValidUser.value = []; // Reset to empty array instead of selecting first item
-  } else {
-    selectedValidUser.value = [];
-  }
-});
+// watch(validUserOptions, (newOptions) => {
+//   if (newOptions.length > 0) {
+//     selectedValidUser.value = []; // Reset to empty array instead of selecting first item
+//   } else {
+//     selectedValidUser.value = [];
+//   }
+// });
 </script>
 
 <template>
@@ -242,7 +243,7 @@ watch(validUserOptions, (newOptions) => {
           v-model="selectedValidUser"
           :items="validUserOptions"
           item-title="name"
-          item-value="id"
+          item-value="username"
           label="انتخاب کاربر"
           variant="outlined"
           return-object

@@ -88,14 +88,14 @@
                   :disabled="props.readonly"
                 />
               </v-col>
-              <v-col cols="12" md="4">
-                <shamsi-date-picker
-                  v-if="props.period"
-                  v-model="formData.period"
-                  label="مدت"
+              <v-col cols="12" md="4" v-if="props.period">
+                <v-text-field
+                  v-model="formData.expiryDate"
+                  label=" مدت اعتبار مصوبه"
                   variant="outlined"
                   density="comfortable"
                   hide-details="auto"
+                  type="number"
                   :rules="[required]"
                 />
               </v-col>
@@ -164,7 +164,7 @@
               color="primary"
               @click="savePeriodGreenLicense"
               :loading="loading"
-              :disabled="!isFormValid || !collateralRequired"
+              :disabled="!expiryDateValid"
             >
               {{ 'ذخیره' }}
             </v-btn>
@@ -197,8 +197,8 @@
       </v-card>
     </v-dialog>
 
-    <!-- Error Snackbar -->
-    <v-snackbar v-model="showError" color="error" timeout="3000">
+    <!-- Error/Success Snackbar -->
+    <v-snackbar v-model="showError" :color="snackbarColor" timeout="3000">
       {{ error }}
     </v-snackbar>
   </div>
@@ -206,16 +206,15 @@
 
 <script setup lang="ts">
 import CollateralInputDialog from '@/components/approval/CollateralInputDialog.vue';
-import { MoneyInput, ShamsiDatePicker } from '@amirjalili1374/ui-kit';
 import { ApprovalTypeOptions } from '@/constants/enums/approval';
+import { api } from '@/services/api';
 import { useApprovalStore } from '@/stores/approval';
 import { useBaseStore } from '@/stores/base';
 import type { CollateralDto, GreenLicense } from '@/types/approval/approvalType';
 import { formatNumberWithCommas } from '@/utils/number-formatter';
+import { MoneyInput } from '@amirjalili1374/ui-kit';
 import { IconPencil, IconTrash, IconX } from '@tabler/icons-vue';
 import { computed, onMounted, reactive, ref, watch } from 'vue';
-import { number } from 'yup';
-import { api } from '@/services/api';
 
 const baseStore = useBaseStore();
 const approvalStore = useApprovalStore();
@@ -230,6 +229,7 @@ const showDeleteConfirm = ref(false);
 const collateralToDelete = ref<number | null>(null);
 const error = ref('');
 const showError = ref(false);
+const snackbarColor = ref<'error' | 'success'>('error');
 const selectedCollaterals = ref<
   Array<{
     collateral: CollateralDto;
@@ -246,6 +246,7 @@ const collateralTableItems = computed(() =>
 
 const required = (v: any) => !!v || 'این فیلد الزامی است';
 const collateralRequired = computed(() => selectedCollaterals.value.length > 0);
+const expiryDateValid = computed(() => formData.expiryDate && formData.expiryDate.trim() !== '');
 
 // Dynamic suffix based on currency code
 const dynamicSuffix = computed(() => {
@@ -269,7 +270,7 @@ const formData = reactive({
   currency: '',
   amount: 0,
   collateral: true,
-  period: ''
+  expiryDate: ''
 });
 
 const headers = [
@@ -337,6 +338,7 @@ function closeDialog() {
 
 function resetForm() {
   formData.amount = 0;
+  formData.expiryDate = '';
   selectedCollaterals.value = [];
   form.value?.reset();
 }
@@ -372,13 +374,28 @@ function saveGreenLicense() {
   closeDialog();
 }
 
-function savePeriodGreenLicense() {
-  if (!isFormValid.value) return;
-  const expiryDateData: any = {
-    id: editingId.value,
-    expiryDate: formData.period
-  };
-  const response = api.cartable.saveExpiryDate(expiryDateData);
+async function savePeriodGreenLicense() {
+  try {
+    const expiryDateData: any = {
+      id: editingId.value,
+      expiryDate: Number(formData.expiryDate)
+    };
+    const response = await api.cartable.saveExpiryDate(expiryDateData);
+    if (response.status === 200) {
+      error.value = 'مدت اعتبار مصوبه با موفقیت ذخیره شد';
+      snackbarColor.value = 'success';
+      showError.value = true;
+      closeDialog();
+    } else {
+      error.value = 'خطا در ذخیره مدت اعتبار مصوبه';
+      snackbarColor.value = 'error';
+      showError.value = true;
+    }
+  } catch (err: any) {
+    error.value = err?.message || 'خطا در ذخیره مدت اعتبار مصوبه';
+    snackbarColor.value = 'error';
+    showError.value = true;
+  }
 }
 
 function deleteItem(item: GreenLicense) {
