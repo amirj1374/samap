@@ -173,5 +173,8 @@ export default (axiosInstance: AxiosInstance) => ({
   },
   saveExpiryDate(payload: ExpiryDateDTO) {
     return axiosInstance.patch(`api/v1/loan-request-detail/expiry-date`, payload);
+  },
+  getAttachmentReport(cartabId: string) {
+    return axiosInstance.get(`api/v1/cartable/${cartabId}/attachment`);
   }
 });

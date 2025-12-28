@@ -2,8 +2,46 @@
   <div class="approval-section">
     <v-form ref="formRef" @submit.prevent="submitForm">
       <v-row>
+        <v-col cols="12" md="3" v-if="attachmentData.formLetterUrl">
+          <DownloadButton
+            :url="attachmentData.formLetterUrl"
+            title="دانلود گزارش ابلاغیه"
+            color="secondary"
+            variant="tonal"
+            filename="directive-report.pdf"
+          />
+        </v-col>
+        <v-col cols="12" md="3" v-if="attachmentData.expertReportUrl">
+          <DownloadButton
+            :url="attachmentData.expertReportUrl"
+            title="دانلود گزارش کارشناسی"
+            color="secondary"
+            variant="tonal"
+            filename="expert-report.pdf"
+          />
+        </v-col>
+        <v-col cols="12" md="3" v-if="attachmentData.report1016Url">
+          <DownloadButton
+            :url="attachmentData.report1016Url"
+            title="دانلود فرم 1016"
+            color="secondary"
+            variant="tonal"
+            filename="form-1016.pdf"
+          />
+        </v-col>
+        <v-col cols="12" md="3" v-if="attachmentData.formCreditApprovalUrl">
+          <DownloadButton
+            :url="attachmentData.formCreditApprovalUrl"
+            title="دانلود فرم پیش مصوبه اعتبارات"
+            color="secondary"
+            variant="tonal"
+            filename="credit-approval-form.pdf"
+          />
+        </v-col>
+      </v-row>
+      <v-row>
         <v-col cols="12" md="12">
-          <ApprovalRequestViewer :cartable-id-case="props.cartableId" />
+          <ApprovalRequestViewer :cartable-id-case="props.cartableId" :period="true" />
         </v-col>
       </v-row>
     </v-form>
@@ -27,10 +65,11 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue';
-import { api } from '@/services/api';
-import { icons } from '@/plugins/mdi-icon';
 import ApprovalRequestViewer from '@/components/approval/ApprovalRequestViewer.vue';
+import { icons } from '@/plugins/mdi-icon';
+import { api } from '@/services/api';
+import { DownloadButton } from '@amirjalili1374/ui-kit';
+import { onMounted, ref } from 'vue';
 
 interface Props {
   cartableId: string;
@@ -48,13 +87,33 @@ const showSuccess = ref(false);
 const showError = ref(false);
 const successMessage = ref('');
 const errorMessage = ref('');
+const attachmentData = ref<{
+  formLetterUrl: string | null;
+  expertReportUrl: string | null;
+  report1016Url: string | null;
+  formCreditApprovalUrl: string | null;
+}>({
+  formLetterUrl: null,
+  expertReportUrl: null,
+  report1016Url: null,
+  formCreditApprovalUrl: null
+});
 
 // Fetch existing data
 const fetchData = async () => {
-  // const response = await api.cartable.getApprovalByCase(props.cartableId);
-  // if (response.status === 200) {
-  //   console.log(response.data);
-  // }
+  try {
+    const response = await api.cartable.getAttachmentReport(props.cartableId);
+    if (response.status === 200 && response.data) {
+      attachmentData.value = {
+        formLetterUrl: response.data.formLetterUrl || null,
+        expertReportUrl: response.data.expertReportUrl || null,
+        report1016Url: response.data.report1016Url || null,
+        formCreditApprovalUrl: response.data.formCreditApprovalUrl || null
+      };
+    }
+  } catch (err) {
+    console.error('Error fetching attachment data:', err);
+  }
 };
 
 // Submit form

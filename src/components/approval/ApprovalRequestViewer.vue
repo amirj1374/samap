@@ -14,6 +14,7 @@ const props = defineProps<{
   loanRequestId?: string;
   cartableId?: string;
   cartableIdCase?: string;
+  period?: boolean;
 }>();
 
 // Tab Management
@@ -224,6 +225,7 @@ onMounted(async () => {
         ref="facilitiesRef"
         :loading="false"
         :readonly="true"
+        :period="props.period"
         @save="handleSaveFacility"
         @delete="handleDeleteFacility"
         @update:facilities="facilitiesData = $event"
@@ -233,6 +235,7 @@ onMounted(async () => {
         ref="guaranteeRef"
         :loading="false"
         :readonly="true"
+        :period="props.period"
         @save="handleSaveGuarantee"
         @delete="handleDeleteGuarantee"
         @update:guarantee="guaranteeData = $event"
@@ -242,7 +245,7 @@ onMounted(async () => {
         ref="lcRef"
         :loading="false"
         :readonly="true"
-        :period="true"
+        :period="props.period"
         @save="handleSaveLC"
         @delete="handleDeleteLC"
         @update:lc="lcData = $event"
@@ -252,7 +255,7 @@ onMounted(async () => {
         ref="greenLicenseRef"
         :loading="false"
         :readonly="true"
-        :period="true"
+        :period="props.period"
         @save="handleSaveGreenLicense"
         @delete="handleDeleteGreenLicense"
         @update:greenLicense="greenLicenseData = $event"
