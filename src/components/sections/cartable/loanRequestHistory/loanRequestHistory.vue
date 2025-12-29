@@ -2,10 +2,6 @@
 import { BaseBreadcrumb, CustomDataTable } from '@amirjalili1374/ui-kit';
 import { computed, ref } from 'vue';
 import { useRoute } from 'vue-router';
-const props = defineProps<{
-  item: any;
-  onSuccess?: () => void;
-}>();
 
 // Get id from route params
 const route = useRoute();
@@ -68,11 +64,9 @@ const queryParams = computed(() => {
 
 // Function for routes that can access item data
 const getLoanRequestHistoryDetails = (item: any) => {
-  // Combine historyId and revId with * separator if both exist, otherwise use id
-  const detailId = item.historyId && item.revId
-    ? `${item.historyId}*${item.revId}`
-    : item.id;
-
+  // Use the id directly as it's already in the format "historyId*revId" from API
+  const detailId = item.id;
+  // Use full path with both parameters
   return {
     'جزییات تاریخچه مصوبه': `/loanRequestHistory/${id.value}/details/${detailId}`
   };
@@ -92,7 +86,6 @@ const tableKey = computed(() => `history-table-${activeTab.value}`);
       <v-tab value="LetterOfCredit">اعتبار اسنادی</v-tab>
       <v-tab value="greenLicense">تضامین جواز سبز</v-tab>
     </v-tabs>
-
     <!-- Single Data Table with dynamic query params based on active tab -->
     <CustomDataTable
       :key="tableKey"
@@ -102,6 +95,7 @@ const tableKey = computed(() => `history-table-${activeTab.value}`);
       :height="450"
       :queryParams="queryParams"
       :routes="getLoanRequestHistoryDetails"
+      :showPagination="false"
     />
   </div>
 </template>

@@ -1,12 +1,10 @@
 <script setup lang="ts">
+import { ApprovalTypeOptions } from '@/constants/enums/approval';
+import { RepaymentTypeOptions } from '@/constants/enums/repaymentType';
+import { LoanRequestStatusOptions } from '@/types/enums/global';
 import { BaseBreadcrumb, CustomDataTable } from '@amirjalili1374/ui-kit';
 import { computed, ref } from 'vue';
 import { useRoute } from 'vue-router';
-
-const props = defineProps<{
-  item: any;
-  onSuccess?: () => void;
-}>();
 
 // Get params from route
 const route = useRoute();
@@ -28,9 +26,6 @@ const revId = computed(() => {
   return null;
 });
 
-// Tab Management
-const activeTab = ref('ContractCode');
-
 const breadcrumbs = ref([
   {
     title: 'کارتابل',
@@ -51,23 +46,132 @@ const breadcrumbs = ref([
 const page = ref({ title: 'جرییات تاریخچه مصوبه' });
 const header = ref([
   {
-    title: 'شناسه',
-    key: 'id',
+    title: 'شناسه تاریخچه',
+    key: 'historyId',
+    sortable: true,
+    width: 150
+  },
+  {
+    title: 'شماره نسخه',
+    key: 'revId',
+    sortable: true,
+    width: 150
+  },
+  {
+    title: 'مبلغ تسهیلات',
+    key: 'amount',
+    sortable: true,
+    width: 150
+  },
+  {
+    title: 'مبلغ پیش‌پرداخت',
+    key: 'advancePayment',
+    sortable: true,
+    width: 150
+  },
+  {
+    title: 'نوع تأیید',
+    key: 'approvalType',
+    sortable: true,
+    width: 150,
+    translate: true,
+    options: ApprovalTypeOptions
+  },
+  {
+    title: 'نوع درخواست',
+    key: 'loanRequestType',
+    sortable: true,
+    width: 150
+  },
+  {
+    title: 'نوع ارز',
+    key: 'currency',
+    sortable: true,
+    width: 150
+  },
+  {
+    title: 'مدت قرارداد (روز)',
+    key: 'durationDay',
+    sortable: true,
+    width: 150
+  },
+  {
+    title: 'نوع بازپرداخت',
+    key: 'repaymentType',
+    sortable: true,
+    width: 150,
+    translate: true,
+    options: RepaymentTypeOptions
+  },
+  {
+    title: 'نوع درخواست',
+    key: 'requestType',
+    sortable: true,
+    width: 150
+  },
+  {
+    title: 'وضعیت درخواست در این نسخه',
+    key: 'status',
+    sortable: true,
+    width: 200,
+    translate: true,
+    options: LoanRequestStatusOptions
+  },
+  {
+    title: 'کد رهگیری',
+    key: 'trackingCode',
     sortable: true,
     width: 200
   },
   {
-    title: 'کاربر ویرایش کننده',
-    key: 'updateBy',
+    title: 'نام مشتری',
+    key: 'customerName',
     sortable: true,
     width: 200
   },
   {
-    title: 'تاریخ ویرایش',
-    key: 'updateAt',
+    title: 'کد CIF',
+    key: 'cif',
+    sortable: true,
+    width: 150
+  },
+  {
+    title: 'کد ملی',
+    key: 'nationalCode',
+    sortable: true,
+    width: 150
+  },
+  {
+    title: 'کد شعبه',
+    key: 'branchCode',
+    sortable: true,
+    width: 150
+  },
+  {
+    title: 'نام شعبه',
+    key: 'branchName',
+    sortable: true,
+    width: 200
+  },
+  {
+    title: 'تاریخ ایجاد',
+    key: 'createdAt',
     sortable: true,
     isDate: true,
-    width: 200
+    width: 300
+  },
+  {
+    title: 'تاریخ آخرین تغییر',
+    key: 'updatedAt',
+    sortable: true,
+    isDate: true,
+    width: 300
+  },
+  {
+    title: 'توضیحات',
+    key: 'description',
+    sortable: true,
+    width: 300
   }
 ]);
 
@@ -75,7 +179,6 @@ const header = ref([
 const apiResource = computed(() => {
   return `back/api/v1/cartable/${id.value}/loan-request-history-detail/${detailId.value}`;
 });
-
 </script>
 
 <template>
@@ -83,7 +186,7 @@ const apiResource = computed(() => {
 
   <div class="approval-section">
     <!-- Single Data Table with dynamic query params based on active tab -->
-    <CustomDataTable :apiResource="apiResource" :headers="header" :auto-fetch="true" :height="450" />
+    <CustomDataTable :apiResource="apiResource" :headers="header" :auto-fetch="true" :height="450" :showPagination="false" />
   </div>
 </template>
 

@@ -205,7 +205,7 @@
               </v-col>
               <v-col cols="12" md="4" v-if="props.period">
                 <v-text-field
-                  v-model="formData.expiryDate"
+                  v-model="formData.days"
                   label=" مدت اعتبار مصوبه"
                   variant="outlined"
                   density="comfortable"
@@ -376,7 +376,7 @@ const emit = defineEmits<{
   (e: 'update:lc', lc: LcRequest[]): void;
 }>();
 const collateralRequired = computed(() => selectedCollaterals.value.length > 0);
-const expiryDateValid = computed(() => formData.expiryDate && formData.expiryDate.trim() !== '');
+const expiryDateValid = computed(() => formData.days && formData.days.trim() !== '');
 const formData = reactive({
   approvalType: '',
   currency: '',
@@ -389,7 +389,7 @@ const formData = reactive({
   intermediatePayment: '',
   advancePayment: '',
   creditContractType: '',
-  expiryDate: ''
+  days: ''
 });
 
 const headers = [
@@ -474,7 +474,7 @@ function closeDialog() {
 
 function resetForm() {
   formData.amount = 0;
-  formData.expiryDate = '';
+  formData.days = '';
   selectedCollaterals.value = [];
   form.value?.reset();
 }
@@ -527,7 +527,7 @@ async function savePeriodLc() {
   try {
     const expiryDateData: any = {
       id: editingId.value,
-      expiryDate: Number(formData.expiryDate)
+      days: Number(formData.days)
     };
     const response = await api.cartable.saveExpiryDate(expiryDateData);
     if (response.status === 200) {
