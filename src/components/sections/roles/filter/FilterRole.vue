@@ -78,14 +78,14 @@ const submitForm = async () => {
       .map((r: any) => (typeof r === 'object' ? r : { id: r }))
       .filter(Boolean);
 
-    // Validate form
-    if (lotusRolesPayload.length === 0) {
-      error.value = 'لطفا حداقل یک نقش لوتوسی انتخاب کنید';
-      snackbarMessage.value = error.value;
-      snackbarColor.value = 'error';
-      snackbar.value = true;
-      return;
-    }
+    // // Validate form
+    // if (lotusRolesPayload.length === 0) {
+    //   error.value = 'لطفا حداقل یک نقش لوتوسی انتخاب کنید';
+    //   snackbarMessage.value = error.value;
+    //   snackbarColor.value = 'error';
+    //   snackbar.value = true;
+    //   return;
+    // }
 
     // Prepare update payload (always array of objects)
     const updatePayload = {
@@ -200,7 +200,6 @@ onMounted(async () => {
           type="submit" 
           color="primary" 
           :loading="loading"
-          :disabled="!selectedLotusRoles || selectedLotusRoles.length === 0"
         >
           <IconDeviceFloppy size="16" class="ml-1" />
           بروزرسانی نقش

@@ -2,16 +2,15 @@
 import CartableHistory from '@/components/sections/cartable/cartableHistory/cartableHistory.vue';
 import ExpertReport from '@/components/sections/cartable/expertReport/ExpertReport.vue';
 import FilterCartable from '@/components/sections/cartable/FilterCartable.vue';
-import LoanRequestHistory from '@/components/sections/cartable/loanRequestHistory/loanRequestHistory.vue';
 import Reference from '@/components/sections/cartable/reference/Reference.vue';
 import Sign from '@/components/sections/cartable/sign/Sign.vue';
 import SignList from '@/components/sections/cartable/signList/SignList.vue';
 import UploadList from '@/components/sections/cartable/uploadList/uploadList.vue';
 //kit
-import { CustomDataTable, BaseBreadcrumb } from '@amirjalili1374/ui-kit';
 import { api } from '@/services/api';
 import { usePermissionsStore } from '@/stores/permissions';
 import { CartableStatusTypeOptions, CustomerTypeOptions } from '@/types/enums/global';
+import { BaseBreadcrumb, CustomDataTable } from '@amirjalili1374/ui-kit';
 import { computed, h, ref } from 'vue';
 
 const permissionsStore = usePermissionsStore();
@@ -141,6 +140,10 @@ const regionPreApprovalReport = {
   'گزارش پیش مصوبه منطقه': 'regionPreApprovalReport/{id}'
 };
 
+const loanRequestHistory = {
+  'تاریخچه مصوبه': 'loanRequestHistory/{id}'
+};
+
 const flowReport = {
   'گزارش عملیات ': 'flowReportDetail/{id}'
 };
@@ -194,12 +197,12 @@ const customActions = computed(() => [
     title: '📜 تاریخچه کارتابل',
     component: CartableHistory,
     condition: (item: any) => permissionsStore.hasMenuPermission('cartable_history')
-  },
-  {
-    title: '📜 تاریخچه درخواست مصوبه',
-    component: LoanRequestHistory,
-    condition: (item: any) => permissionsStore.hasMenuPermission('approval_history')
   }
+  // {
+  //   title: '📜 تاریخچه درخواست مصوبه',
+  //   component: LoanRequestHistory,
+  //   condition: (item: any) => permissionsStore.hasMenuPermission('approval_history')
+  // }
 ]);
 
 async function handleReferenceSuccess() {
@@ -214,6 +217,7 @@ const getDynamicRoutes = (item: any) => {
     ...(permissionsStore.hasMenuPermission('preApprovalReport') && item.status === 'IN_PROGRESS' ? preApprovalReport : {}),
     ...(permissionsStore.hasMenuPermission('directiveReport') && item.status === 'IN_PROGRESS' ? verification : {}),
     ...(permissionsStore.hasMenuPermission('regionPreApprovalReport') && item.status === 'IN_PROGRESS' ? regionPreApprovalReport : {}),
+    ...(permissionsStore.hasMenuPermission('approval_history') ? loanRequestHistory : {}),
     ...(permissionsStore.hasMenuPermission('') ? flowReport : {})
   };
 

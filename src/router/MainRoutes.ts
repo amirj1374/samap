@@ -85,6 +85,18 @@ const MainRoutes = {
       component: () => import('@/components/sections/cartable/changeSigner/changeSigner.vue')
     },
     {
+      name: 'loanRequestHistory',
+      path: '/loanRequestHistory/:id',
+      meta: { requiresAuth: false, permission: 'approval_history' },
+      component: () => import('@/components/sections/cartable/loanRequestHistory/loanRequestHistory.vue')
+    },
+    {
+      name: 'loanRequestHistoryDetails',
+      path: '/loanRequestHistory/:id/details/:detailId',
+      meta: { requiresAuth: false, permission: 'approval_history' },
+      component: () => import('@/components/sections/cartable/loanRequestHistory/details/loanRequestHistoryDetails.vue')
+    },
+    {
       name: 'flowReportDetail',
       path: '/flowReportDetail/:id',
       meta: { requiresAuth: false, permission: '' },
