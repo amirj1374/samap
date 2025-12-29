@@ -263,9 +263,11 @@
                   v-if="formData.approvalType === 'ANNUAL_LIMIT'"
                 />
               </v-col>
+            </v-row>
+            <v-row>
               <v-col cols="12" md="4" v-if="props.period">
                 <v-text-field
-                  v-model="formData.expiryDate"
+                  v-model="formData.days"
                   label=" مدت اعتبار مصوبه"
                   variant="outlined"
                   density="comfortable"
@@ -444,12 +446,14 @@ const emit = defineEmits<{
   (e: 'update:facilities', facilities: FacilitiesRequest[]): void;
 }>();
 const collateralRequired = computed(() => selectedCollaterals.value.length > 0);
-const expiryDateValid = computed(() => formData.expiryDate && formData.expiryDate.trim() !== '');
+const expiryDateValid = computed(() => formData.days && formData.days.trim() !== '');
 const facilitySelectionTableItems = computed(() =>
-  contractTypeAndFacilityList.value.map((item) => ({
-    contractTypeTitle: item.contractType.longTitle,
-    facilityTitle: item.facility.facilityName
-  }))
+  contractTypeAndFacilityList.value
+    .filter((item) => item.contractType && item.facility)
+    .map((item) => ({
+      contractTypeTitle: item.contractType?.longTitle || '-',
+      facilityTitle: item.facility?.facilityName || '-'
+    }))
 );
 const formData = reactive({
   approvalType: '',
@@ -466,7 +470,7 @@ const formData = reactive({
   contractType: null as ContractType | null,
   facility: null as FacilityDto | null,
   considerPreviousDebt: false,
-  expiryDate: ''
+  days: ''
 });
 
 const requiresFacilitySelection = computed(() => formData.approvalType === 'ANNUAL_LIMIT');
@@ -631,7 +635,7 @@ function resetForm() {
   formData.repaymentType = '';
   formData.contractType = null;
   formData.facility = null;
-  formData.expiryDate = '';
+  formData.days = '';
   selectedCollaterals.value = [];
   contractTypeAndFacilityList.value = [];
   form.value?.reset();
@@ -658,10 +662,12 @@ function editItem(item: FacilitiesRequest) {
         ? [{ contractType: item.contractType, facility: item.facility }]
         : [];
 
-  contractTypeAndFacilityList.value = existingSelections.map((selection) => ({
-    contractType: selection.contractType,
-    facility: selection.facility
-  }));
+  contractTypeAndFacilityList.value = existingSelections
+    .filter((selection) => selection.contractType && selection.facility)
+    .map((selection) => ({
+      contractType: selection.contractType,
+      facility: selection.facility
+    }));
 
   const primarySelection = contractTypeAndFacilityList.value[0];
 
@@ -743,7 +749,7 @@ async function savePeriodFacility() {
   try {
     const expiryDateData: any = {
       id: editingId.value,
-      expiryDate: Number(formData.expiryDate)
+      days: Number(formData.days)
     };
     const response = await api.cartable.saveExpiryDate(expiryDateData);
     if (response.status === 200) {

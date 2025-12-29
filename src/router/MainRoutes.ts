@@ -67,10 +67,10 @@ const MainRoutes = {
       component: () => import('@/components/sections/cartable/preApprovalReport/preApprovalReport.vue')
     },
     {
-      name: 'directiveReport',
-      path: '/directiveReport/:id',
+      name: 'noticeReviewApprovalFlow',
+      path: '/noticeReviewApprovalFlow/:id',
       meta: { requiresAuth: false, permission: 'directiveReport' },
-      component: () => import('@/components/sections/cartable/directiveReport/verification.vue')
+      component: () => import('@/components/sections/cartable/noticeReviewApprovalFlow/noticeReviewApprovalFlow.vue')
     },
     {
       name: 'regionPreApprovalReport',

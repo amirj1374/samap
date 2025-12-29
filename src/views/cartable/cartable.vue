@@ -133,7 +133,7 @@ const preApprovalReport = {
   'گزارش پیش مصوبه اعتبارات': 'preApprovalReport/{id}'
 };
 const verification = {
-  'عملیات تایید': 'directiveReport/{id}'
+  'عملیات تایید': 'noticeReviewApprovalFlow/{id}'
 };
 
 const regionPreApprovalReport = {
@@ -228,85 +228,85 @@ const getDynamicRoutes = (item: any) => {
 
   return baseRoutes;
 };
-function getCustomButtons(cartable: any) {
-  const buttons = [];
-  if (permissionsStore.hasMenuPermission('regenerate1016') && cartable.status === 'IN_PROGRESS') {
-    buttons.push({
-      label: '🔄 بروزرسانی فرم 1016',
-      color: 'white',
-      onClick: async () => {
-        try {
-          const response = await api.cartable.regenerate1016(cartable.loanRequestId);
-          await tableRef.value?.fetchData();
-          tableKey.value++;
-          showSnackbar('فرم 1016 با موفقیت بروزرسانی شد', 'success');
-        } catch (error) {
-          console.error('Error in regenerate1016:', error);
-          showSnackbar('خطا در بروزرسانی فرم 1016', 'error');
-        }
-      },
-      disabled: false
-    });
-  }
-
-  if (permissionsStore.hasMenuPermission('regenerateRegionApproval') && cartable.status === 'IN_PROGRESS') {
-    buttons.push({
-      label: '🔄 بروزرسانی پیش مصوبه منطقه',
-      color: 'white',
-      onClick: async () => {
-        try {
-          const response = await api.cartable.regenerateReqionApprovalLetter(cartable.id);
-          await tableRef.value?.fetchData();
-          tableKey.value++;
-          showSnackbar('گزارش پیش مصوبه منطقه با موفقیت بروزرسانی شد', 'success');
-        } catch (error) {
-          console.error('Error in regenerateReqionApprovalLetter:', error);
-          showSnackbar('خطا در بروزرسانی گزارش پیش مصوبه منطقه', 'error');
-        }
-      },
-      disabled: false
-    });
-  }
-
-  if (permissionsStore.hasMenuPermission('regeneratePreApproval') && cartable.status === 'IN_PROGRESS') {
-    buttons.push({
-      label: '🔄 بروزرسانی گزارش پیش نویس مصوبه',
-      color: 'white',
-      onClick: async () => {
-        try {
-          const response = await api.cartable.regenerateCreditApprovals(cartable.id);
-          await tableRef.value?.fetchData();
-          tableKey.value++;
-          showSnackbar('گزارش پیش نویس مصوبه با موفقیت بروزرسانی شد', 'success');
-        } catch (error) {
-          console.error('Error in regenerateCreditApprovals:', error);
-          showSnackbar('خطا در بروزرسانی گزارش پیش نویس مصوبه', 'error');
-        }
-      },
-      disabled: false
-    });
-  }
-
-  if (permissionsStore.hasMenuPermission('regenerateDirective') && cartable.status === 'IN_PROGRESS') {
-    buttons.push({
-      label: '🔄 بروزرسانی گزارش ابلاغیه',
-      color: 'white',
-      onClick: async () => {
-        try {
-          const response = await api.cartable.regenerateCreditSuggestions(cartable.id);
-          await tableRef.value?.fetchData();
-          tableKey.value++;
-          showSnackbar('گزارش ابلاغیه با موفقیت بروزرسانی شد', 'success');
-        } catch (error) {
-          console.error('Error in regenerateCreditSuggestions:', error);
-          showSnackbar('خطا در بروزرسانی گزارش ابلاغیه', 'error');
-        }
-      },
-      disabled: false
-    });
-  }
-  return buttons;
-}
+// function getCustomButtons(cartable: any) {
+//   const buttons = [];
+//   if (permissionsStore.hasMenuPermission('regenerate1016') && cartable.status === 'IN_PROGRESS') {
+//     buttons.push({
+//       label: '🔄 بروزرسانی فرم 1016',
+//       color: 'white',
+//       onClick: async () => {
+//         try {
+//           const response = await api.cartable.regenerate1016(cartable.loanRequestId);
+//           await tableRef.value?.fetchData();
+//           tableKey.value++;
+//           showSnackbar('فرم 1016 با موفقیت بروزرسانی شد', 'success');
+//         } catch (error) {
+//           console.error('Error in regenerate1016:', error);
+//           showSnackbar('خطا در بروزرسانی فرم 1016', 'error');
+//         }
+//       },
+//       disabled: false
+//     });
+//   }
+//
+//   if (permissionsStore.hasMenuPermission('regenerateRegionApproval') && cartable.status === 'IN_PROGRESS') {
+//     buttons.push({
+//       label: '🔄 بروزرسانی پیش مصوبه منطقه',
+//       color: 'white',
+//       onClick: async () => {
+//         try {
+//           const response = await api.cartable.regenerateReqionApprovalLetter(cartable.id);
+//           await tableRef.value?.fetchData();
+//           tableKey.value++;
+//           showSnackbar('گزارش پیش مصوبه منطقه با موفقیت بروزرسانی شد', 'success');
+//         } catch (error) {
+//           console.error('Error in regenerateReqionApprovalLetter:', error);
+//           showSnackbar('خطا در بروزرسانی گزارش پیش مصوبه منطقه', 'error');
+//         }
+//       },
+//       disabled: false
+//     });
+//   }
+//
+//   if (permissionsStore.hasMenuPermission('regeneratePreApproval') && cartable.status === 'IN_PROGRESS') {
+//     buttons.push({
+//       label: '🔄 بروزرسانی گزارش پیش نویس مصوبه',
+//       color: 'white',
+//       onClick: async () => {
+//         try {
+//           const response = await api.cartable.regenerateCreditApprovals(cartable.id);
+//           await tableRef.value?.fetchData();
+//           tableKey.value++;
+//           showSnackbar('گزارش پیش نویس مصوبه با موفقیت بروزرسانی شد', 'success');
+//         } catch (error) {
+//           console.error('Error in regenerateCreditApprovals:', error);
+//           showSnackbar('خطا در بروزرسانی گزارش پیش نویس مصوبه', 'error');
+//         }
+//       },
+//       disabled: false
+//     });
+//   }
+//
+//   if (permissionsStore.hasMenuPermission('regenerateDirective') && cartable.status === 'IN_PROGRESS') {
+//     buttons.push({
+//       label: '🔄 بروزرسانی گزارش ابلاغیه',
+//       color: 'white',
+//       onClick: async () => {
+//         try {
+//           const response = await api.cartable.regenerateCreditSuggestions(cartable.id);
+//           await tableRef.value?.fetchData();
+//           tableKey.value++;
+//           showSnackbar('گزارش ابلاغیه با موفقیت بروزرسانی شد', 'success');
+//         } catch (error) {
+//           console.error('Error in regenerateCreditSuggestions:', error);
+//           showSnackbar('خطا در بروزرسانی گزارش ابلاغیه', 'error');
+//         }
+//       },
+//       disabled: false
+//     });
+//   }
+//   return buttons;
+// }
 </script>
 
 <template>
@@ -323,13 +323,13 @@ function getCustomButtons(cartable: any) {
       :auto-fetch="true"
       :show-pagination="true"
       :show-refresh-button="true"
-      :custom-buttons-fn="getCustomButtons"
       :selectable="true"
       :bulkMode="true"
       :custom-actions="customActions"
       :routes="getDynamicRoutes"
       :actions="['filter']"
     />
+    <!--      :custom-buttons-fn="getCustomButtons"-->
   </div>
 
   <!-- Snackbar for notifications -->

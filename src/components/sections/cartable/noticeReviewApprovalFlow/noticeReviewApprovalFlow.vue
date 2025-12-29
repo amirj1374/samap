@@ -16,12 +16,11 @@
 <script lang="ts" setup>
 import AppStepper from '@/components/common/AppStepper.vue';
 import { BaseBreadcrumb } from '@amirjalili1374/ui-kit';
-import { api } from '@/services/api';
 import { computed, defineAsyncComponent, onMounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
 
 const { id } = useRoute().params;
-const stepper = ref(1);
+const stepper = ref(4);
 const stepperRef = ref();
 const submitting = ref(false);
 const error = ref<string | null>(null);
@@ -44,6 +43,10 @@ const steps = [
   {
     title: 'مشاهده گزارش ابلاغیه',
     section: defineAsyncComponent(() => import('./directivePdfPreview/DirectivePdfPreview.vue'))
+  },
+  {
+    title: 'عملیات تایید',
+    section: defineAsyncComponent(() => import('./verification/verification.vue'))
   }
 ];
 
@@ -54,7 +57,12 @@ const stepProps = computed(() => ({
   loanRequestId: loanRequestId.value,
   cartableId: id as string,
   currentStep: stepper.value,
-  totalSteps: totalSteps
+  totalSteps: totalSteps,
+  onNextStep: () => {
+    if (stepper.value < totalSteps) {
+      stepper.value++;
+    }
+  }
 }));
 
 // Navigation handlers

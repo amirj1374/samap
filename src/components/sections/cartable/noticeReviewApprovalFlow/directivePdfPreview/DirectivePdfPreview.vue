@@ -44,11 +44,11 @@
 </template>
 
 <script lang="ts" setup>
-import { ref, computed, onMounted } from 'vue';
-import { useRouter } from 'vue-router';
-import { PdfViewer } from '@amirjalili1374/ui-kit';
-import { api } from '@/services/api';
 import { icons } from '@/plugins/mdi-icon';
+import { api } from '@/services/api';
+import { PdfViewer } from '@amirjalili1374/ui-kit';
+import { computed, onMounted, ref } from 'vue';
+import { useRouter } from 'vue-router';
 
 // Define props for the component
 const props = defineProps({
@@ -67,6 +67,10 @@ const props = defineProps({
   totalSteps: {
     type: Number,
     required: true
+  },
+  onNextStep: {
+    type: Function,
+    default: null
   }
 });
 
@@ -280,9 +284,11 @@ const submitData = async () => {
       successMessage.value = 'گزارش با موفقیت آپلود شد';
       showSuccess.value = true;
 
-      // Route to cartable after a short delay to show the message
+      // Call onNextStep callback to go to next step after a short delay to show the message
       setTimeout(() => {
-        router.push({ name: 'Cartable' });
+        if (props.onNextStep && typeof props.onNextStep === 'function') {
+          props.onNextStep();
+        }
       }, 1000);
 
       return Promise.resolve('گزارش با موفقیت آپلود شد');
