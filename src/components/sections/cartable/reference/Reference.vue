@@ -255,6 +255,7 @@ const roleOptions = computed(() =>
           persistent-hint
           :color="userSelectionError ? 'error' : 'primary'"
           :rules="[required]"
+          :menu-props="{ attach: 'body', zIndex: 10000 }"
         />
       </v-col>
     </v-row>

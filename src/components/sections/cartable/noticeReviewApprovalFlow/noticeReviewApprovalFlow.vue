@@ -20,7 +20,7 @@ import { computed, defineAsyncComponent, onMounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
 
 const { id } = useRoute().params;
-const stepper = ref(4);
+const stepper = ref(1);
 const stepperRef = ref();
 const submitting = ref(false);
 const error = ref<string | null>(null);

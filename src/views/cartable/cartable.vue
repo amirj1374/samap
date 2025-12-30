@@ -215,7 +215,7 @@ async function handleReferenceSuccess() {
 const getDynamicRoutes = (item: any) => {
   const baseRoutes: Record<string, string> = {
     ...(permissionsStore.hasMenuPermission('preApprovalReport') && item.status === 'IN_PROGRESS' ? preApprovalReport : {}),
-    ...(permissionsStore.hasMenuPermission('directiveReport') && item.status === 'IN_PROGRESS' ? verification : {}),
+    ...(permissionsStore.hasMenuPermission('directiveReport')  ? verification : {}),
     ...(permissionsStore.hasMenuPermission('regionPreApprovalReport') && item.status === 'IN_PROGRESS' ? regionPreApprovalReport : {}),
     ...(permissionsStore.hasMenuPermission('approval_history') ? loanRequestHistory : {}),
     ...(permissionsStore.hasMenuPermission('') ? flowReport : {})
