@@ -316,6 +316,7 @@ export interface FacilitiesRequest {
   facility?: FacilityDto;
   contractTypeAndFacilityList?: FacilitySelection[];
   considerPreviousDebt: boolean;
+  expiryDays: string;
 }
 
 export interface FacilitySelection {

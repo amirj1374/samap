@@ -92,37 +92,66 @@ const fetchApprovalRequestData = async () => {
   }
 };
 
-// Event handlers (empty for read-only mode)
-function handleSaveFacility(data: FacilitiesRequest) {
-  facilitiesData.value = [data];
+// Event handlers - refetch data after operations in ApprovalRequestViewer
+async function handleSaveFacility(data: FacilitiesRequest) {
+  // Refetch data from API after save
+  await fetchApprovalRequestData();
 }
 
-function handleDeleteFacility(item: FacilitiesRequest) {
-  facilitiesData.value = [];
+async function handleDeleteFacility(item: FacilitiesRequest) {
+  // Refetch data from API after delete
+  await fetchApprovalRequestData();
 }
 
-function handleSaveLC(data: LcRequest) {
-  lcData.value = [data];
+async function handleEditFacility(item: FacilitiesRequest) {
+  console.log('handleEditFacility', item);
+  // Refetch data from API when editing
+  await fetchApprovalRequestData();
 }
 
-function handleDeleteLC(item: LcRequest) {
-  lcData.value = [];
+async function handleSaveLC(data: LcRequest) {
+  // Refetch data from API after save
+  await fetchApprovalRequestData();
 }
 
-function handleSaveGuarantee(data: GuaranteeRequest) {
-  guaranteeData.value = [data];
+async function handleDeleteLC(item: LcRequest) {
+  // Refetch data from API after delete
+  await fetchApprovalRequestData();
 }
 
-function handleDeleteGuarantee(item: GuaranteeRequest) {
-  guaranteeData.value = [];
+async function handleEditLC(item: LcRequest) {
+  // Refetch data from API when editing
+  await fetchApprovalRequestData();
 }
 
-function handleSaveGreenLicense(data: GreenLicense) {
-  greenLicenseData.value = [data];
+async function handleSaveGuarantee(data: GuaranteeRequest) {
+  // Refetch data from API after save
+  await fetchApprovalRequestData();
 }
 
-function handleDeleteGreenLicense(item: GreenLicense) {
-  greenLicenseData.value = [];
+async function handleDeleteGuarantee(item: GuaranteeRequest) {
+  // Refetch data from API after delete
+  await fetchApprovalRequestData();
+}
+
+async function handleEditGuarantee(item: GuaranteeRequest) {
+  // Refetch data from API when editing
+  await fetchApprovalRequestData();
+}
+
+async function handleSaveGreenLicense(data: GreenLicense) {
+  // Refetch data from API after save
+  await fetchApprovalRequestData();
+}
+
+async function handleDeleteGreenLicense(item: GreenLicense) {
+  // Refetch data from API after delete
+  await fetchApprovalRequestData();
+}
+
+async function handleEditGreenLicense(item: GreenLicense) {
+  // Refetch data from API when editing
+  await fetchApprovalRequestData();
 }
 
 // Watch for active tab changes to set data in child components
@@ -228,6 +257,7 @@ onMounted(async () => {
         :period="props.period"
         @save="handleSaveFacility"
         @delete="handleDeleteFacility"
+        @edit="handleEditFacility"
         @update:facilities="facilitiesData = $event"
       />
       <Guarantee
@@ -238,6 +268,7 @@ onMounted(async () => {
         :period="props.period"
         @save="handleSaveGuarantee"
         @delete="handleDeleteGuarantee"
+        @edit="handleEditGuarantee"
         @update:guarantee="guaranteeData = $event"
       />
       <LetterOfCredit
@@ -248,6 +279,7 @@ onMounted(async () => {
         :period="props.period"
         @save="handleSaveLC"
         @delete="handleDeleteLC"
+        @edit="handleEditLC"
         @update:lc="lcData = $event"
       />
       <GreenLicenseComponent
@@ -258,6 +290,7 @@ onMounted(async () => {
         :period="props.period"
         @save="handleSaveGreenLicense"
         @delete="handleDeleteGreenLicense"
+        @edit="handleEditGreenLicense"
         @update:greenLicense="greenLicenseData = $event"
       />
 

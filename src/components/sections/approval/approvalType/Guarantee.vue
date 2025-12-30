@@ -47,6 +47,9 @@
       <template #item.amount="{ item }">
         {{ formatNumberWithCommas(item.amount) }}
       </template>
+      <template #item.expiryDate="{ item }">
+        {{ DateConverter.toShamsi((item as any).expiryDate) || '-' }}
+      </template>
       <template #item.actions="{ item }">
         <div class="d-flex gap-2">
           <v-btn size="small" variant="text" @click="editItem(item)">
@@ -347,6 +350,7 @@ import { api } from '@/services/api';
 import { useApprovalStore } from '@/stores/approval';
 import { useBaseStore } from '@/stores/base';
 import type { CollateralDto, ContractType, FacilityDto, GuaranteeRequest } from '@/types/approval/approvalType';
+import { DateConverter } from '@/utils/date-convertor';
 import { formatNumberWithCommas } from '@/utils/number-formatter';
 import { CustomAutocomplete, MoneyInput } from '@amirjalili1374/ui-kit';
 import { IconPencil, IconTrash, IconX } from '@tabler/icons-vue';
@@ -463,6 +467,7 @@ const headers = [
   { title: 'درصد سپرده نقدی', key: 'percentDeposit', width: '200px' },
   { title: 'مدت (روز)', key: 'durationDay', width: '100px' },
   { title: 'مبلغ', key: 'amount', width: '150px' },
+  { title: 'تاریخ انقضا', key: 'expiryDate', width: '200px' },
   { title: 'عملیات', key: 'actions', align: 'center' as const, width: '100px' }
 ];
 
@@ -628,6 +633,17 @@ async function savePeriodGuarantee() {
       error.value = 'مدت اعتبار مصوبه با موفقیت ذخیره شد';
       snackbarColor.value = 'success';
       showError.value = true;
+      
+      // Find the updated guarantee and emit edit event
+      const updatedGuarantee = guarantee.value.find(g => g.id === editingId.value);
+      if (updatedGuarantee) {
+        const guaranteeData: GuaranteeRequest = {
+          ...updatedGuarantee,
+          expiryDate: String(formData.expiryDate)
+        } as GuaranteeRequest;
+        emit('edit', guaranteeData);
+      }
+      
       closeDialog();
     } else {
       error.value = 'خطا در ذخیره مدت اعتبار مصوبه';

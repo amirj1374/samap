@@ -43,6 +43,9 @@
       <template #item.amount="{ item }">
         {{ formatNumberWithCommas(item.amount) }}
       </template>
+      <template #item.expiryDate="{ item }">
+        {{ DateConverter.toShamsi((item as any).expiryDate) || '-' }}
+      </template>
       <template #item.actions="{ item }">
         <div class="d-flex gap-2">
           <v-btn size="small" variant="text" @click="editItem(item)">
@@ -327,6 +330,7 @@ import { useApprovalStore } from '@/stores/approval';
 import { useBaseStore } from '@/stores/base';
 import type { CollateralDto, ContractType, FacilityDto, LcRequest } from '@/types/approval/approvalType';
 import { CreditContractTypeOptions } from '@/types/enums/global';
+import { DateConverter } from '@/utils/date-convertor';
 import { formatNumberWithCommas } from '@/utils/number-formatter';
 import { MoneyInput } from '@amirjalili1374/ui-kit';
 import { IconPencil, IconTrash, IconX } from '@tabler/icons-vue';
@@ -400,6 +404,7 @@ const headers = [
   { title: 'میان دریافت', key: 'intermediatePayment', width: '200px' },
   { title: 'پیش دریافت', key: 'advancePayment', width: '200px' },
   { title: 'مبلغ', key: 'amount', width: '150px' },
+  { title: 'تاریخ انقضا', key: 'expiryDate', width: '200px' },
   { title: 'عملیات', key: 'actions', align: 'center' as const, width: '100px' }
 ];
 
@@ -534,6 +539,17 @@ async function savePeriodLc() {
       error.value = 'مدت اعتبار مصوبه با موفقیت ذخیره شد';
       snackbarColor.value = 'success';
       showError.value = true;
+      
+      // Find the updated LC and emit edit event
+      const updatedLc = lc.value.find(l => l.id === editingId.value);
+      if (updatedLc) {
+        const lcData: LcRequest = {
+          ...updatedLc,
+          days: String(formData.days)
+        } as LcRequest;
+        emit('edit', lcData);
+      }
+      
       closeDialog();
     } else {
       error.value = 'خطا در ذخیره مدت اعتبار مصوبه';

@@ -26,6 +26,9 @@
       <template #item.amount="{ item }">
         {{ formatNumberWithCommas(item.amount) }}
       </template>
+      <template #item.expiryDate="{ item }">
+        {{ DateConverter.toShamsi((item as any).expiryDate) || '-' }}
+      </template>
       <template #item.actions="{ item }">
         <div class="d-flex gap-2">
           <v-btn size="small" variant="text" @click="editItem(item)">
@@ -211,6 +214,7 @@ import { api } from '@/services/api';
 import { useApprovalStore } from '@/stores/approval';
 import { useBaseStore } from '@/stores/base';
 import type { CollateralDto, GreenLicense } from '@/types/approval/approvalType';
+import { DateConverter } from '@/utils/date-convertor';
 import { formatNumberWithCommas } from '@/utils/number-formatter';
 import { MoneyInput } from '@amirjalili1374/ui-kit';
 import { IconPencil, IconTrash, IconX } from '@tabler/icons-vue';
@@ -277,6 +281,7 @@ const headers = [
   { title: 'نوع مصوبه', key: 'approvalType', width: '100px' },
   { title: 'نوع ارز', key: 'currency', width: '100px' },
   { title: 'مبلغ', key: 'amount', width: '150px' },
+  { title: 'تاریخ انقضا', key: 'expiryDate', width: '200px' },
   { title: 'عملیات', key: 'actions', align: 'center' as const, width: '100px' }
 ];
 
@@ -385,6 +390,17 @@ async function savePeriodGreenLicense() {
       error.value = 'مدت اعتبار مصوبه با موفقیت ذخیره شد';
       snackbarColor.value = 'success';
       showError.value = true;
+      
+      // Find the updated green license and emit edit event
+      const updatedGreenLicense = greenLicense.value.find(g => g.id === editingId.value);
+      if (updatedGreenLicense) {
+        const greenLicenseData: GreenLicense = {
+          ...updatedGreenLicense,
+          expiryDate: String(formData.expiryDate)
+        } as GreenLicense;
+        emit('edit', greenLicenseData);
+      }
+      
       closeDialog();
     } else {
       error.value = 'خطا در ذخیره مدت اعتبار مصوبه';

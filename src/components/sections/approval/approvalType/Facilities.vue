@@ -49,6 +49,9 @@
       <template #item.amount="{ item }">
         {{ formatNumberWithCommas(item.amount) }}
       </template>
+      <template #item.expiryDate="{ item }">
+        {{ DateConverter.toShamsi((item as any).expiryDate) || '-' }}
+      </template>
       <template #item.actions="{ item }">
         <div class="d-flex gap-2">
           <v-btn size="small" variant="text" @click="editItem(item)">
@@ -267,7 +270,7 @@
             <v-row>
               <v-col cols="12" md="4" v-if="props.period">
                 <v-text-field
-                  v-model="formData.days"
+                  v-model="formData.expiryDays"
                   label=" مدت اعتبار مصوبه"
                   variant="outlined"
                   density="comfortable"
@@ -336,13 +339,7 @@
             >
               {{ 'ذخیره' }}
             </v-btn>
-            <v-btn
-              v-if="props.period"
-              color="primary"
-              @click="savePeriodFacility"
-              :loading="loading"
-              :disabled="!expiryDateValid"
-            >
+            <v-btn v-if="props.period" color="primary" @click="savePeriodFacility" :loading="loading" :disabled="!expiryDateValid">
               {{ 'ذخیره' }}
             </v-btn>
             <v-btn v-if="!props.readonly" color="error" variant="text" @click="closeDialog"> انصراف</v-btn>
@@ -392,6 +389,7 @@ import { useApprovalStore } from '@/stores/approval';
 import { useBaseStore } from '@/stores/base';
 import { useCustomizerStore } from '@/stores/customizer';
 import type { CollateralDto, ContractType, FacilitiesRequest, FacilityDto, FacilitySelection } from '@/types/approval/approvalType';
+import { DateConverter } from '@/utils/date-convertor';
 import { formatNumberWithCommas } from '@/utils/number-formatter';
 import { MoneyInput } from '@amirjalili1374/ui-kit';
 import { IconPencil, IconTrash, IconX } from '@tabler/icons-vue';
@@ -446,7 +444,7 @@ const emit = defineEmits<{
   (e: 'update:facilities', facilities: FacilitiesRequest[]): void;
 }>();
 const collateralRequired = computed(() => selectedCollaterals.value.length > 0);
-const expiryDateValid = computed(() => formData.days && formData.days.trim() !== '');
+const expiryDateValid = computed(() => formData.expiryDays && String(formData.expiryDays).trim() !== '');
 const facilitySelectionTableItems = computed(() =>
   contractTypeAndFacilityList.value
     .filter((item) => item.contractType && item.facility)
@@ -470,7 +468,7 @@ const formData = reactive({
   contractType: null as ContractType | null,
   facility: null as FacilityDto | null,
   considerPreviousDebt: false,
-  days: ''
+  expiryDays: ''
 });
 
 const requiresFacilitySelection = computed(() => formData.approvalType === 'ANNUAL_LIMIT');
@@ -486,7 +484,8 @@ const headers = [
   { title: 'پیش دریافت', key: 'advancePayment', width: '200px' },
   { title: 'مدت (روز)', key: 'durationDay', width: '200px' },
   { title: 'مبلغ', key: 'amount', width: '50px' },
-  { title: 'عملیات', key: 'actions', align: 'center' as const, width: '100px' }
+  { title: 'تاریخ انقضا', key: 'expiryDate', width: '200px' },
+  { title: 'عملیات', key: 'actions', align: 'center' as const, width: '50px' }
 ];
 
 const onCollateralDialogSave = (data: { collateral: CollateralDto | null; amount: string; percent: string }) => {
@@ -635,7 +634,7 @@ function resetForm() {
   formData.repaymentType = '';
   formData.contractType = null;
   formData.facility = null;
-  formData.days = '';
+  formData.expiryDays = '';
   selectedCollaterals.value = [];
   contractTypeAndFacilityList.value = [];
   form.value?.reset();
@@ -653,6 +652,7 @@ function editItem(item: FacilitiesRequest) {
   formData.year = item.year || '';
   formData.month = item.month || '';
   formData.day = item.day || '';
+  formData.expiryDays = item.expiryDays ? String(item.expiryDays) : '';
   formData.durationDay = item.durationDay || '';
   selectedCollaterals.value = item.collaterals ? item.collaterals : [];
   const existingSelections =
@@ -749,13 +749,24 @@ async function savePeriodFacility() {
   try {
     const expiryDateData: any = {
       id: editingId.value,
-      days: Number(formData.days)
+      expiryDays: Number(formData.expiryDays)
     };
     const response = await api.cartable.saveExpiryDate(expiryDateData);
     if (response.status === 200) {
       error.value = 'مدت اعتبار مصوبه با موفقیت ذخیره شد';
       snackbarColor.value = 'success';
       showError.value = true;
+      
+      // Find the updated facility and emit edit event
+      const updatedFacility = facilities.value.find(f => f.id === editingId.value);
+      if (updatedFacility) {
+        const facilityData: FacilitiesRequest = {
+          ...updatedFacility,
+          expiryDays: String(formData.expiryDays)
+        };
+        emit('edit', facilityData);
+      }
+      
       closeDialog();
     } else {
       error.value = 'خطا در ذخیره مدت اعتبار مصوبه';
