@@ -20,12 +20,17 @@ import FilterCartable from '@/views/reports/cartableReport/cartableReportFilter.
 import { CartableStatusTypeOptions, CustomerTypeOptions } from '@/types/enums/global';
 import Details from '@/components/sections/report/details/Details.vue';
 import { computed, h, ref } from 'vue';
+import UploadList from '@/components/sections/report/uploadList/UploadList.vue';
 
 // Computed property for custom actions to ensure reactivity
 const customActions = computed(() => [
   {
     title: '🔍️ نمایش اطلاعات بیشتر',
     component: (props: any) => h(Details, { ...props })
+  },
+  {
+    title: 'لیست مدارک',
+    component: (props: any) => h(UploadList, { ...props })
   }
 ]);
 

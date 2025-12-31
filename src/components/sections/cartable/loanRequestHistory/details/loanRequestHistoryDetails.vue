@@ -175,9 +175,11 @@ const header = ref([
   }
 ]);
 
+
+
 // Computed property for API resource based on active tab
 const apiResource = computed(() => {
-  return `back/api/v1/cartable/${id.value}/loan-request-history-detail/${detailId.value}`;
+  return `back/api/v1/cartable/${id.value}/loan-request-history/${detailId.value}/detail`;
 });
 </script>
 

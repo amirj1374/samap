@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { BaseBreadcrumb, CustomDataTable } from '@amirjalili1374/ui-kit';
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
 
 // Get id from route params
@@ -21,23 +21,23 @@ const breadcrumbs = ref([
     href: '#'
   }
 ]);
-const page = ref({ title: 'تاریخچه مصوبه' });
+const page = ref({ title: `تاریخچه مصوبه : ${id.value}` });
 const header = ref([
   {
-    title: 'شناسه',
-    key: 'id',
+    title: 'نوع عملیات',
+    key: 'revType',
     sortable: true,
     width: 200
   },
   {
     title: 'کاربر ویرایش کننده',
-    key: 'updateBy',
+    key: 'createBy',
     sortable: true,
     width: 200
   },
   {
     title: 'تاریخ ویرایش',
-    key: 'updateAt',
+    key: 'createAt',
     sortable: true,
     isDate: true,
     width: 200
@@ -71,9 +71,22 @@ const getLoanRequestHistoryDetails = (item: any) => {
     'جزییات تاریخچه مصوبه': `/loanRequestHistory/${id.value}/details/${detailId}`
   };
 };
+// Counter for group index - reset when table re-renders
+const groupIndexRef = ref(0);
+
+// Group header template function to show index
+const getGroupHeaderTemplate = (groupKey: string | number, groupItems: any[]): string => {
+  groupIndexRef.value++;
+  return `${groupIndexRef.value} : (${groupItems.length} مصوبه)`;
+};
 
 // Key for forcing table re-render when tab changes
 const tableKey = computed(() => `history-table-${activeTab.value}`);
+
+// Reset counter when table key changes (when tab changes)
+watch(tableKey, () => {
+  groupIndexRef.value = 0;
+}, { immediate: true });
 </script>
 
 <template>
@@ -96,6 +109,9 @@ const tableKey = computed(() => `history-table-${activeTab.value}`);
       :queryParams="queryParams"
       :routes="getLoanRequestHistoryDetails"
       :showPagination="false"
+      :default-expanded="false"
+      group-by="historyId"
+      :group-header-template="getGroupHeaderTemplate"
     />
   </div>
 </template>
