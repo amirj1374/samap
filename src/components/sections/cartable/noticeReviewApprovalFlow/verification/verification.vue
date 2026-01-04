@@ -39,7 +39,7 @@ const id = computed(() => route.params.id as string);
 
 const fetchValidUsers = async () => {
   const cartableId = Number(id.value);
-  const res = await api.cartable.getValidRoles(cartableId);
+  const res = await api.cartable.getValidRoles(cartableId, undefined, 'APPROVED');
   if (res?.data) {
     actionsData.value = res.data;
     // Auto-select first action and its first role (from roleOptions)

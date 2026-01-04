@@ -28,8 +28,15 @@ export default (axiosInstance: AxiosInstance) => ({
     return axiosInstance.get(`api/v1/cartable/${id}`);
   },
 
-  getValidRoles(id: number) {
-    return axiosInstance.get(`api/v1/cartable/${id}/get-valid-roles`);
+  getValidRoles(id: number, actionTypeNotEquals?: string, actionTypeEquals?: string) {
+    const params: Record<string, string> = {};
+    if (actionTypeNotEquals) {
+      params.actionTypeNotEquals = actionTypeNotEquals;
+    }
+    if (actionTypeEquals) {
+      params.actionTypeEquals = actionTypeEquals;
+    }
+    return axiosInstance.get(`api/v1/cartable/${id}/get-valid-roles`, { params });
   },
 
   getValidSigner(id: number) {

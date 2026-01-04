@@ -34,7 +34,7 @@ const props = defineProps<{
 const id = ref(props.item?.id ?? '');
 
 const fetchValidUsers = async (selectedValue: string) => {
-  const res = await api.cartable.getValidRoles(Number(selectedValue));
+  const res = await api.cartable.getValidRoles(Number(selectedValue), 'APPROVED');
   if (res?.data) {
     actionsData.value = res.data;
     // Auto-select first action and its first role (from roleOptions)
