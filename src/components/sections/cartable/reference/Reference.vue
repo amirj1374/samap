@@ -4,6 +4,7 @@ import { api } from '@/services/api';
 import { usePermissionsStore } from '@/stores/permissions';
 import type { ActionData, SubmitReferencePayload, ValidRole } from '@/types/cartable/cartableTypes';
 import { ConfirmDialog, DownloadButton, ShamsiDatePicker } from '@amirjalili1374/ui-kit';
+import { IconTrash } from '@tabler/icons-vue';
 import { computed, onMounted, ref, watch } from 'vue';
 
 const confirmDialog = ref(false);
@@ -34,7 +35,7 @@ const props = defineProps<{
 const id = ref(props.item?.id ?? '');
 
 const fetchValidUsers = async (selectedValue: string) => {
-  const res = await api.cartable.getValidRoles(Number(selectedValue), 'APPROVED');
+  const res = await api.cartable.getValidRoles(Number(selectedValue), 'APPROVED', undefined);
   if (res?.data) {
     actionsData.value = res.data;
     // Auto-select first action and its first role (from roleOptions)
@@ -147,16 +148,17 @@ const userSelectionHelperText = computed(() => {
 
   const minUsers = selectedRole.value.minUserNumber || 0;
   const maxUsers = selectedRole.value.maxUserNumber || 0;
+  const selectedCount = selectedValidUser.value.length;
 
   if (minUsers > 0 && maxUsers > 0) {
-    return `انتخاب ${minUsers} تا ${maxUsers} کاربر`;
+    return `${selectedCount} کاربر انتخاب شده (حداقل ${minUsers} تا حداکثر ${maxUsers})`;
   } else if (minUsers > 0) {
-    return `حداقل ${minUsers} کاربر`;
+    return `${selectedCount} کاربر انتخاب شده (حداقل ${minUsers})`;
   } else if (maxUsers > 0) {
-    return `حداکثر ${maxUsers} کاربر`;
+    return `${selectedCount} کاربر انتخاب شده (حداکثر ${maxUsers})`;
   }
 
-  return '';
+  return `${selectedCount} کاربر انتخاب شده`;
 });
 
 // Check if all required fields are valid
@@ -167,13 +169,7 @@ const isFormValid = computed(() => {
   // Check if role is selected
   if (!selectedRole.value) return false;
 
-  // Check if users are selected and meet validation requirements
-  if (userSelectionError.value) return false;
-
-  // If role has minimum user requirements, ensure users are selected
-  const minUsers = selectedRole.value.minUserNumber || 0;
-  if (minUsers > 0 && selectedValidUser.value.length < minUsers) return false;
-
+  // Button is always enabled - user selection validation is shown as hint/error but doesn't disable button
   return true;
 });
 
@@ -188,6 +184,12 @@ const handleValidUser = async (role: ValidRole) => {
     validUserOptions.value = res.data;
     console.log(validUserOptions.value);
     selectedValidUser.value = []; // Reset to empty array instead of null
+    
+    // Auto-select items with active: true
+    const activeUsers = validUserOptions.value.filter((user: any) => user.active === true);
+    if (activeUsers.length > 0) {
+      selectedValidUser.value = [...activeUsers];
+    }
   } else {
     validUserOptions.value = [];
     selectedValidUser.value = [];
@@ -203,13 +205,38 @@ const roleOptions = computed(() =>
     : []
 );
 
-// watch(validUserOptions, (newOptions) => {
-//   if (newOptions.length > 0) {
-//     selectedValidUser.value = []; // Reset to empty array instead of selecting first item
-//   } else {
-//     selectedValidUser.value = [];
-//   }
-// });
+// Check if a user item is disabled
+const isUserDisabled = (user: any) => {
+  return user?.disabled === true;
+};
+
+// Handle user selection change - prevent deselection of disabled items
+const handleUserSelectionChange = (newSelection: any[]) => {
+  // Get currently selected disabled users that should remain selected
+  const currentDisabledSelected = selectedValidUser.value.filter((user: any) => isUserDisabled(user));
+  
+  // Start with the new selection
+  const finalSelection = [...newSelection];
+  
+  // Ensure all previously selected disabled users remain in the selection
+  currentDisabledSelected.forEach((disabledUser: any) => {
+    const exists = finalSelection.some((u: any) => u.username === disabledUser.username);
+    if (!exists) {
+      finalSelection.push(disabledUser);
+    }
+  });
+  
+  selectedValidUser.value = finalSelection;
+};
+
+// Handle chip close - remove user from selection (only if not disabled)
+const handleChipClose = (userToRemove: any) => {
+  if (!isUserDisabled(userToRemove)) {
+    selectedValidUser.value = selectedValidUser.value.filter(
+      (user: any) => user.username !== userToRemove.username
+    );
+  }
+};
 </script>
 
 <template>
@@ -242,23 +269,37 @@ const roleOptions = computed(() =>
       <v-col cols="12" md="4">
         <v-select
           v-if="validUserOptions.length"
-          v-model="selectedValidUser"
+          :model-value="selectedValidUser"
+          @update:model-value="handleUserSelectionChange"
           :items="validUserOptions"
           item-title="name"
           item-value="username"
+          :item-disabled="isUserDisabled"
           label="انتخاب کاربر"
           variant="outlined"
           return-object
           multiple
-          chips
-          closable-chips
           :error-messages="userSelectionError"
           :hint="userSelectionHelperText"
           persistent-hint
           :color="userSelectionError ? 'error' : 'primary'"
           :rules="[required]"
           :menu-props="{ attach: 'body', zIndex: 10000 }"
-        />
+        >
+          <template #selection="{ item, index }">
+            <v-chip :key="index" class="ma-1 d-inline-flex align-center">
+              <span>{{ item.raw.name }}</span>
+              <IconTrash
+                v-if="!isUserDisabled(item.raw)"
+                size="16"
+                color="red"
+                class="mr-2"
+                style="cursor: pointer;"
+                @click.stop="handleChipClose(item.raw)"
+              />
+            </v-chip>
+          </template>
+        </v-select>
       </v-col>
     </v-row>
     <v-row>
