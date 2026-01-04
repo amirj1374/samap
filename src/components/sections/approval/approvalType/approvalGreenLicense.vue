@@ -277,13 +277,22 @@ const formData = reactive({
   expiryDate: ''
 });
 
-const headers = [
-  { title: 'نوع مصوبه', key: 'approvalType', width: '100px' },
-  { title: 'نوع ارز', key: 'currency', width: '100px' },
-  { title: 'مبلغ', key: 'amount', width: '150px' },
-  { title: 'تاریخ انقضا', key: 'expiryDate', width: '200px' },
-  { title: 'عملیات', key: 'actions', align: 'center' as const, width: '100px' }
-];
+const headers = computed(() => {
+  const baseHeaders = [
+    { title: 'نوع مصوبه', key: 'approvalType', width: '100px' },
+    { title: 'نوع ارز', key: 'currency', width: '100px' },
+    { title: 'مبلغ', key: 'amount', width: '150px' }
+  ];
+
+  // Conditionally add expiry date column
+  if (props.period) {
+    baseHeaders.push({ title: 'تاریخ انقضا', key: 'expiryDate', width: '200px' });
+  }
+
+  baseHeaders.push({ title: 'عملیات', key: 'actions', align: 'center', width: '100px' } as any);
+
+  return baseHeaders;
+});
 
 const onCollateralDialogSave = (data: { collateral: CollateralDto | null; amount: string; percent: string }) => {
   if (!data.collateral) {

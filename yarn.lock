@@ -2,10 +2,10 @@
 # yarn lockfile v1
 
 
-"@amirjalili1374/ui-kit@^1.2.1", "@amirjalili1374/ui-kit@^1.4.32":
-  version "1.4.32"
-  resolved "https://registry.npmjs.org/@amirjalili1374/ui-kit/-/ui-kit-1.4.32.tgz"
-  integrity sha512-Nvi7nNdu2HLl/HsdyTRxBAdyKFCXvg/yW/bQSu+DCcACw7ipCFcvXTZrgkEyiEwz7ccl8ILLCU4K9rxHSr+8wA==
+"@amirjalili1374/ui-kit@^1.2.1", "@amirjalili1374/ui-kit@^1.4.33":
+  version "1.4.33"
+  resolved "https://registry.npmjs.org/@amirjalili1374/ui-kit/-/ui-kit-1.4.33.tgz"
+  integrity sha512-l1W8jAsw/Gx2FlN/ujhQm/T8HVLDsmvBlvpqARTY4U0rRDBNsWwPB5aUz9n7CfdSXAPkS9MwfKf7NwRN5X37yw==
   dependencies:
     "@amirjalili1374/ui-kit" "^1.2.1"
     "@dsb-norge/vue-keycloak-js" "^3.0.3"

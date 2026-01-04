@@ -474,19 +474,28 @@ const formData = reactive({
 const requiresFacilitySelection = computed(() => formData.approvalType === 'ANNUAL_LIMIT');
 const facilitySelectionValid = computed(() => !requiresFacilitySelection.value || contractTypeAndFacilityList.value.length > 0);
 
-const headers = [
-  { title: 'نوع مصوبه', key: 'approvalType', width: '200px' },
-  { title: 'نوع ارز', key: 'currency', width: '200px' },
-  { title: 'نوع عقد', key: 'contractType', width: '400px' },
-  { title: 'نوع محصول', key: 'facility', width: '500px' },
-  { title: 'نحوه بازپرداخت', key: 'repaymentType', width: '200px' },
-  { title: 'نرخ ترجیحی', key: 'preferentialRate', width: '200px' },
-  { title: 'پیش دریافت', key: 'advancePayment', width: '200px' },
-  { title: 'مدت (روز)', key: 'durationDay', width: '200px' },
-  { title: 'مبلغ', key: 'amount', width: '50px' },
-  { title: 'تاریخ انقضا', key: 'expiryDate', width: '200px' },
-  { title: 'عملیات', key: 'actions', align: 'center' as const, width: '50px' }
-];
+const headers = computed(() => {
+  const baseHeaders = [
+    { title: 'نوع مصوبه', key: 'approvalType', width: '200px' },
+    { title: 'نوع ارز', key: 'currency', width: '200px' },
+    { title: 'نوع عقد', key: 'contractType', width: '400px' },
+    { title: 'نوع محصول', key: 'facility', width: '500px' },
+    { title: 'نحوه بازپرداخت', key: 'repaymentType', width: '200px' },
+    { title: 'نرخ ترجیحی', key: 'preferentialRate', width: '200px' },
+    { title: 'پیش دریافت', key: 'advancePayment', width: '200px' },
+    { title: 'مدت (روز)', key: 'durationDay', width: '200px' },
+    { title: 'مبلغ', key: 'amount', width: '50px' }
+  ];
+
+  // Conditionally add expiry date column
+  if (props.period) {
+    baseHeaders.push({ title: 'تاریخ انقضا', key: 'expiryDate', width: '200px' });
+  }
+
+  baseHeaders.push({ title: 'عملیات', key: 'actions', align: 'center', width: '50px' } as any);
+
+  return baseHeaders;
+});
 
 const onCollateralDialogSave = (data: { collateral: CollateralDto | null; amount: string; percent: string }) => {
   if (!data.collateral) {
@@ -720,7 +729,7 @@ function saveFacility() {
   const facilityData: FacilitiesRequest = {
     id: base_id,
     ...formData,
-    preferentialRate: formData.preferentialRate || '0',
+    preferentialRate: formData.preferentialRate,
     contractType: formData.contractType || ({} as ContractType),
     facility: formData.facility || ({} as FacilityDto),
     collaterals: selectedCollaterals.value,

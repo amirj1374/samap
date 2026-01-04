@@ -395,7 +395,7 @@ const collateralTableItems = computed(() =>
     equivalentValue: (item.amount * item.percent) / 100
   }))
 );
-const percentRule = (v: string) => (!v && 'این فیلد الزامی است') || (Number(v) >= 1 && Number(v) <= 100) || 'درصد باید بین 1 تا 100 باشد';
+const percentRule = (v: string) => ( Number(v) <= 100) || 'درصد باید بین 1 تا 100 باشد';
 
 const props = defineProps<{
   loading?: boolean;
@@ -460,16 +460,25 @@ const mapToViewRow = (item: GuaranteeRequest): GuaranteeRow => {
   };
 };
 
-const headers = [
-  { title: 'نوع مصوبه', key: 'approvalType', width: '150px' },
-  { title: 'نوع ارز', key: 'currency', width: '150px' },
-  { title: 'نوع ضمانت نامه', key: 'contractType', width: '150px' },
-  { title: 'درصد سپرده نقدی', key: 'percentDeposit', width: '200px' },
-  { title: 'مدت (روز)', key: 'durationDay', width: '100px' },
-  { title: 'مبلغ', key: 'amount', width: '150px' },
-  { title: 'تاریخ انقضا', key: 'expiryDate', width: '200px' },
-  { title: 'عملیات', key: 'actions', align: 'center' as const, width: '100px' }
-];
+const headers = computed(() => {
+  const baseHeaders = [
+    { title: 'نوع مصوبه', key: 'approvalType', width: '150px' },
+    { title: 'نوع ارز', key: 'currency', width: '150px' },
+    { title: 'نوع ضمانت نامه', key: 'contractType', width: '150px' },
+    { title: 'درصد سپرده نقدی', key: 'percentDeposit', width: '200px' },
+    { title: 'مدت (روز)', key: 'durationDay', width: '100px' },
+    { title: 'مبلغ', key: 'amount', width: '150px' }
+  ];
+
+  // Conditionally add expiry date column
+  if (props.period) {
+    baseHeaders.push({ title: 'تاریخ انقضا', key: 'expiryDate', width: '200px' });
+  }
+
+  baseHeaders.push({ title: 'عملیات', key: 'actions', align: 'center', width: '100px' } as any);
+
+  return baseHeaders;
+});
 
 const onCollateralDialogSave = (data: { collateral: CollateralDto | null; amount: string; percent: string }) => {
   if (!data.collateral) {

@@ -224,6 +224,7 @@ const roleOptions = computed(() =>
           label="انتخاب عملیات"
           variant="outlined"
           return-object
+          :menu-props="{ attach: 'body', zIndex: 10000 }"
         />
       </v-col>
       <v-col cols="12" md="4">
@@ -235,6 +236,7 @@ const roleOptions = computed(() =>
           label="انتخاب نقش"
           variant="outlined"
           return-object
+          :menu-props="{ attach: 'body', zIndex: 10000 }"
         />
       </v-col>
       <v-col cols="12" md="4">
