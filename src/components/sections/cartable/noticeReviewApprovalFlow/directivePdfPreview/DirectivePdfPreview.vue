@@ -74,10 +74,6 @@ const props = defineProps({
   }
 });
 
-console.log('PdfPreview component received props:', props);
-
-// Router instance
-const router = useRouter();
 
 // Reactive state
 const pdfUrl = ref<string>('');
@@ -277,24 +273,13 @@ const submitData = async () => {
     if (!pdfUrl.value) {
       throw new Error('لطفا ابتدا گزارش PDF را تولید کنید');
     }
-    const response = await api.cartable.uploadDirectiveReport(props.cartableId);
 
-    if (response.status === 200) {
-      // Show success message
-      successMessage.value = 'گزارش با موفقیت آپلود شد';
-      showSuccess.value = true;
-
-      // Call onNextStep callback to go to next step after a short delay to show the message
-      setTimeout(() => {
-        if (props.onNextStep && typeof props.onNextStep === 'function') {
-          props.onNextStep();
-        }
-      }, 1000);
-
-      return Promise.resolve('گزارش با موفقیت آپلود شد');
-    } else {
-      throw new Error('خطا در آپلود گزارش');
+    // Wait for PDF to be generated, then proceed to next step
+    if (props.onNextStep && typeof props.onNextStep === 'function') {
+      props.onNextStep();
     }
+
+    return Promise.resolve('گزارش با موفقیت تولید شد');
   } catch (error) {
     return Promise.reject(error);
   }

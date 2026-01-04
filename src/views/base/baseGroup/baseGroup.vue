@@ -7,7 +7,7 @@
       :show-pagination="true"
       :auto-fetch="true"
       :height="550"
-      :actions="[ 'edit', 'delete']"
+      :actions="[ 'edit']"
     />
 </template>
 
