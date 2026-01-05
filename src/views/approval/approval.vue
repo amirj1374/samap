@@ -228,10 +228,10 @@ onBeforeUnmount(() => {
 
   <div class="actions">
     <div class="d-flex gap-2" v-if="stepper < totalSteps">
-      <v-btn v-if="id && approvalStore.trackingCode" color="primary" @click="handleSave" :loading="submitting"> ذخیره و خروج</v-btn>
-      <v-btn color="secondary" @click="handleSubmit" :loading="submitting"> مرحله بعد</v-btn>
+      <v-btn v-if="id && approvalStore.trackingCode" color="primary" @click="handleSave" :loading="submitting">ذخیره و خروج</v-btn>
+      <v-btn color="success" @click="handleSubmit" :loading="submitting">مرحله بعد</v-btn>
     </div>
-    <v-btn v-else color="secondary" @click="handleCartable" :loading="submitting"> ایجاد کارتابل</v-btn>
+    <v-btn v-else color="secondary" @click="handleCartable" :loading="submitting">ایجاد کارتابل</v-btn>
     <v-chip v-if="approvalStore.trackingCode" size="x-large" color="secondary" variant="tonal" readonly>
       کد درخواست : {{ approvalStore.trackingCode }}</v-chip
     >

@@ -265,3 +265,20 @@ export const RoleTypeOptions = [
   { title: 'عضو امضادار منطقه', value: RoleTypeEnum.SMPREGIONSIGNERMEMBER },
   { title: 'عضو امضادار شعیه', value: RoleTypeEnum.SMPBRANCHSIGNERMEMBER },
 ];
+
+// approval type name enum
+export const ApprovalTypeNameEnum = {
+  CONTRACT_CODE: 'ContractCode',
+  GUARANTEE_TYPE: 'GuaranteeType',
+  LETTER_OF_CREDIT: 'LetterOfCredit',
+  GREEN_LICENSE: 'greenLicense',
+} as const;
+
+export type ApprovalTypeName = (typeof ApprovalTypeNameEnum)[keyof typeof ApprovalTypeNameEnum];
+
+export const ApprovalTypeNameOptions = [
+  { title: 'تسهیلات', value: ApprovalTypeNameEnum.CONTRACT_CODE },
+  { title: 'ضمانت نامه', value: ApprovalTypeNameEnum.GUARANTEE_TYPE },
+  { title: 'اعتبار اسنادی', value: ApprovalTypeNameEnum.LETTER_OF_CREDIT },
+  { title: 'جواز سبز', value: ApprovalTypeNameEnum.GREEN_LICENSE },
+];

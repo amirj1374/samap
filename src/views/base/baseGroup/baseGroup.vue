@@ -7,17 +7,10 @@
     :show-pagination="true"
     :auto-fetch="true"
     :height="550"
-    :custom-actions="[
-      {
-        title: 'ویرایش ✏️',
-        component: (props: any) => h(EditBaseGroup, { ...props, onSuccess: handleEditSuccess })
-      }
-    ]"
   />
 </template>
 
 <script lang="ts" setup>
-import EditBaseGroup from '@/components/sections/baseGroup/EditBaseGroup.vue';
 import { BaseBreadcrumb, CustomDataTable } from '@amirjalili1374/ui-kit';
 import { h, ref } from 'vue';
 

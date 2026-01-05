@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ApprovalTypeOptions } from '@/constants/enums/approval';
 import { RepaymentTypeOptions } from '@/constants/enums/repaymentType';
-import { LoanRequestStatusOptions } from '@/types/enums/global';
+import { ApprovalTypeNameOptions, LoanRequestStatusOptions } from '@/types/enums/global';
 import { BaseBreadcrumb, CustomDataTable } from '@amirjalili1374/ui-kit';
 import { computed, ref } from 'vue';
 import { useRoute } from 'vue-router';
@@ -81,7 +81,9 @@ const header = ref([
     title: 'نوع درخواست',
     key: 'loanRequestType',
     sortable: true,
-    width: 150
+    width: 150,
+    translate: true,
+    options: ApprovalTypeNameOptions
   },
   {
     title: 'نوع ارز',
@@ -174,8 +176,6 @@ const header = ref([
     width: 300
   }
 ]);
-
-
 
 // Computed property for API resource based on active tab
 const apiResource = computed(() => {
