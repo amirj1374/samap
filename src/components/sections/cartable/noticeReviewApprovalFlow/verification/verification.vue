@@ -18,7 +18,7 @@ const props = defineProps<{
 const confirmDialog = ref(false);
 const permissionsStore = usePermissionsStore();
 const tableRef = ref();
-const emit = defineEmits(['close']);
+const emit = defineEmits(['close', 'success']);
 
 const actionsData = ref<ActionData[]>([]);
 const selectedAction = ref<ActionData | null>(null);
@@ -109,7 +109,8 @@ const submitForm = async () => {
       snackbarColor.value = 'success';
       snackbar.value = true;
       props.onSuccess?.();
-      emit('close');
+      emit('success');
+      return true;
     } else {
       throw new Error(response.statusText || 'خطا در ثبت اطلاعات');
     }
@@ -118,6 +119,7 @@ const submitForm = async () => {
     snackbarMessage.value = error.value;
     snackbarColor.value = 'error';
     snackbar.value = true;
+    throw e;
   } finally {
     loading.value = false;
   }
@@ -208,6 +210,23 @@ const roleOptions = computed(() =>
     : []
 );
 
+// Expose methods for parent component
+const openConfirmDialog = () => {
+  if (isFormValid.value) {
+    confirmDialog.value = true;
+  }
+};
+
+const submitData = async () => {
+  return await submitForm();
+};
+
+defineExpose({
+  openConfirmDialog,
+  submitData,
+  isFormValid
+});
+
 // watch(validUserOptions, (newOptions) => {
 //   if (newOptions.length > 0) {
 //     selectedValidUser.value = []; // Reset to empty array instead of selecting first item
@@ -279,12 +298,6 @@ const roleOptions = computed(() =>
         />
       </v-col>
     </v-row>
-    <v-row>
-      <v-col cols="12" md="12" style="display: flex; justify-content: center; gap: 10px">
-        <v-btn variant="tonal" @click="confirmDialog = true" color="primary" :loading="loading" :disabled="!isFormValid">تایید</v-btn>
-        <v-btn color="error" @click="emit('close')">انصراف</v-btn>
-      </v-col>
-    </v-row>
   </form>
 
   <ConfirmDialog
@@ -294,7 +307,7 @@ const roleOptions = computed(() =>
     cancelText="انصراف"
     :loading="loading"
     color="primary"
-    @confirm="submitForm"
+    @confirm="async () => { await submitForm(); }"
   >
   </ConfirmDialog>
   <v-snackbar v-if="error" v-model="showError" color="error" timeout="2500">

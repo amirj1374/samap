@@ -97,6 +97,7 @@
                   label=" مدت اعتبار مصوبه"
                   variant="outlined"
                   density="comfortable"
+                  :disabled="formData.approvalType !== 'CASE'"
                   hide-details="auto"
                   type="number"
                   :rules="[required]"

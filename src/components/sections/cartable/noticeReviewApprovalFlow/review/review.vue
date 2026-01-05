@@ -41,7 +41,7 @@
       </v-row>
       <v-row>
         <v-col cols="12" md="12">
-          <ApprovalRequestViewer :cartable-id-case="props.cartableId" :period="true" />
+          <ApprovalRequestViewer :cartable-id="props.cartableId" :period="true" />
         </v-col>
       </v-row>
     </v-form>

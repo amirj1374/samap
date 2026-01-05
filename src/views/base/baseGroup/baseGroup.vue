@@ -38,7 +38,7 @@ function handleEditSuccess() {
 const headers = [
   {
     title: 'نوع گروه',
-    key: 'groupId',
+    key: 'title',
     sortable: true,
     width: 200
   },

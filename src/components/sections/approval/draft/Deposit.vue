@@ -168,13 +168,15 @@ const headers = [
     title: 'میانگین موجودی شش ماه گذشته',
     key: 'avgBalanceHalf',
     sortable: true,
-    width: 150
+    width: 150,
+    type: 'money'
   },
   {
     title: 'مبلغ گردش بستانکار',
     key: 'creditTurnoverHalf',
     sortable: true,
-    width: 150
+    width: 150,
+    type: 'money'
   },
   {
     title: 'تعداد گردش بستانکار',
@@ -192,13 +194,15 @@ const headers = [
     title: 'مبلغ گردش بدهکار',
     key: 'debitTurnoverHalf',
     sortable: true,
-    width: 150
+    width: 150,
+    type: 'money'
   },
   {
     title: 'مانده موجودی',
     key: 'finalBalance',
     sortable: true,
-    width: 150
+    width: 150,
+    type: 'money'
   }
 ];
 </script>

@@ -4,7 +4,7 @@
 
   <div class="actions">
     <v-btn v-if="stepper < totalSteps" color="secondary" @click="nextStep" :loading="submitting"> مرحله بعد </v-btn>
-    <v-btn v-else color="secondary" @click="handleSubmit" :loading="submitting"> ثبت گزارش </v-btn>
+    <v-btn v-else color="secondary" @click="handleSubmit" :loading="submitting" :disabled="!isVerificationFormValid">ثبت تایید</v-btn>
     <v-btn @click="prevStep" :disabled="stepper === 1"> مرحله قبلی </v-btn>
   </div>
 
@@ -17,15 +17,23 @@
 import AppStepper from '@/components/common/AppStepper.vue';
 import { BaseBreadcrumb } from '@amirjalili1374/ui-kit';
 import { computed, defineAsyncComponent, onMounted, ref } from 'vue';
-import { useRoute } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 
 const { id } = useRoute().params;
+const router = useRouter();
 const stepper = ref(1);
 const stepperRef = ref();
 const submitting = ref(false);
 const error = ref<string | null>(null);
 const showError = ref(false);
 const loanRequestId = ref<string>('');
+
+// Check if verification form is valid (only relevant on last step)
+const isVerificationFormValid = computed(() => {
+  if (stepper.value !== totalSteps) return true;
+  const currentStepComponent = stepperRef.value?.currentStepComponentRef;
+  return currentStepComponent?.isFormValid ?? true;
+});
 
 onMounted(async () => {
 
@@ -62,6 +70,10 @@ const stepProps = computed(() => ({
     if (stepper.value < totalSteps) {
       stepper.value++;
     }
+  },
+  onSuccess: () => {
+    // Navigate to cartable after successful submission
+    router.push({ name: 'Cartable' });
   }
 }));
 
@@ -70,6 +82,16 @@ const nextStep = async () => {
   submitting.value = true;
   try {
     console.log('nextStep called, current step:', stepper.value);
+
+    // If we're on the verification step (last step), open confirm dialog instead
+    if (stepper.value === totalSteps) {
+      const currentStepComponent = stepperRef.value?.currentStepComponentRef;
+      if (currentStepComponent && typeof currentStepComponent.openConfirmDialog === 'function') {
+        currentStepComponent.openConfirmDialog();
+        submitting.value = false;
+        return;
+      }
+    }
 
     // Try to call submitData on the current step component if it exists
     const currentStepComponent = stepperRef.value?.currentStepComponentRef;
@@ -104,8 +126,15 @@ const prevStep = () => {
 const handleSubmit = async () => {
   submitting.value = true;
   try {
-    // Call submitData on the current step component if it exists
+    // For verification step, open confirm dialog instead of submitting directly
     const currentStepComponent = stepperRef.value?.currentStepComponentRef;
+    if (currentStepComponent && typeof currentStepComponent.openConfirmDialog === 'function') {
+      currentStepComponent.openConfirmDialog();
+      submitting.value = false;
+      return;
+    }
+
+    // Call submitData on the current step component if it exists
     if (currentStepComponent && typeof currentStepComponent.submitData === 'function') {
       await currentStepComponent.submitData();
     }
@@ -113,8 +142,8 @@ const handleSubmit = async () => {
     // Here you can add logic to submit the entire report
     console.log('Submitting pre-approval report for loan request:', loanRequestId.value);
 
-    // You can navigate back to cartable or show success message
-    // await router.push('/cartable');
+    // Navigate back to cartable after successful submission
+    router.push({ name: 'Cartable' });
   } catch (err) {
     error.value = typeof err === 'string' ? err : 'خطا در ثبت گزارش';
     showError.value = true;

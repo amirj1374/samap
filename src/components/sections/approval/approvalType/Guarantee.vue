@@ -241,6 +241,7 @@
                   hide-details="auto"
                   type="number"
                   :rules="[required]"
+                  :disabled="formData.approvalType !== 'CASE'"
                 />
               </v-col>
             </v-row>

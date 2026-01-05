@@ -273,6 +273,7 @@
                   v-model="formData.expiryDays"
                   label=" مدت اعتبار مصوبه"
                   variant="outlined"
+                  :disabled="formData.approvalType !== 'CASE'"
                   density="comfortable"
                   hide-details="auto"
                   type="number"
@@ -765,9 +766,9 @@ async function savePeriodFacility() {
       error.value = 'مدت اعتبار مصوبه با موفقیت ذخیره شد';
       snackbarColor.value = 'success';
       showError.value = true;
-      
+
       // Find the updated facility and emit edit event
-      const updatedFacility = facilities.value.find(f => f.id === editingId.value);
+      const updatedFacility = facilities.value.find((f) => f.id === editingId.value);
       if (updatedFacility) {
         const facilityData: FacilitiesRequest = {
           ...updatedFacility,
@@ -775,7 +776,7 @@ async function savePeriodFacility() {
         };
         emit('edit', facilityData);
       }
-      
+
       closeDialog();
     } else {
       error.value = 'خطا در ذخیره مدت اعتبار مصوبه';
@@ -837,9 +838,4 @@ defineExpose({ facilities });
 
 <style lang="scss" scoped>
 @import '@/scss/components/approval';
-
-:deep(th) {
-  background-color: rgb(var(--v-theme-containerBg)) !important;
-  font-weight: 600;
-}
 </style>
