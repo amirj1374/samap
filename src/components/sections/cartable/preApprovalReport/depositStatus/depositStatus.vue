@@ -3,7 +3,7 @@
     <CustomDataTable
       ref="dataTableRef"
       :headers="headers"
-      api-resource="deposit-info"
+      api-resource="back/api/v1/deposit-info"
       :queryParams="{ loanRequestId: props.loanRequestId }"
       :auto-fetch="true"
       :height="380"

@@ -61,7 +61,7 @@ function handleChangeSignerSuccess() {
   <div class="upload-form">
     <CustomDataTable
       ref="tableRef"
-      :apiResource="`cartable/${id}/signer`"
+      :apiResource="`/back/api/v1/cartable/${id}/signer`"
       :headers="header"
       :height="550"
       :auto-fetch="true"
@@ -70,7 +70,10 @@ function handleChangeSignerSuccess() {
       :custom-actions="[
         {
           title: '⚙️ تغییر امضا دار',
-          component: (props: any) => h(SelectSigner, { ...props, id: id, onSuccess: handleChangeSignerSuccess })
+          component: (props: any) => h(SelectSigner, { ...props, id: id, onSuccess: handleChangeSignerSuccess }),
+          condition: (item: any) => {
+            return item.actionType !== 'AGREED' && item.actionType !== 'DISAGREED';
+          }
         }
       ]"
     />

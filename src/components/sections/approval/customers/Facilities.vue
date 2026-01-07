@@ -209,6 +209,7 @@
       :collateral-options="baseStore.collateral"
       :existing-collaterals="selectedCollaterals.map((item) => item.collateral)"
       @save="onCollateralDialogSave"
+      @error="(msg) => { error = msg; showError = true; }"
     />
 
     <!-- Confirmation Dialog -->

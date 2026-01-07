@@ -108,7 +108,7 @@ defineExpose({ submitData });
       <CustomDataTable
         ref="dataTableRef"
         :headers="headers"
-        api-resource="general/get-all-doc"
+        api-resource="back/api/v1/general/get-all-doc"
         :query-params="{ loanRequestId: props.loanRequestId }"
         :show-refresh-button="true"
         :auto-fetch="true"

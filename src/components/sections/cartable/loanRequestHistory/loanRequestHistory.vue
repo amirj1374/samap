@@ -30,16 +30,29 @@ const header = ref([
     width: 200
   },
   {
-    title: 'کاربر ویرایش کننده',
+    title: 'کاربر ایجاد کننده',
     key: 'createBy',
     sortable: true,
     width: 200
   },
   {
-    title: 'تاریخ ویرایش',
+    title: 'تاریخ ایجاد',
     key: 'createAt',
     sortable: true,
     isDate: true,
+    width: 200
+  },
+  {
+    title: 'تاریخ ویرایش',
+    key: 'updateAt',
+    sortable: true,
+    isDate: true,
+    width: 200
+  },
+  {
+    title: 'کاربر ویرایش کننده',
+    key: 'updateBy',
+    sortable: true,
     width: 200
   }
 ]);

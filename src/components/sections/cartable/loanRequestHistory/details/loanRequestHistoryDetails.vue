@@ -46,12 +46,6 @@ const breadcrumbs = ref([
 const page = ref({ title: 'جرییات تاریخچه مصوبه' });
 const header = ref([
   {
-    title: 'شناسه تاریخچه',
-    key: 'historyId',
-    sortable: true,
-    width: 150
-  },
-  {
     title: 'شماره نسخه',
     key: 'revId',
     sortable: true,

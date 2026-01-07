@@ -26,8 +26,8 @@ const props = defineProps<{
 
 const cartableId = ref(props.id ?? '');
 const signerId = ref(props.item.id ?? '');
-console.log(cartableId.value)
-console.log(signerId.value)
+console.log(cartableId.value);
+console.log(signerId.value);
 const fetchValidSigner = async (id: number) => {
   const res = await api.cartable.getValidSigner(Number(id));
   if (res?.data) {
@@ -84,6 +84,7 @@ const submitForm = async () => {
           chips
           closable-chips
           persistent-hint
+          :menu-props="{ attach: 'body', zIndex: 10000 }"
         />
       </v-col>
     </v-row>

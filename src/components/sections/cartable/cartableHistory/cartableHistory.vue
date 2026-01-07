@@ -64,5 +64,5 @@ const header = ref([
 
 <template>
   <!-- Custom Data Table Component -->
-  <CustomDataTable :apiResource="`cartable/${id}/history`" :headers="header" :auto-fetch="true" :height="300" />
+  <CustomDataTable :apiResource="`back/api/v1/cartable/${id}/history`" :headers="header" :auto-fetch="true" :height="300" />
 </template>

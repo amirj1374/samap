@@ -1,6 +1,6 @@
 <script lang="ts" setup>
-import {CustomAutocomplete,MoneyInput} from '@amirjalili1374/ui-kit';
 import type { CollateralDto } from '@/types/approval/approvalType'; // Import your CollateralDto
+import { CustomAutocomplete, MoneyInput } from '@amirjalili1374/ui-kit';
 import { ref, watch, type PropType } from 'vue';
 
 // Interface for the structure of emitted data
@@ -37,6 +37,7 @@ const props = defineProps({
 const emit = defineEmits<{
   (e: 'update:modelValue', value: boolean): void;
   (e: 'save', data: EmittedCollateralData): void;
+  (e: 'error', message: string): void;
 }>();
 
 const selectedCollateralDto = ref<CollateralDto | null>(null);
@@ -85,22 +86,34 @@ const handleSave = () => {
   if (groupId !== null && groupId !== undefined) {
     // Check if we're trying to add a group when subitems already exist
     if (isGroup) {
-      const hasSubitems = props.existingCollaterals.some((c: any) =>
-        c.groupId === groupId && !c.isMainGroup
-      );
+      const hasSubitems = props.existingCollaterals.some((c: any) => {
+        const existingGroupId = c.groupId;
+        return existingGroupId !== null && 
+               existingGroupId !== undefined && 
+               String(existingGroupId) === String(groupId) && 
+               !c.isMainGroup;
+      });
       if (hasSubitems) {
-        errorMessage.value = 'امکان ثبت گروه در حالی که زیرگروه‌های آن قبلاً ثبت شده‌اند وجود ندارد.';
+        const errorMsg = 'امکان ثبت گروه در حالی که زیرگروه‌های آن قبلاً ثبت شده‌اند وجود ندارد.';
+        errorMessage.value = errorMsg;
+        emit('error', errorMsg);
         return;
       }
     }
 
     // Check if we're trying to add a subitem when its group already exists
     if (!isGroup) {
-      const hasGroup = props.existingCollaterals.some((c: any) =>
-        c.groupId === groupId && !!c.isMainGroup
-      );
+      const hasGroup = props.existingCollaterals.some((c: any) => {
+        const existingGroupId = c.groupId;
+        return existingGroupId !== null && 
+               existingGroupId !== undefined && 
+               String(existingGroupId) === String(groupId) && 
+               !!c.isMainGroup;
+      });
       if (hasGroup) {
-        errorMessage.value = 'امکان ثبت زیرگروه در حالی که گروه آن قبلاً ثبت شده است وجود ندارد.';
+        const errorMsg = 'امکان ثبت زیرگروه در حالی که گروه آن قبلاً ثبت شده است وجود ندارد.';
+        errorMessage.value = errorMsg;
+        emit('error', errorMsg);
         return;
       }
     }
@@ -183,13 +196,6 @@ watch(() => props.modelValue, (isVisible) => {
                 min="1"
                 max="100"
               />
-            </v-col>
-          </v-row>
-          <v-row v-if="errorMessage" dense>
-            <v-col cols="12">
-              <v-alert type="error" density="compact" class="mt-3">
-                {{ errorMessage }}
-              </v-alert>
             </v-col>
           </v-row>
         </v-container>

@@ -206,7 +206,13 @@
     </v-dialog>
 
     <!-- CollateralInputDialog component -->
-    <CollateralInputDialog v-model="showCollateralInputDialog" :collateral-options="baseStore.collateral" @save="onCollateralDialogSave" />
+    <CollateralInputDialog 
+      v-model="showCollateralInputDialog" 
+      :collateral-options="baseStore.collateral" 
+      :existing-collaterals="selectedCollaterals.map((item) => item.collateral)"
+      @save="onCollateralDialogSave"
+      @error="(msg) => { error = msg; showError = true; }"
+    />
 
     <!-- Confirmation Dialog -->
     <v-dialog v-model="showDeleteConfirm" max-width="400">

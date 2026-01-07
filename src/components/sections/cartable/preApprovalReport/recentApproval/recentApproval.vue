@@ -3,7 +3,7 @@
     <CustomDataTable
       ref="dataTableRef"
       :headers="headers"
-      :api-resource="`recently-approved/${props.cartableId}`"
+      :api-resource="`back/api/v1/recently-approved/${props.cartableId}`"
       :auto-fetch="true"
       :height="250"
       :form-component="FilterRecentApproval"
