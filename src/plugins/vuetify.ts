@@ -72,7 +72,7 @@ export default createVuetify({
       variant: 'outlined'
     },
     VSelect: {
-      variant: 'outlined'
+      variant: 'outlined',
     },
     VTooltip: {
       // set v-tooltip default location to top
