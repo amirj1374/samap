@@ -99,6 +99,7 @@ watch(
 );
 const headers = [
   { title: 'عنوان مدرک', key: 'fileName' },
+  { title: 'تاریخ آپلود', key: 'insertDate', isDate: true, type: 'date' },
   { title: 'توضیحات', key: 'description' }
 ];
 const handleUpload = (doc: Document) => {

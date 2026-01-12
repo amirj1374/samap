@@ -62,7 +62,8 @@ const getGroupHeaderTemplate = (groupKey: string | number, groupItems: any[]): s
 
 const headers = [
   { title: 'مدرک', key: 'relationType', translate: true, options: RelationTypeOptions },
-  { title: 'عنوان مدرک', key: 'fileName', width: 500 }
+  { title: 'عنوان مدرک', key: 'fileName', width: 500 },
+  { title: 'تاریخ آپلود', key: 'insertDate', isDate: true, type: 'date' }
 ];
 // Removed handleUpload function since we only show download buttons
 
