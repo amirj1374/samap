@@ -117,7 +117,6 @@
                 { title: 'نوع وثیقه', key: 'collateral.description', sortable: true },
                 { title: 'مبلغ وثیقه', key: 'amount', sortable: true, align: 'end' },
                 { title: 'درصد پوشش', key: 'percent', sortable: true, align: 'end' },
-                { title: 'ارزش معادل وثیقه', key: 'equivalentValue', sortable: true, align: 'end' },
                 { title: 'عملیات', key: 'actions', sortable: false, align: 'center' }
               ]"
               :items="collateralTableItems"
@@ -130,9 +129,7 @@
                 {{ formatNumberWithCommas(item.amount) }}
               </template>
               <template v-slot:item.percent="{ item }"> {{ item.percent }}% </template>
-              <template v-slot:item.equivalentValue="{ item }">
-                {{ item.equivalentValue.toLocaleString() }}
-              </template>
+
               <template v-slot:item.actions="{ index }">
                 <v-tooltip location="top" text="حذف وثیقه">
                   <template v-slot:activator="{ props: tooltipProps }">
