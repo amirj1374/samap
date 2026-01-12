@@ -315,7 +315,11 @@
                   :rules="[required]"
                 />
               </v-col>
+              <v-col cols="12" md="12">
+                <v-textarea label="توضیحات" v-model="formData.other" variant="outlined" density="comfortable" hide-details="auto" />
+              </v-col>
             </v-row>
+
             <v-row>
               <v-col cols="12">
                 <v-btn color="primary" variant="tonal" :disabled="props.readonly" @click="showCollateralInputDialog = true" class="mb-4">
@@ -515,7 +519,8 @@ const formData = reactive({
   expiryDays: '',
   sitDuration: '',
   frequency: '',
-  durationMonth: ''
+  durationMonth: '',
+  other: ''
 });
 
 const requiresFacilitySelection = computed(() => formData.approvalType === 'ANNUAL_LIMIT');
@@ -695,6 +700,7 @@ function resetForm() {
   contractTypeAndFacilityList.value = [];
   form.value?.reset();
   isInitializingForm.value = false;
+  formData.other = '';
 }
 
 function editItem(item: FacilitiesRequest) {
@@ -713,6 +719,7 @@ function editItem(item: FacilitiesRequest) {
   formData.frequency = item.frequency || '';
   formData.sitDuration = item.sitDuration || '';
   formData.durationMonth = item.durationMonth || '';
+  formData.other = item.other || '';
   selectedCollaterals.value = item.collaterals ? item.collaterals : [];
   const existingSelections =
     Array.isArray(item.contractTypeAndFacilityList) && item.contractTypeAndFacilityList.length > 0

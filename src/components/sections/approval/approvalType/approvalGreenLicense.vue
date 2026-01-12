@@ -103,6 +103,9 @@
                   :rules="[required]"
                 />
               </v-col>
+              <v-col cols="12" md="12">
+                <v-textarea label="توضیحات" v-model="formData.other" variant="outlined" density="comfortable" hide-details="auto" />
+              </v-col>
             </v-row>
             <v-row>
               <v-col cols="12">
@@ -273,7 +276,8 @@ const formData = reactive({
   currency: '',
   amount: 0,
   collateral: true,
-  expiryDays: ''
+  expiryDays: '',
+  other: ''
 });
 
 const headers = computed(() => {
@@ -363,6 +367,7 @@ function editItem(item: GreenLicense) {
   formData.currency = item.currency;
   formData.amount = item.amount;
   formData.expiryDays = item.expiryDays;
+  formData.other = item.other;
   selectedCollaterals.value = item.collaterals ? item.collaterals : [];
   dialog.value = true;
 }

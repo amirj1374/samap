@@ -218,6 +218,9 @@
                   :disabled="formData.approvalType !== 'CASE'"
                 />
               </v-col>
+              <v-col cols="12" md="12">
+                <v-textarea label="توضیحات" v-model="formData.other" variant="outlined" density="comfortable" hide-details="auto" />
+              </v-col>
             </v-row>
             <v-row>
               <v-col cols="12">
@@ -391,7 +394,8 @@ const formData = reactive({
   intermediatePayment: '',
   advancePayment: '',
   creditContractType: '',
-  expiryDays: ''
+  expiryDays: '',
+  other: ''
 });
 
 const headers = computed(() => {
@@ -487,6 +491,7 @@ function closeDialog() {
 function resetForm() {
   formData.amount = 0;
   formData.expiryDays = '';
+  formData.other = '';
   selectedCollaterals.value = [];
   form.value?.reset();
 }
@@ -505,6 +510,7 @@ function editItem(item: LcRequest) {
   formData.intermediatePayment = item.intermediatePayment;
   formData.advancePayment = item.advancePayment;
   formData.expiryDays = item.expiryDays;
+  formData.other = item.other;
   (formData as any).creditContractType = (item as any).creditContractType;
   dialog.value = true;
 }

@@ -244,6 +244,9 @@
                   v-if="formData.approvalType === 'ANNUAL_LIMIT'"
                 />
               </v-col>
+              <v-col cols="12" md="12">
+                <v-textarea label="توضیحات" v-model="formData.other" variant="outlined" density="comfortable" hide-details="auto" />
+              </v-col>
             </v-row>
             <v-row>
               <v-col cols="12">
@@ -428,7 +431,8 @@ const formData = reactive({
   contractType: null as ContractType | null,
   facility: null as FacilityDto | null,
   considerPreviousDebt: false,
-  expiryDays: ''
+  expiryDays: '',
+  other: ''
 });
 
 const contractTypeModel = computed({
@@ -557,6 +561,7 @@ function resetForm() {
   formData.contractType = null;
   formData.facility = null;
   formData.expiryDays = '';
+  formData.other = '';
   contractTypeList.value = [];
   facilityList.value = [];
   selectedCollaterals.value = [];
@@ -579,6 +584,7 @@ function editItem(item: GuaranteeRequest) {
   formData.day = item.day || '';
   formData.durationDay = item.durationDay || '';
   formData.expiryDays = item.expiryDays || '';
+  formData.other = item.other || '';
   selectedCollaterals.value = item.collaterals ? item.collaterals : [];
   contractTypeList.value =
     Array.isArray(item.contractTypeAndFacilityList) && item.contractTypeAndFacilityList.length

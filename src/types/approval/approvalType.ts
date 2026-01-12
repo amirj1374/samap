@@ -69,6 +69,7 @@ export interface GreenLicense {
   currency: string;
   amount: number;
   expiryDays: string;
+  other: string;
   collaterals: Collaterals[];
 }
 
@@ -321,6 +322,7 @@ export interface FacilitiesRequest {
   sitDuration: string;
   frequency: string;
   durationMonth: string;
+  other?: string
 }
 
 export interface FacilitySelection {
@@ -342,6 +344,7 @@ export interface GuaranteeRequest {
   contractType: ContractType;
   facility?: FacilityDto;
   expiryDays?: string;
+  other?: string;
   contractTypeAndFacilityList?: Array<{
     contractType: ContractType;
   }>;
@@ -361,7 +364,8 @@ export interface LcRequest {
   intermediatePayment: string;
   advancePayment: string;
   creditContractType: string;
-  expiryDays?: string;
+  expiryDays: string;
+  other: string;
 }
 
 export interface ContractType {
