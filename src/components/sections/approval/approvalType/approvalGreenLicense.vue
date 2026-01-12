@@ -93,7 +93,7 @@
               </v-col>
               <v-col cols="12" md="4" v-if="props.period">
                 <v-text-field
-                  v-model="formData.expiryDate"
+                  v-model="formData.expiryDays"
                   label=" مدت اعتبار مصوبه"
                   variant="outlined"
                   density="comfortable"
@@ -249,7 +249,7 @@ const collateralTableItems = computed(() =>
 
 const required = (v: any) => !!v || 'این فیلد الزامی است';
 const collateralRequired = computed(() => selectedCollaterals.value.length > 0);
-const expiryDateValid = computed(() => formData.expiryDate && formData.expiryDate.trim() !== '');
+const expiryDateValid = computed(() => formData.expireDate && formData.expireDate.trim() !== '');
 
 // Dynamic suffix based on currency code
 const dynamicSuffix = computed(() => {
@@ -273,7 +273,7 @@ const formData = reactive({
   currency: '',
   amount: 0,
   collateral: true,
-  expiryDate: ''
+  expiryDays: ''
 });
 
 const headers = computed(() => {
@@ -351,7 +351,7 @@ function closeDialog() {
 
 function resetForm() {
   formData.amount = 0;
-  formData.expiryDate = '';
+  formData.expiryDays = '';
   selectedCollaterals.value = [];
   form.value?.reset();
 }
@@ -362,6 +362,7 @@ function editItem(item: GreenLicense) {
   formData.approvalType = item.approvalType;
   formData.currency = item.currency;
   formData.amount = item.amount;
+  formData.expiryDays = item.expiryDays;
   selectedCollaterals.value = item.collaterals ? item.collaterals : [];
   dialog.value = true;
 }
@@ -391,7 +392,7 @@ async function savePeriodGreenLicense() {
   try {
     const expiryDateData: any = {
       id: editingId.value,
-      expiryDate: Number(formData.expiryDate)
+      expiryDays: Number(formData.expiryDays)
     };
     const response = await api.cartable.saveExpiryDate(expiryDateData);
     if (response.status === 200) {
@@ -404,7 +405,7 @@ async function savePeriodGreenLicense() {
       if (updatedGreenLicense) {
         const greenLicenseData: GreenLicense = {
           ...updatedGreenLicense,
-          expiryDate: String(formData.expiryDate)
+          expiryDays: String(formData.expiryDays)
         } as GreenLicense;
         emit('edit', greenLicenseData);
       }

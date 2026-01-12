@@ -208,7 +208,7 @@
               </v-col>
               <v-col cols="12" md="4" v-if="props.period">
                 <v-text-field
-                  v-model="formData.days"
+                  v-model="formData.expiryDays"
                   label=" مدت اعتبار مصوبه"
                   variant="outlined"
                   density="comfortable"
@@ -378,7 +378,7 @@ const emit = defineEmits<{
   (e: 'update:lc', lc: LcRequest[]): void;
 }>();
 const collateralRequired = computed(() => selectedCollaterals.value.length > 0);
-const expiryDateValid = computed(() => formData.days && formData.days.trim() !== '');
+const expiryDateValid = computed(() => formData.expireDate && formData.expiryDate.trim() !== '');
 const formData = reactive({
   approvalType: '',
   currency: '',
@@ -391,7 +391,7 @@ const formData = reactive({
   intermediatePayment: '',
   advancePayment: '',
   creditContractType: '',
-  days: ''
+  expiryDays: ''
 });
 
 const headers = computed(() => {
@@ -486,7 +486,7 @@ function closeDialog() {
 
 function resetForm() {
   formData.amount = 0;
-  formData.days = '';
+  formData.expiryDays = '';
   selectedCollaterals.value = [];
   form.value?.reset();
 }
@@ -504,6 +504,7 @@ function editItem(item: LcRequest) {
   selectedCollaterals.value = item.collaterals ? item.collaterals : [];
   formData.intermediatePayment = item.intermediatePayment;
   formData.advancePayment = item.advancePayment;
+  formData.expiryDays = item.expiryDays;
   (formData as any).creditContractType = (item as any).creditContractType;
   dialog.value = true;
 }
@@ -539,7 +540,7 @@ async function savePeriodLc() {
   try {
     const expiryDateData: any = {
       id: editingId.value,
-      days: Number(formData.days)
+      expiryDays: Number(formData.expiryDays)
     };
     const response = await api.cartable.saveExpiryDate(expiryDateData);
     if (response.status === 200) {
@@ -552,7 +553,7 @@ async function savePeriodLc() {
       if (updatedLc) {
         const lcData: LcRequest = {
           ...updatedLc,
-          days: String(formData.days)
+          expiryDays: String(formData.expiryDays)
         } as LcRequest;
         emit('edit', lcData);
       }

@@ -268,6 +268,41 @@
               </v-col>
             </v-row>
             <v-row>
+              <v-col cols="12" md="4">
+                <v-text-field
+                  v-model="formData.sitDuration"
+                  label="دوره اقساط"
+                  variant="outlined"
+                  density="comfortable"
+                  hide-details="auto"
+                  type="number"
+                  :rules="[required]"
+                />
+              </v-col>
+              <v-col cols="12" md="4">
+                <v-text-field
+                  v-model="formData.frequency"
+                  label="فاصله"
+                  variant="outlined"
+                  density="comfortable"
+                  hide-details="auto"
+                  type="number"
+                  :rules="[required]"
+                />
+              </v-col>
+              <v-col cols="12" md="4">
+                <v-text-field
+                  v-model="formData.durationMonth"
+                  label="مدت بازپرداخت"
+                  variant="outlined"
+                  density="comfortable"
+                  hide-details="auto"
+                  type="number"
+                  :rules="[required]"
+                />
+              </v-col>
+            </v-row>
+            <v-row>
               <v-col cols="12" md="4" v-if="props.period">
                 <v-text-field
                   v-model="formData.expiryDays"
@@ -477,7 +512,10 @@ const formData = reactive({
   contractType: null as ContractType | null,
   facility: null as FacilityDto | null,
   considerPreviousDebt: false,
-  expiryDays: ''
+  expiryDays: '',
+  sitDuration: '',
+  frequency: '',
+  durationMonth: ''
 });
 
 const requiresFacilitySelection = computed(() => formData.approvalType === 'ANNUAL_LIMIT');
@@ -672,6 +710,9 @@ function editItem(item: FacilitiesRequest) {
   formData.day = item.day || '';
   formData.expiryDays = item.expiryDays ? String(item.expiryDays) : '';
   formData.durationDay = item.durationDay || '';
+  formData.frequency = item.frequency || '';
+  formData.sitDuration = item.sitDuration || '';
+  formData.durationMonth = item.durationMonth || '';
   selectedCollaterals.value = item.collaterals ? item.collaterals : [];
   const existingSelections =
     Array.isArray(item.contractTypeAndFacilityList) && item.contractTypeAndFacilityList.length > 0

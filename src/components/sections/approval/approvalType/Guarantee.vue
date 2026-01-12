@@ -220,6 +220,18 @@
                   :disabled="props.readonly"
                 />
               </v-col>
+              <v-col cols="12" md="4" v-if="props.period">
+                <v-text-field
+                  v-model="formData.expiryDays"
+                  label=" مدت اعتبار مصوبه"
+                  variant="outlined"
+                  density="comfortable"
+                  hide-details="auto"
+                  type="number"
+                  :rules="[required]"
+                  :disabled="formData.approvalType !== 'CASE'"
+                />
+              </v-col>
             </v-row>
             <v-row>
               <v-col cols="12" md="6">
@@ -230,18 +242,6 @@
                   density="comfortable"
                   :disabled="props.readonly"
                   v-if="formData.approvalType === 'ANNUAL_LIMIT'"
-                />
-              </v-col>
-              <v-col cols="12" md="4" v-if="props.period">
-                <v-text-field
-                  v-model="formData.expiryDate"
-                  label=" مدت اعتبار مصوبه"
-                  variant="outlined"
-                  density="comfortable"
-                  hide-details="auto"
-                  type="number"
-                  :rules="[required]"
-                  :disabled="formData.approvalType !== 'CASE'"
                 />
               </v-col>
             </v-row>
@@ -428,7 +428,7 @@ const formData = reactive({
   contractType: null as ContractType | null,
   facility: null as FacilityDto | null,
   considerPreviousDebt: false,
-  expiryDate: ''
+  expiryDays: ''
 });
 
 const contractTypeModel = computed({
@@ -556,7 +556,7 @@ function resetForm() {
   formData.amount = 0;
   formData.contractType = null;
   formData.facility = null;
-  formData.expiryDate = '';
+  formData.expiryDays = '';
   contractTypeList.value = [];
   facilityList.value = [];
   selectedCollaterals.value = [];
@@ -578,6 +578,7 @@ function editItem(item: GuaranteeRequest) {
   formData.month = item.month || '';
   formData.day = item.day || '';
   formData.durationDay = item.durationDay || '';
+  formData.expiryDays = item.expiryDays || '';
   selectedCollaterals.value = item.collaterals ? item.collaterals : [];
   contractTypeList.value =
     Array.isArray(item.contractTypeAndFacilityList) && item.contractTypeAndFacilityList.length
@@ -638,7 +639,7 @@ async function savePeriodGuarantee() {
   try {
     const expiryDateData: any = {
       id: editingId.value,
-      expiryDate: Number(formData.expiryDate)
+      expiryDays: Number(formData.expiryDays)
     };
     const response = await api.cartable.saveExpiryDate(expiryDateData);
     if (response.status === 200) {
@@ -651,7 +652,7 @@ async function savePeriodGuarantee() {
       if (updatedGuarantee) {
         const guaranteeData: GuaranteeRequest = {
           ...updatedGuarantee,
-          expiryDate: String(formData.expiryDate)
+          expiryDays: String(formData.expiryDays)
         } as GuaranteeRequest;
         emit('edit', guaranteeData);
       }
