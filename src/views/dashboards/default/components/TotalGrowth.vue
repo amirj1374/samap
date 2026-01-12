@@ -5,10 +5,10 @@ import { useCustomizerStore } from '@/stores/customizer';
 import { api } from '@/services/api';
 const customizerStore = ref(useCustomizerStore()); // = DarkOrangeTheme
 const currentTheme = ref(vuetify.theme.themes.value[customizerStore.value.getActTheme]);
-const groupName = ref<string[]>([])
-const seriesData = ref<Array<{name: string, data: number[]}>>([])
-const isLoading = ref<boolean>(true)
-const loadError = ref<string | null>(null)
+const groupName = ref<string[]>([]);
+const seriesData = ref<Array<{ name: string; data: number[] }>>([]);
+const isLoading = ref<boolean>(true);
+const loadError = ref<string | null>(null);
 
 const select = ref({ state: 'امروز', abbr: 'FL' });
 // const items = [
@@ -19,51 +19,54 @@ const select = ref({ state: 'امروز', abbr: 'FL' });
 
 // Persian labels for series names
 const seriesLabels: Record<string, string> = {
-  'TEMPORARY_REGISTRATION': 'ثبت موقت',
-  'PENDING_PROCESS': 'در انتظار پردازش',
-  'CORRECT_FROM_REGION': 'اصلاح از منطقه',
-  'CORRECT_FROM_BRANCH': 'اصلاح از شعبه',
-  'APPROVED': 'تایید شده',
-  'REJECTED': 'رد شده',
-  'DELETED': 'حذف شده',
-  'AWAITING_START_CARTABLE': 'در انتظار شروع کارتابل'
+  TEMPORARY_REGISTRATION: 'ثبت موقت',
+  PENDING_PROCESS: 'در انتظار پردازش',
+  CORRECT_FROM_REGION: 'اصلاح از منطقه',
+  CORRECT_FROM_BRANCH: 'اصلاح از شعبه',
+  APPROVED: 'تایید شده',
+  REJECTED: 'رد شده',
+  DELETED: 'حذف شده',
+  AWAITING_START_CARTABLE: 'در انتظار شروع کارتابل'
 };
 
 // Watch for theme changes and update currentTheme dynamically
-watch(() => customizerStore.value.getActTheme, (newTheme) => {
-  currentTheme.value = vuetify.theme.themes.value[newTheme];
-});
+watch(
+  () => customizerStore.value.getActTheme,
+  (newTheme) => {
+    currentTheme.value = vuetify.theme.themes.value[newTheme];
+  }
+);
 
-onMounted(async ()=>{
-  isLoading.value = true
-  loadError.value = null
+onMounted(async () => {
+  isLoading.value = true;
+  loadError.value = null;
   try {
-    const res = await api.user.getLoanRequestCount()
-    if(res?.status === 200){
-      const data = res.data
+    const res = await api.user.getLoanRequestCount();
+    if (res?.status === 200) {
+      const data = res.data;
       if (Array.isArray(data?.requestType)) {
-        groupName.value = data.requestType
+        groupName.value = data.requestType;
       }
       if (Array.isArray(data?.series)) {
         seriesData.value = data.series.map((item: any) => ({
           name: seriesLabels[item.name] || item.name,
           data: item.data.map((n: unknown) => Number(n) || 0)
-        }))
+        }));
       }
     }
-    if (!groupName.value.length) groupName.value = ['—']
+    if (!groupName.value.length) groupName.value = ['—'];
     if (!seriesData.value.length) {
-      seriesData.value = [{ name: 'داده ای موجود نیست', data: [0] }]
+      seriesData.value = [{ name: 'داده ای موجود نیست', data: [0] }];
     }
   } catch (err: unknown) {
-    const message = (err as { message?: string })?.message || 'خطا در دریافت داده ها'
-    loadError.value = message
-    groupName.value = ['—']
-    seriesData.value = [{ name: 'خطا', data: [0] }]
+    const message = (err as { message?: string })?.message || 'خطا در دریافت داده ها';
+    loadError.value = message;
+    groupName.value = ['—'];
+    seriesData.value = [{ name: 'خطا', data: [0] }];
   } finally {
-    isLoading.value = false
+    isLoading.value = false;
   }
-})
+});
 // chart 1
 const chartOptions1 = computed(() => {
   return {
@@ -85,7 +88,7 @@ const chartOptions1 = computed(() => {
       currentTheme.value.colors.primary500,
       currentTheme.value.colors.primary400,
       currentTheme.value.colors.primary300,
-      currentTheme.value.colors.primary200,
+      currentTheme.value.colors.primary200
     ],
     responsive: [
       {
@@ -155,7 +158,7 @@ const chartOptions1 = computed(() => {
 // dynamic series from API
 const lineChart1 = computed(() => ({
   series: seriesData.value
-}))
+}));
 </script>
 
 <template>
@@ -167,22 +170,22 @@ const lineChart1 = computed(() => ({
             <span class="text-subtitle-2 text-disabled font-weight-bold">آمار پرونده های ثبت شده</span>
             <h3 class="text-h3 mt-1">بر اساس نوع مصوبه</h3>
           </v-col>
-<!--          <v-col cols="12" sm="3">-->
-<!--            <v-select-->
-<!--              color="primary"-->
-<!--              variant="outlined"-->
-<!--              hide-details-->
-<!--              v-model="select"-->
-<!--              :items="items"-->
-<!--              item-title="state"-->
-<!--              item-value="abbr"-->
-<!--              label="Select"-->
-<!--              persistent-hint-->
-<!--              return-object-->
-<!--              single-line-->
-<!--            >-->
-<!--            </v-select>-->
-<!--          </v-col>-->
+          <!--          <v-col cols="12" sm="3">-->
+          <!--            <v-select-->
+          <!--              color="primary"-->
+          <!--              variant="outlined"-->
+          <!--              hide-details-->
+          <!--              v-model="select"-->
+          <!--              :items="items"-->
+          <!--              item-title="state"-->
+          <!--              item-value="abbr"-->
+          <!--              label="Select"-->
+          <!--              persistent-hint-->
+          <!--              return-object-->
+          <!--              single-line-->
+          <!--            >-->
+          <!--            </v-select>-->
+          <!--          </v-col>-->
         </v-row>
         <div class="mt-4 chart-container">
           <template v-if="isLoading">
@@ -191,10 +194,10 @@ const lineChart1 = computed(() => ({
             </div>
           </template>
           <template v-else>
-            <apexchart 
-              type="bar" 
-              height="350" 
-              :options="chartOptions1" 
+            <apexchart
+              type="bar"
+              height="350"
+              :options="chartOptions1"
               :series="lineChart1.series"
               :key="`chart-${seriesData.length}-${groupName.length}`"
               class="chart-wrapper"
@@ -210,7 +213,7 @@ const lineChart1 = computed(() => ({
 <style lang="scss" scoped>
 .chart-container {
   padding: 8px;
-  
+
   .chart-wrapper {
     margin-bottom: 16px;
   }
@@ -219,14 +222,14 @@ const lineChart1 = computed(() => ({
 // Enhanced legend styling
 :deep(.apexcharts-legend) {
   padding: 16px 8px !important;
-  
+
   .apexcharts-legend-series {
     margin: 8px 12px !important;
-    
+
     .apexcharts-legend-marker {
       margin-right: 8px !important;
     }
-    
+
     .apexcharts-legend-text {
       padding: 4px 8px !important;
       font-size: 13px !important;

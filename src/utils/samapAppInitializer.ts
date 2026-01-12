@@ -229,4 +229,3 @@ export const startInitialization = () => samapAppInitializer.startInitialization
 export const isAppInitialized = () => samapAppInitializer.isAppInitialized();
 export const waitForInitialization = () => samapAppInitializer.waitForInitialization();
 export const reinitializeApp = () => samapAppInitializer.reinitialize();
-

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { CustomDataTable } from '@amirjalili1374/ui-kit';
-import type { TableItem } from '@/types/componentTypes/DataTableTypes';
+import type { TableItem } from '@amirjalili1374/ui-kit';
 import { RelationTypeOptions } from '@/types/enums/global';
 import { ref, watch } from 'vue';
 

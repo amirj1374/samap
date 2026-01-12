@@ -22,7 +22,7 @@
   </div>
 </template>
 <script lang="ts" setup>
-import { CustomDataTable,BaseBreadcrumb } from '@amirjalili1374/ui-kit';
+import { CustomDataTable, BaseBreadcrumb } from '@amirjalili1374/ui-kit';
 import { ref } from 'vue';
 import ApprovalRequestViewer from '@/components/approval/ApprovalRequestViewer.vue';
 import { useRoute } from 'vue-router';
@@ -51,31 +51,31 @@ const headers = [
   {
     title: 'نام امضا دار',
     key: 'name',
-    sortable: true,
+    sortable: true
   },
   {
     title: 'نام کاربری',
     key: 'username',
     sortable: true,
-    editable: true,
+    editable: true
   },
   {
     title: 'توضیحات',
     key: 'comment',
     sortable: true,
-    editable: true,
+    editable: true
   },
   {
     title: 'نوع اقدام',
     key: 'actionTypeName',
-    sortable: true,
+    sortable: true
   },
   {
     title: 'تاریخ اقدام',
     key: 'actionDoneAt',
     sortable: true,
     isDate: true
-  },
+  }
 ];
 const getGroupHeaderTemplate = (groupKey: string | number, groupItems: any[]): string => {
   if (groupItems.length > 0) {

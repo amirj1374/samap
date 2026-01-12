@@ -13,9 +13,12 @@ const numbers = ref<number[]>([]);
 const isLoading = ref<boolean>(true);
 const loadError = ref<string | null>(null);
 
-watch(() => customizerStore.value.getActTheme, (newTheme) => {
-  currentTheme.value = vuetify.theme.themes.value[newTheme];
-});
+watch(
+  () => customizerStore.value.getActTheme,
+  (newTheme) => {
+    currentTheme.value = vuetify.theme.themes.value[newTheme];
+  }
+);
 
 onMounted(async () => {
   isLoading.value = true;
@@ -120,10 +123,10 @@ const series = computed(() => percentages.value);
             </div>
           </template>
           <template v-else>
-            <apexchart 
-              type="radialBar" 
-              height="350" 
-              :options="chartOptions" 
+            <apexchart
+              type="radialBar"
+              height="350"
+              :options="chartOptions"
               :series="series"
               :key="`chart-${percentages.length}-${labels.length}`"
             ></apexchart>
@@ -133,7 +136,4 @@ const series = computed(() => percentages.value);
       </v-card-text>
     </v-card>
   </v-card>
-  
 </template>
-
-

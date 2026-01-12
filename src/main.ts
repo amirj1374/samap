@@ -127,14 +127,14 @@ async function handleInitializerAuth(): Promise<void> {
  */
 async function handleDemoAuth(): Promise<void> {
   logger.log('🎭 Demo mode: Skipping authentication - app will start immediately');
-  
+
   // Optionally set a demo user in the store for UI purposes
   try {
     const { useAuthStore } = await import('@/stores/auth');
     const { useCustomizerStore } = await import('@/stores/customizer');
     const authStore = useAuthStore();
     const customizer = useCustomizerStore();
-    
+
     // Set a demo user if store is empty
     if (!authStore.user) {
       authStore.user = {
@@ -144,7 +144,7 @@ async function handleDemoAuth(): Promise<void> {
       } as unknown;
       logger.log('✅ Demo user set in auth store');
     }
-    
+
     // Ensure loading is false for demo mode
     customizer.SET_LOADING(false);
   } catch (error) {

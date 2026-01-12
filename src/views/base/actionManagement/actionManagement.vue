@@ -1,22 +1,22 @@
 <template>
-    <BaseBreadcrumb :title="page.title" :breadcrumbs="breadcrumbs"></BaseBreadcrumb>
-    <div class="upload-form">
-      <CustomDataTable
-        ref="dataTableRef"
-        :headers="headers"
-        api-resource="back/api/v1/referral-config-template"
-        :auto-fetch="true"
-        :show-pagination="true"
-        :height="550"
-        :actions="['create', 'edit', 'delete', 'filter']"
-        :form-component="CreateActionManagement"
-        :filter-component="FilterActionManagment"
-        :show-refresh-button="true"
-        @item-created="onItemCreated"
-        @item-updated="onItemUpdated"
-        @item-deleted="onItemDeleted"
-      />
-    </div>
+  <BaseBreadcrumb :title="page.title" :breadcrumbs="breadcrumbs"></BaseBreadcrumb>
+  <div class="upload-form">
+    <CustomDataTable
+      ref="dataTableRef"
+      :headers="headers"
+      api-resource="back/api/v1/referral-config-template"
+      :auto-fetch="true"
+      :show-pagination="true"
+      :height="550"
+      :actions="['create', 'edit', 'delete', 'filter']"
+      :form-component="CreateActionManagement"
+      :filter-component="FilterActionManagment"
+      :show-refresh-button="true"
+      @item-created="onItemCreated"
+      @item-updated="onItemUpdated"
+      @item-deleted="onItemDeleted"
+    />
+  </div>
   <!-- Success/Error Messages -->
   <v-snackbar v-model="showSnackbar" :color="snackbarColor" timeout="3000">
     {{ snackbarMessage }}
@@ -25,7 +25,7 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue';
-import { CustomDataTable,BaseBreadcrumb } from '@amirjalili1374/ui-kit';
+import { CustomDataTable, BaseBreadcrumb } from '@amirjalili1374/ui-kit';
 import CreateActionManagement from '@/components/sections/actionManagement/CreateActionManagement.vue';
 import { ActionTypeOptions, DepartmentTypeOptions } from '@/types/enums/global';
 import FilterActionManagment from '@/components/sections/actionManagement/FilterActionManagment.vue';
@@ -52,7 +52,7 @@ const headers = [
     sortable: true,
     width: 200,
     translate: true,
-    options: DepartmentTypeOptions,
+    options: DepartmentTypeOptions
   },
   {
     title: 'رکن مقصد',
@@ -60,7 +60,7 @@ const headers = [
     sortable: true,
     width: 200,
     translate: true,
-    options: DepartmentTypeOptions,
+    options: DepartmentTypeOptions
   },
   {
     title: 'نقش مبدا',

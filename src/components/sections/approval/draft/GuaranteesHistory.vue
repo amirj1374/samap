@@ -15,7 +15,7 @@ const props = withDefaults(defineProps<Props>(), {
 const isDialogActive = ref(false);
 const error = ref<string | null>(null);
 const showError = ref(false);
-const approvalStore = useApprovalStore()
+const approvalStore = useApprovalStore();
 
 // Watch for error changes
 watch(error, (newError) => {
@@ -41,22 +41,20 @@ const tableActions = computed(() => {
 // });
 const header = ref([
   { title: 'ضمانت نامه های ریالی / ارزی', key: 'bgContractTypeCodeTitle', sortable: true, editable: false },
-  { title: 'مبلغ تصویبی / حد سالانه', key: 'annualLimitApprovalAmount', sortable: true, editable: true , type: 'money'},
-  { title: 'مبلغ تصویبی / موردی', key: 'caseLimitApprovalAmount', sortable: true, editable: true , type: 'money'},
-  { title: 'مانده استفاده شده / فعال حد سالانه', key: 'annualLimitAmountRemain', sortable: true, editable: true , type: 'money'},
-  { title: 'مانده استفاده شده / فعال موردی', key: 'caseLimitAmountRemain', sortable: true, editable: true , type: 'money'},
-  { title: 'ضمانت نامه پرداخت شده', key: 'bgAmount', sortable: true, editable: true , type: 'money'},
-  { title: 'مبلغ وثایق / سفته', key: 'promissoryNoteAmount', sortable: true, editable: true , type: 'money'},
-  { title: 'مبلغ وثایق / غیر منقول', key: 'estateAmount', sortable: true, editable: true , type: 'money'},
-  { title: 'مبلغ وثایق / سپرده', key: 'depositAmount', sortable: true, editable: true , type: 'money'},
-  { title: 'مبلغ وثایق / سایر', key: 'otherCollateralAmount', sortable: true, editable: true , type: 'money'},
+  { title: 'مبلغ تصویبی / حد سالانه', key: 'annualLimitApprovalAmount', sortable: true, editable: true, type: 'money' },
+  { title: 'مبلغ تصویبی / موردی', key: 'caseLimitApprovalAmount', sortable: true, editable: true, type: 'money' },
+  { title: 'مانده استفاده شده / فعال حد سالانه', key: 'annualLimitAmountRemain', sortable: true, editable: true, type: 'money' },
+  { title: 'مانده استفاده شده / فعال موردی', key: 'caseLimitAmountRemain', sortable: true, editable: true, type: 'money' },
+  { title: 'ضمانت نامه پرداخت شده', key: 'bgAmount', sortable: true, editable: true, type: 'money' },
+  { title: 'مبلغ وثایق / سفته', key: 'promissoryNoteAmount', sortable: true, editable: true, type: 'money' },
+  { title: 'مبلغ وثایق / غیر منقول', key: 'estateAmount', sortable: true, editable: true, type: 'money' },
+  { title: 'مبلغ وثایق / سپرده', key: 'depositAmount', sortable: true, editable: true, type: 'money' },
+  { title: 'مبلغ وثایق / سایر', key: 'otherCollateralAmount', sortable: true, editable: true, type: 'money' }
 ]);
 </script>
 
 <template>
-  <v-btn size="large" @click="isDialogActive = true">
-    سوابق ضمانت نامه ریالی
-  </v-btn>
+  <v-btn size="large" @click="isDialogActive = true"> سوابق ضمانت نامه ریالی </v-btn>
   <v-dialog max-width="full" min-height="full" v-model="isDialogActive">
     <v-card title="سوابق ضمانت نامه">
       <v-card-text>

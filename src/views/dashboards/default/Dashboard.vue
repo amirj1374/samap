@@ -22,8 +22,7 @@
         <v-row>
           <v-col cols="12">
             <v-card class="mb-4">
-              <v-card-title class="d-flex align-center">
-              </v-card-title>
+              <v-card-title class="d-flex align-center"> </v-card-title>
               <v-card-text>
                 <total-income></total-income>
               </v-card-text>

@@ -184,7 +184,7 @@ const handleValidUser = async (role: ValidRole) => {
     validUserOptions.value = res.data;
     console.log(validUserOptions.value);
     selectedValidUser.value = []; // Reset to empty array instead of null
-    
+
     // Auto-select items with active: true
     const activeUsers = validUserOptions.value.filter((user: any) => user.active === true);
     if (activeUsers.length > 0) {
@@ -214,10 +214,10 @@ const isUserDisabled = (user: any) => {
 const handleUserSelectionChange = (newSelection: any[]) => {
   // Get currently selected disabled users that should remain selected
   const currentDisabledSelected = selectedValidUser.value.filter((user: any) => isUserDisabled(user));
-  
+
   // Start with the new selection
   const finalSelection = [...newSelection];
-  
+
   // Ensure all previously selected disabled users remain in the selection
   currentDisabledSelected.forEach((disabledUser: any) => {
     const exists = finalSelection.some((u: any) => u.username === disabledUser.username);
@@ -225,16 +225,14 @@ const handleUserSelectionChange = (newSelection: any[]) => {
       finalSelection.push(disabledUser);
     }
   });
-  
+
   selectedValidUser.value = finalSelection;
 };
 
 // Handle chip close - remove user from selection (only if not disabled)
 const handleChipClose = (userToRemove: any) => {
   if (!isUserDisabled(userToRemove)) {
-    selectedValidUser.value = selectedValidUser.value.filter(
-      (user: any) => user.username !== userToRemove.username
-    );
+    selectedValidUser.value = selectedValidUser.value.filter((user: any) => user.username !== userToRemove.username);
   }
 };
 </script>
@@ -294,7 +292,7 @@ const handleChipClose = (userToRemove: any) => {
                 size="16"
                 color="red"
                 class="mr-2"
-                style="cursor: pointer;"
+                style="cursor: pointer"
                 @click.stop="handleChipClose(item.raw)"
               />
             </v-chip>

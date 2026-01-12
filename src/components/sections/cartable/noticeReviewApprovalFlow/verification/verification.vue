@@ -307,7 +307,11 @@ defineExpose({
     cancelText="انصراف"
     :loading="loading"
     color="primary"
-    @confirm="async () => { await submitForm(); }"
+    @confirm="
+      async () => {
+        await submitForm();
+      }
+    "
   >
   </ConfirmDialog>
   <v-snackbar v-if="error" v-model="showError" color="error" timeout="2500">

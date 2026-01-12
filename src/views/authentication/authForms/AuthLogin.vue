@@ -20,7 +20,10 @@ const passwordRules = ref([
 ]);
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
-const emailRules = ref([(v: string) => !!v || 'نام کاربری را وارد نمایید', (v: string) => /.+@.+\..+/.test(v) || 'نام کاربری صحیح نمی باشد']);
+const emailRules = ref([
+  (v: string) => !!v || 'نام کاربری را وارد نمایید',
+  (v: string) => /.+@.+\..+/.test(v) || 'نام کاربری صحیح نمی باشد'
+]);
 function validate(values: any, { setErrors }: any) {
   approvalStore.resetAll();
   router.push('/approval');
@@ -55,8 +58,7 @@ function validate(values: any, { setErrors }: any) {
       :type="show1 ? 'text' : 'password'"
       @click:append="show1 = !show1"
     ></v-text-field>
-<!--    :append-icon="show1 ? '$eye' : '$eyeOff'"-->
-
+    <!--    :append-icon="show1 ? '$eye' : '$eyeOff'"-->
 
     <div class="d-flex align-center justify-lg-space-between">
       <v-checkbox
@@ -79,10 +81,10 @@ function validate(values: any, { setErrors }: any) {
       <v-alert color="error">{{ errors.apiError }}</v-alert>
     </div>
   </Form>
-<!--  <div class="mt-5 text-right">-->
-<!--    <v-divider />-->
-<!--    <v-btn variant="plain" to="/auth/register" class="mt-2 text-capitalize ml-n2">Don't Have an account?</v-btn>-->
-<!--  </div>-->
+  <!--  <div class="mt-5 text-right">-->
+  <!--    <v-divider />-->
+  <!--    <v-btn variant="plain" to="/auth/register" class="mt-2 text-capitalize ml-n2">Don't Have an account?</v-btn>-->
+  <!--  </div>-->
 </template>
 <style lang="scss" scoped>
 .custom-devider {

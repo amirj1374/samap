@@ -146,12 +146,17 @@
     </v-dialog>
 
     <!-- CollateralInputDialog component -->
-    <CollateralInputDialog 
-      v-model="showCollateralInputDialog" 
-      :collateral-options="baseStore.collateral" 
+    <CollateralInputDialog
+      v-model="showCollateralInputDialog"
+      :collateral-options="baseStore.collateral"
       :existing-collaterals="selectedCollaterals.map((item) => item.collateral)"
       @save="onCollateralDialogSave"
-      @error="(msg) => { error = msg; showError = true; }"
+      @error="
+        (msg) => {
+          error = msg;
+          showError = true;
+        }
+      "
     />
 
     <!-- Confirmation Dialog -->
@@ -283,7 +288,7 @@ const confirmDeleteCollateral = () => {
 
 // Dynamic suffix based on currency code
 const dynamicSuffix = computed(() => {
-  return formData.currency === 'IRR' ? ' میلیون ریال' : '';
+  return formData.currency === 'IRR' ? 'ریال' : '';
 });
 
 const cancelDeleteCollateral = () => {

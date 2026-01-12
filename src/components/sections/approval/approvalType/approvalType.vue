@@ -64,17 +64,12 @@ const hasAnyData = computed(() => {
   if (isLiveEnvironment.value) {
     return facilitiesData.value.length > 0;
   }
-  return facilitiesData.value.length > 0 || 
-         guaranteeData.value.length > 0 || 
-         lcData.value.length > 0 || 
-         greenLicenseData.value.length > 0;
+  return facilitiesData.value.length > 0 || guaranteeData.value.length > 0 || lcData.value.length > 0 || greenLicenseData.value.length > 0;
 });
 
 // Computed property for form validation
 const isFormValid = computed(() => {
-  return formData.value.summary.trim() !== '' && 
-         formData.value.activityType.trim() !== '' && 
-         formData.value.description.trim() !== '';
+  return formData.value.summary.trim() !== '' && formData.value.activityType.trim() !== '' && formData.value.description.trim() !== '';
 });
 
 onMounted(() => {
@@ -139,43 +134,59 @@ const submitData = async () => {
 };
 
 // Add watch to load data when editing for all data types
-watch(() => approvalStore.loanRequestDetailList?.facilities, (newFacilities) => {
-  if (Array.isArray(newFacilities) && newFacilities.length > 0) {
-    facilitiesData.value = newFacilities;
-  }
-  // Don't clear local data if store has empty array - this prevents data loss when navigating
-}, { immediate: true });
+watch(
+  () => approvalStore.loanRequestDetailList?.facilities,
+  (newFacilities) => {
+    if (Array.isArray(newFacilities) && newFacilities.length > 0) {
+      facilitiesData.value = newFacilities;
+    }
+    // Don't clear local data if store has empty array - this prevents data loss when navigating
+  },
+  { immediate: true }
+);
 
-watch(() => approvalStore.loanRequestDetailList?.guarantee, (newGuarantee) => {
-  if (Array.isArray(newGuarantee) && newGuarantee.length > 0) {
-    guaranteeData.value = newGuarantee;
-  }
-  // Don't clear local data if store has empty array - this prevents data loss when navigating
-}, { immediate: true });
+watch(
+  () => approvalStore.loanRequestDetailList?.guarantee,
+  (newGuarantee) => {
+    if (Array.isArray(newGuarantee) && newGuarantee.length > 0) {
+      guaranteeData.value = newGuarantee;
+    }
+    // Don't clear local data if store has empty array - this prevents data loss when navigating
+  },
+  { immediate: true }
+);
 
-watch(() => approvalStore.loanRequestDetailList?.lc, (newLc) => {
-  if (Array.isArray(newLc) && newLc.length > 0) {
-    lcData.value = newLc;
-  }
-  // Don't clear local data if store has empty array - this prevents data loss when navigating
-}, { immediate: true });
+watch(
+  () => approvalStore.loanRequestDetailList?.lc,
+  (newLc) => {
+    if (Array.isArray(newLc) && newLc.length > 0) {
+      lcData.value = newLc;
+    }
+    // Don't clear local data if store has empty array - this prevents data loss when navigating
+  },
+  { immediate: true }
+);
 
-watch(() => approvalStore.loanRequestDetailList?.greenLicense, (newGreenLicense) => {
-  if (Array.isArray(newGreenLicense) && newGreenLicense.length > 0) {
-    greenLicenseData.value = newGreenLicense;
-  }
-  // Don't clear local data if store has empty array - this prevents data loss when navigating
-}, { immediate: true });
+watch(
+  () => approvalStore.loanRequestDetailList?.greenLicense,
+  (newGreenLicense) => {
+    if (Array.isArray(newGreenLicense) && newGreenLicense.length > 0) {
+      greenLicenseData.value = newGreenLicense;
+    }
+    // Don't clear local data if store has empty array - this prevents data loss when navigating
+  },
+  { immediate: true }
+);
 
 function isObjectEmpty(obj: any): boolean {
   if (!obj) return true;
   if (typeof obj !== 'object') return true;
   if (Array.isArray(obj)) return obj.length === 0;
-  
+
   // Check if it's an empty object (no own properties)
   const keys = Object.keys(obj);
   if (keys.length === 0) return true;
-  
+
   // Check if all values are empty/null/undefined
   return Object.values(obj).every((v) => {
     if (v === undefined || v === null || v === '') return true;
@@ -192,9 +203,7 @@ function handleSaveFacility(data: FacilitiesRequest) {
 
 function handleDeleteFacility(item: FacilitiesRequest) {
   const id = (item as any).id;
-  facilitiesData.value = id != null
-    ? facilitiesData.value.filter((i: any) => i.id !== id)
-    : facilitiesData.value.filter((i) => i !== item);
+  facilitiesData.value = id != null ? facilitiesData.value.filter((i: any) => i.id !== id) : facilitiesData.value.filter((i) => i !== item);
   // Don't update store with empty object, let it remain as is
   // This prevents the watch from clearing data when navigating back
 }
@@ -206,9 +215,7 @@ function handleSaveLC(data: LcRequest) {
 
 function handleDeleteLC(item: LcRequest) {
   const id = (item as any).id;
-  lcData.value = id != null
-    ? lcData.value.filter((i: any) => i.id !== id)
-    : lcData.value.filter((i) => i !== item);
+  lcData.value = id != null ? lcData.value.filter((i: any) => i.id !== id) : lcData.value.filter((i) => i !== item);
   // Don't update store with empty object, let it remain as is
   // This prevents the watch from clearing data when navigating back
 }
@@ -220,9 +227,7 @@ function handleSaveGuarantee(data: GuaranteeRequest) {
 
 function handleDeleteGuarantee(item: GuaranteeRequest) {
   const id = (item as any).id;
-  guaranteeData.value = id != null
-    ? guaranteeData.value.filter((i: any) => i.id !== id)
-    : guaranteeData.value.filter((i) => i !== item);
+  guaranteeData.value = id != null ? guaranteeData.value.filter((i: any) => i.id !== id) : guaranteeData.value.filter((i) => i !== item);
   // Don't update store with empty object, let it remain as is
   // This prevents the watch from clearing data when navigating back
 }
@@ -234,9 +239,8 @@ function handleSaveGreenLicense(data: GreenLicense) {
 
 function handleDeleteGreenLicense(item: GreenLicense) {
   const id = (item as any).id;
-  greenLicenseData.value = id != null
-    ? greenLicenseData.value.filter((i: any) => i.id !== id)
-    : greenLicenseData.value.filter((i) => i !== item);
+  greenLicenseData.value =
+    id != null ? greenLicenseData.value.filter((i: any) => i.id !== id) : greenLicenseData.value.filter((i) => i !== item);
   // Don't update store with empty object, let it remain as is
   // This prevents the watch from clearing data when navigating back
 }
@@ -276,9 +280,9 @@ defineExpose({ submitData, clearAllData });
             label="خلاصه درخواست"
             variant="outlined"
             density="comfortable"
-            :rules="[(v: any) => !!v || 'این فیلد الزامی است']" 
+            :rules="[(v: any) => !!v || 'این فیلد الزامی است']"
             :disabled="approvalStore.loanRequestStatus === 'CORRECT_FROM_REGION'"
-            />
+          />
         </v-col>
         <!-- National Code Input -->
         <v-col cols="12" md="6">
@@ -310,46 +314,47 @@ defineExpose({ submitData, clearAllData });
   <div class="approval-section">
     <h4 class="group-title">درخواست مصوبه</h4>
     <v-tabs v-model="activeTab" class="mb-2" v-if="!isLiveEnvironment">
-      <v-tab 
-        v-for="tab in availableTabs" 
-        :key="tab.value" 
-        :value="tab.value"
-      >
+      <v-tab v-for="tab in availableTabs" :key="tab.value" :value="tab.value">
         {{ tab.label }}
       </v-tab>
     </v-tabs>
     <!-- Use v-show to preserve component state when switching tabs -->
-    <Facilities 
-      v-show="isLiveEnvironment || activeTab === 'facilities'" 
-      ref="facilitiesRef" 
+    <Facilities
+      v-show="isLiveEnvironment || activeTab === 'facilities'"
+      ref="facilitiesRef"
       :loading="customizerStore.loading"
-      @save="handleSaveFacility" 
-      @delete="handleDeleteFacility" 
-      @update:facilities="facilitiesData = $event" 
+      @save="handleSaveFacility"
+      @delete="handleDeleteFacility"
+      @update:facilities="facilitiesData = $event"
     />
-    <Guarantee 
-      v-show="!isLiveEnvironment && activeTab === 'guarantee'" 
-      ref="guaranteeRef" 
+    <Guarantee
+      v-show="!isLiveEnvironment && activeTab === 'guarantee'"
+      ref="guaranteeRef"
       :loading="customizerStore.loading"
-      @save="handleSaveGuarantee" 
-      @delete="handleDeleteGuarantee" 
-      @update:guarantee="guaranteeData = $event" 
+      @save="handleSaveGuarantee"
+      @delete="handleDeleteGuarantee"
+      @update:guarantee="guaranteeData = $event"
     />
-    <LetterOfCredit 
-      v-show="!isLiveEnvironment && activeTab === 'lc'" 
-      ref="lcRef" 
+    <LetterOfCredit
+      v-show="!isLiveEnvironment && activeTab === 'lc'"
+      ref="lcRef"
       :loading="customizerStore.loading"
-      @save="handleSaveLC" 
-      @delete="handleDeleteLC" 
-      @update:lc="(val) => { lcData = val; approvalStore.updateLc(val); }" 
+      @save="handleSaveLC"
+      @delete="handleDeleteLC"
+      @update:lc="
+        (val) => {
+          lcData = val;
+          approvalStore.updateLc(val);
+        }
+      "
     />
-    <GreenLicense 
-      v-show="!isLiveEnvironment && activeTab === 'greenLicense'" 
-      ref="greenLicenseRef" 
+    <GreenLicense
+      v-show="!isLiveEnvironment && activeTab === 'greenLicense'"
+      ref="greenLicenseRef"
       :loading="customizerStore.loading"
-      @save="handleSaveGreenLicense" 
-      @delete="handleDeleteGreenLicense" 
-      @update:greenLicense="greenLicenseData = $event" 
+      @save="handleSaveGreenLicense"
+      @delete="handleDeleteGreenLicense"
+      @update:greenLicense="greenLicenseData = $event"
     />
   </div>
   <v-snackbar v-model="showError" color="error" timeout="5500">

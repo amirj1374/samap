@@ -13,7 +13,7 @@ import type {
   CreditSuggestionData,
   CreditSuggestionDescriptionData
 } from '@/types/preApproval/preApprovalTypes';
-import type { AxiosInstance } from "axios";
+import type { AxiosInstance } from 'axios';
 
 export default (axiosInstance: AxiosInstance) => ({
   getCartable(trackingCode: string) {

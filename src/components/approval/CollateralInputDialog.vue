@@ -15,7 +15,7 @@ interface EmittedCollateralData {
 const props = defineProps({
   modelValue: {
     type: Boolean,
-    required: true,
+    required: true
   },
   collateralOptions: {
     type: Array as PropType<CollateralDto[]>,
@@ -26,7 +26,7 @@ const props = defineProps({
     type: Array as PropType<CollateralDto[]>,
     required: false,
     default: () => []
-  },
+  }
   // Prop to receive an item to edit, if needed in the future
   // editingItem: {
   //   type: Object as PropType<EmittedCollateralData | null>,
@@ -88,10 +88,7 @@ const handleSave = () => {
     if (isGroup) {
       const hasSubitems = props.existingCollaterals.some((c: any) => {
         const existingGroupId = c.groupId;
-        return existingGroupId !== null && 
-               existingGroupId !== undefined && 
-               String(existingGroupId) === String(groupId) && 
-               !c.isMainGroup;
+        return existingGroupId !== null && existingGroupId !== undefined && String(existingGroupId) === String(groupId) && !c.isMainGroup;
       });
       if (hasSubitems) {
         const errorMsg = 'امکان ثبت گروه در حالی که زیرگروه‌های آن قبلاً ثبت شده‌اند وجود ندارد.';
@@ -105,10 +102,7 @@ const handleSave = () => {
     if (!isGroup) {
       const hasGroup = props.existingCollaterals.some((c: any) => {
         const existingGroupId = c.groupId;
-        return existingGroupId !== null && 
-               existingGroupId !== undefined && 
-               String(existingGroupId) === String(groupId) && 
-               !!c.isMainGroup;
+        return existingGroupId !== null && existingGroupId !== undefined && String(existingGroupId) === String(groupId) && !!c.isMainGroup;
       });
       if (hasGroup) {
         const errorMsg = 'امکان ثبت زیرگروه در حالی که گروه آن قبلاً ثبت شده است وجود ندارد.';
@@ -128,15 +122,18 @@ const handleSave = () => {
 };
 
 // Watch for dialog becoming visible to reset form (optional, good for fresh state)
-watch(() => props.modelValue, (isVisible) => {
-  if (isVisible) {
-    // Only reset if not editing an item (if editingItem prop was used)
-    // if (!props.editingItem) {
-    //   resetForm();
-    // }
-    resetForm(); // For now, always reset on open
+watch(
+  () => props.modelValue,
+  (isVisible) => {
+    if (isVisible) {
+      // Only reset if not editing an item (if editingItem prop was used)
+      // if (!props.editingItem) {
+      //   resetForm();
+      // }
+      resetForm(); // For now, always reset on open
+    }
   }
-});
+);
 </script>
 
 <template>
@@ -177,7 +174,7 @@ watch(() => props.modelValue, (isVisible) => {
                 variant="outlined"
                 density="comfortable"
                 hide-details="auto"
-                suffix="میلیون ریال"
+                suffix="ریال"
                 type="text"
               />
             </v-col>

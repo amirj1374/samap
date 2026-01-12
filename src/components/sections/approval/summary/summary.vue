@@ -45,28 +45,14 @@ defineExpose({ submitData });
       <v-row class="mt-2">
         <!-- Cif Code Input -->
         <v-col cols="12" md="6">
-          <v-text-field 
-          v-model="formData.summary" 
-          label="خلاصه درخواست" 
-          variant="outlined" 
-          density="comfortable" />
+          <v-text-field v-model="formData.summary" label="خلاصه درخواست" variant="outlined" density="comfortable" />
         </v-col>
         <!-- National Code Input -->
         <v-col cols="12" md="6">
-          <v-text-field
-            v-model="formData.activityType"
-            label="نوع فعالیت"
-            variant="outlined"
-            density="comfortable"
-          />
+          <v-text-field v-model="formData.activityType" label="نوع فعالیت" variant="outlined" density="comfortable" />
         </v-col>
         <v-col cols="12" md="12">
-          <v-textarea
-            v-model="formData.description"
-            label="توضیحات"
-            variant="outlined"
-            rows="3"
-          />
+          <v-textarea v-model="formData.description" label="توضیحات" variant="outlined" rows="3" />
         </v-col>
         <v-divider inset></v-divider>
       </v-row>

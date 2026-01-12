@@ -99,25 +99,25 @@ const sidebarItem: menu[] = [
 // Function to get filtered menu items based on user permissions
 export function getFilteredSidebarItems(): menu[] {
   const permissionsStore = usePermissionsStore();
-  
-  return sidebarItem.filter(item => {
+
+  return sidebarItem.filter((item) => {
     // If no permission key is defined, show the item
     if (!item.permissionKey) return true;
-    
+
     // Check if user has permission for this menu item
     const hasPermission = permissionsStore.hasMenuPermission(item.permissionKey);
-    
+
     // If item has children, filter them too
     if (item.children && item.children.length > 0) {
-      item.children = item.children.filter(child => {
+      item.children = item.children.filter((child) => {
         if (!child.permissionKey) return true;
         return permissionsStore.hasMenuPermission(child.permissionKey);
       });
-      
+
       // Show parent if it has any visible children or if parent itself is accessible
       return hasPermission || item.children.length > 0;
     }
-    
+
     return hasPermission;
   });
 }

@@ -286,7 +286,7 @@ defineExpose({ valid });
                     placeholder="0"
                     variant="outlined"
                     density="comfortable"
-                    suffix="میلیون ریال"
+                    suffix="ریال"
                     :disabled="isEditingDisabled"
                   />
                 </v-col>
@@ -306,7 +306,7 @@ defineExpose({ valid });
                     placeholder="0"
                     variant="outlined"
                     density="comfortable"
-                    suffix="میلیون ریال"
+                    suffix="ریال"
                     :disabled="isEditingDisabled"
                   />
                 </v-col>
@@ -344,7 +344,7 @@ defineExpose({ valid });
                     placeholder="0"
                     variant="outlined"
                     density="comfortable"
-                    suffix="میلیون ریال"
+                    suffix="ریال"
                     :disabled="isEditingDisabled"
                   />
                 </v-col>
@@ -355,7 +355,7 @@ defineExpose({ valid });
                     placeholder="0"
                     variant="outlined"
                     density="comfortable"
-                    suffix="میلیون ریال"
+                    suffix="ریال"
                     :disabled="isEditingDisabled"
                   />
                 </v-col>
@@ -403,7 +403,7 @@ defineExpose({ valid });
                     placeholder="0"
                     variant="outlined"
                     density="comfortable"
-                    suffix="میلیون ریال"
+                    suffix="ریال"
                     :disabled="isEditingDisabled"
                   />
                 </v-col>
@@ -423,7 +423,7 @@ defineExpose({ valid });
                     placeholder="0"
                     variant="outlined"
                     density="comfortable"
-                    suffix="میلیون ریال"
+                    suffix="ریال"
                     :disabled="isEditingDisabled"
                   />
                 </v-col>
@@ -452,7 +452,7 @@ defineExpose({ valid });
                     placeholder="0"
                     variant="outlined"
                     density="comfortable"
-                    suffix="میلیون ریال"
+                    suffix="ریال"
                     :disabled="isEditingDisabled"
                   />
                 </v-col>
@@ -481,7 +481,7 @@ defineExpose({ valid });
                     placeholder="0"
                     variant="outlined"
                     density="comfortable"
-                    suffix="میلیون ریال"
+                    suffix="ریال"
                     :disabled="isEditingDisabled"
                   />
                 </v-col>

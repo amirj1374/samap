@@ -1,20 +1,20 @@
 import { apiConfig } from '@/config/envConfig';
-import type { AxiosInstance } from "axios";
+import type { AxiosInstance } from 'axios';
 import axiosInstance from './axiosInstance';
 
 // Original apiService function (for backward compatibility)
 export default (axiosInstance: AxiosInstance, resource: string) => ({
   fetch(filters?: Record<string, unknown>) {
     return axiosInstance.get(`api/v1/${resource}`, {
-      params: { 
-        ...filters,
+      params: {
+        ...filters
       }
     });
   },
 
   create(data: Record<string, unknown>) {
     return axiosInstance.post(`api/v1/${resource}`, data);
-  },  
+  },
 
   update(data: Record<string, unknown>) {
     return axiosInstance.put(`api/v1/${resource}`, data);
@@ -22,7 +22,7 @@ export default (axiosInstance: AxiosInstance, resource: string) => ({
 
   delete(id: string | Record<string, unknown>) {
     return axiosInstance.delete(`api/v1/${resource}/${id}`);
-  },
+  }
 });
 
 // Centralized API service (new feature)
@@ -35,36 +35,33 @@ export const centralizedApiService = {
   // User endpoints
   users: {
     getAll: () => axiosInstance.get('api/v1/users'),
-    authenticate: (credentials: { username: string; password: string }) => 
-      axiosInstance.post('api/v1/users/authenticate', credentials),
-    logout: () => axiosInstance.post('api/v1/logout'),
+    authenticate: (credentials: { username: string; password: string }) => axiosInstance.post('api/v1/users/authenticate', credentials),
+    logout: () => axiosInstance.post('api/v1/logout')
   },
 
   // Cartable endpoints
   cartable: {
-    getCreditApproval: (cartableId: string) => 
-      axiosInstance.get(`api/v1/cartable/credit-approval/${cartableId}`),
-    saveCreditApproval: (data: Record<string, unknown>) => 
-      axiosInstance.post('api/v1/cartable/credit-approval', data),
+    getCreditApproval: (cartableId: string) => axiosInstance.get(`api/v1/cartable/credit-approval/${cartableId}`),
+    saveCreditApproval: (data: Record<string, unknown>) => axiosInstance.post('api/v1/cartable/credit-approval', data)
   },
 
   // Approval endpoints
   asd: {
     fetchCurrencies: () => axiosInstance.get('api/v1/approval/currencies'),
     getCollateral: () => axiosInstance.get('api/v1/approval/collateral'),
-    getRegions: () => axiosInstance.get('api/v1/approval/regions'),
+    getRegions: () => axiosInstance.get('api/v1/approval/regions')
   },
 
   // Person endpoints
   person: {
     getUserInfo: () => axiosInstance.get('api/v1/person/user-info'),
-    getDepartmentsLevel: () => axiosInstance.get('api/v1/person/departments-level'),
+    getDepartmentsLevel: () => axiosInstance.get('api/v1/person/departments-level')
   },
 
   // Token endpoint
   token: {
-    getToken: () => axiosInstance.get('api/v1/token'),
-  },
+    getToken: () => axiosInstance.get('api/v1/token')
+  }
 
   // // Generic methods for other endpoints
   // get: (endpoint: string) => axiosInstance.get(endpoint),
@@ -75,4 +72,3 @@ export const centralizedApiService = {
 
 // Export both for compatibility
 export { centralizedApiService as apiService };
-

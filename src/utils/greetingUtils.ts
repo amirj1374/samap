@@ -7,7 +7,7 @@ export class GreetingUtils {
   static getGreeting(serverTime?: string | Date): string {
     const time = serverTime ? new Date(serverTime) : new Date();
     const hour = time.getHours();
-    
+
     if (hour >= 5 && hour < 12) {
       return 'صبح بخیر';
     } else if (hour >= 12 && hour < 17) {
@@ -40,10 +40,10 @@ export class GreetingUtils {
     const time = serverTime ? new Date(serverTime) : new Date();
     const hour = time.getHours();
     const minute = time.getMinutes();
-    
+
     const greeting = this.getGreeting(serverTime);
     const timeString = `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
-    
+
     return `${greeting} - ساعت ${timeString}`;
   }
 
@@ -55,7 +55,7 @@ export class GreetingUtils {
   static getTimePeriod(serverTime?: string | Date): string {
     const time = serverTime ? new Date(serverTime) : new Date();
     const hour = time.getHours();
-    
+
     if (hour >= 5 && hour < 12) {
       return 'صبح';
     } else if (hour >= 12 && hour < 17) {
@@ -77,7 +77,7 @@ export class GreetingUtils {
     const time = serverTime ? new Date(serverTime) : new Date();
     const greeting = this.getGreeting(serverTime);
     const name = userName || 'کاربر';
-    
+
     // Format date in Persian
     const dateOptions: Intl.DateTimeFormatOptions = {
       weekday: 'long',
@@ -85,13 +85,13 @@ export class GreetingUtils {
       month: 'long',
       day: 'numeric'
     };
-    
+
     const persianDate = time.toLocaleDateString('fa-IR', dateOptions);
     const timeString = time.toLocaleTimeString('fa-IR', {
       hour: '2-digit',
       minute: '2-digit'
     });
-    
+
     return `${greeting} ${name} - ${persianDate} - ساعت ${timeString}`;
   }
-} 
+}

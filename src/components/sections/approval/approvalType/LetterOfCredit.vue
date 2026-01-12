@@ -278,13 +278,7 @@
             >
               {{ 'ذخیره' }}
             </v-btn>
-            <v-btn
-              v-if="props.period"
-              color="primary"
-              @click="savePeriodLc"
-              :loading="loading"
-              :disabled="!expiryDateValid"
-            >
+            <v-btn v-if="props.period" color="primary" @click="savePeriodLc" :loading="loading" :disabled="!expiryDateValid">
               {{ 'ذخیره' }}
             </v-btn>
             <v-btn v-if="!props.readonly" color="error" variant="text" @click="closeDialog"> انصراف</v-btn>
@@ -300,7 +294,13 @@
       :collateral-options="baseStore.collateral"
       @save="onCollateralDialogSave"
       :existing-collaterals="selectedCollaterals.map((item) => item.collateral)"
-      @error="(msg) => { error = msg; snackbarColor = 'error'; showError = true; }"
+      @error="
+        (msg) => {
+          error = msg;
+          snackbarColor = 'error';
+          showError = true;
+        }
+      "
     />
 
     <!-- Confirmation Dialog -->
@@ -514,7 +514,7 @@ function editItem(item: LcRequest) {
 
 // Dynamic suffix based on currency code
 const dynamicSuffix = computed(() => {
-  return formData.currency === 'IRR' ? ' میلیون ریال' : '';
+  return formData.currency === 'IRR' ? 'ریال' : '';
 });
 
 function saveLc() {
@@ -550,9 +550,9 @@ async function savePeriodLc() {
       error.value = 'مدت اعتبار مصوبه با موفقیت ذخیره شد';
       snackbarColor.value = 'success';
       showError.value = true;
-      
+
       // Find the updated LC and emit edit event
-      const updatedLc = lc.value.find(l => l.id === editingId.value);
+      const updatedLc = lc.value.find((l) => l.id === editingId.value);
       if (updatedLc) {
         const lcData: LcRequest = {
           ...updatedLc,
@@ -560,7 +560,7 @@ async function savePeriodLc() {
         } as LcRequest;
         emit('edit', lcData);
       }
-      
+
       closeDialog();
     } else {
       error.value = 'خطا در ذخیره مدت اعتبار مصوبه';

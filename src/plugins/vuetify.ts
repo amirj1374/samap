@@ -24,8 +24,6 @@ import { DarkSilverTheme } from '@/theme/darkThemes/DarkSilverTheme';
 import { DarkRedTheme } from '@/theme/darkThemes/DarkRedTheme';
 import { DarkNavyGoldTheme } from '@/theme/darkThemes/DarkNavyGoldTheme';
 
-
-
 export default createVuetify({
   components,
   directives,
@@ -72,7 +70,7 @@ export default createVuetify({
       variant: 'outlined'
     },
     VSelect: {
-      variant: 'outlined',
+      variant: 'outlined'
     },
     VTooltip: {
       // set v-tooltip default location to top

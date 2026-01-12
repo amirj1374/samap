@@ -34,7 +34,7 @@ export interface ApplicantRequestDTO {
   reqDescription: string;
 }
 export interface ConditionsDTO {
-  otherConditionsAndObservations: string
+  otherConditionsAndObservations: string;
 }
 export interface CreditApprovalLastDecisionDTO {
   createdAt: string | null;

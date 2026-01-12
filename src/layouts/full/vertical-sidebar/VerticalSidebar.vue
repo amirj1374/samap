@@ -30,13 +30,11 @@ function toMenuItems(items: menu[]): CustomMenuItem[] {
     disabled: it.disabled,
     items: it.children ? toMenuItems(it.children) : undefined,
     chipContent: it.chip,
-    chipColor: it.chipColor || 'primary',
+    chipColor: it.chipColor || 'primary'
   }));
 }
 
-const rawMenu = computed<menu[]>(() =>
-  customerInfo.isUserInfoLoaded ? getFilteredSidebarItems() : sidebarItems
-);
+const rawMenu = computed<menu[]>(() => (customerInfo.isUserInfoLoaded ? getFilteredSidebarItems() : sidebarItems));
 
 const sidebarMenu = computed<CustomMenuItem[]>(() => toMenuItems(rawMenu.value));
 

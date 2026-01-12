@@ -74,7 +74,6 @@ const props = defineProps({
   }
 });
 
-
 // Reactive state
 const pdfUrl = ref<string>('');
 const pdfTitle = ref<string>('گزارش ابلاغیه');

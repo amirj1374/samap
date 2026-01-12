@@ -15,7 +15,7 @@ const props = withDefaults(defineProps<Props>(), {
 const isDialogActive = ref(false);
 const error = ref<string | null>(null);
 const showError = ref(false);
-const approvalStore = useApprovalStore()
+const approvalStore = useApprovalStore();
 
 // Watch for error changes
 watch(error, (newError) => {
@@ -41,28 +41,25 @@ const tableActions = computed(() => {
 //   isDialogActive.value = false;
 // });
 const header = ref([
-  { title: 'مبلغ تصویبی سالانه', key: 'ocpAnnualAmount', sortable: true, editable: true ,type:'money'},
-  { title: 'مبلغ تصویبی سقف', key: 'ocpMaxAmount', sortable: true, editable: true ,type:'money'},
-  { title: 'مبلغ تصویبی  موردی', key: 'ocpCaseAmount', sortable: true, editable: true  ,type:'money'},
-  { title: 'مانده استفاده شده حد سالانه', key: 'ocpAnnualRemain', sortable: true, editable: true,type:'money'},
-  { title: 'مانده استفاده شده سقف', key: 'ocpMaxRemain', sortable: true, editable: true  ,type:'money'},
-  { title: 'مانده استفاده شده موردی', key: 'ocpCaseRemain', sortable: true, editable: true  ,type:'money'},
-  { title: 'جمع اسناد تحویل داده شده', key: 'ocpTotalOfReceived', sortable: true, editable: true  ,type:'money'},
-  { title: 'جمع اسناد تحویل نشده', key: 'ocpTotalOfUnreceived', sortable: true, editable: true  ,type:'money'},
-  { title: 'بدهکاران بابت اعتبارات اسنادی پرداخت شده', key: 'ocpDebtorsFor', sortable: true, editable: true  ,type:'money'},
-  { title: 'مبلغ وثیقه سفته', key: 'promissoryNoteAmount', sortable: true, editable: true  ,type:'money'},
-  { title: 'مبلغ وثیقه سپرده', key: 'depositAmount', sortable: true, editable: true  ,type:'money'},
-  { title: 'مبلغ وثیقه غیر منقول', key: 'estateAmount', sortable: true, editable: true  ,type:'money'},
-  { title: 'مبلغ وثیقه سایر', key: 'otherCollateralAmount', sortable: true, editable: true  ,type:'money'},
-    { title: 'مبلغ وثیقه چک', key: 'chequeAmount', sortable: true, editable: true  ,type:'money'},
+  { title: 'مبلغ تصویبی سالانه', key: 'ocpAnnualAmount', sortable: true, editable: true, type: 'money' },
+  { title: 'مبلغ تصویبی سقف', key: 'ocpMaxAmount', sortable: true, editable: true, type: 'money' },
+  { title: 'مبلغ تصویبی  موردی', key: 'ocpCaseAmount', sortable: true, editable: true, type: 'money' },
+  { title: 'مانده استفاده شده حد سالانه', key: 'ocpAnnualRemain', sortable: true, editable: true, type: 'money' },
+  { title: 'مانده استفاده شده سقف', key: 'ocpMaxRemain', sortable: true, editable: true, type: 'money' },
+  { title: 'مانده استفاده شده موردی', key: 'ocpCaseRemain', sortable: true, editable: true, type: 'money' },
+  { title: 'جمع اسناد تحویل داده شده', key: 'ocpTotalOfReceived', sortable: true, editable: true, type: 'money' },
+  { title: 'جمع اسناد تحویل نشده', key: 'ocpTotalOfUnreceived', sortable: true, editable: true, type: 'money' },
+  { title: 'بدهکاران بابت اعتبارات اسنادی پرداخت شده', key: 'ocpDebtorsFor', sortable: true, editable: true, type: 'money' },
+  { title: 'مبلغ وثیقه سفته', key: 'promissoryNoteAmount', sortable: true, editable: true, type: 'money' },
+  { title: 'مبلغ وثیقه سپرده', key: 'depositAmount', sortable: true, editable: true, type: 'money' },
+  { title: 'مبلغ وثیقه غیر منقول', key: 'estateAmount', sortable: true, editable: true, type: 'money' },
+  { title: 'مبلغ وثیقه سایر', key: 'otherCollateralAmount', sortable: true, editable: true, type: 'money' },
+  { title: 'مبلغ وثیقه چک', key: 'chequeAmount', sortable: true, editable: true, type: 'money' }
 ]);
-
 </script>
 
 <template>
-  <v-btn size="large" @click="isDialogActive = true">
-    حواله های اسنادی
-  </v-btn>
+  <v-btn size="large" @click="isDialogActive = true"> حواله های اسنادی </v-btn>
   <v-dialog max-width="full" min-height="full" v-model="isDialogActive">
     <v-card title="حواله های اسنادی">
       <v-card-text>

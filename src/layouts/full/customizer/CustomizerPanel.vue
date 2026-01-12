@@ -9,14 +9,14 @@ const customizer = useCustomizerStore();
 
 // Font Family options
 const fontFamily = ref(['vazir', 'yekanLight', 'iranSans', 'kalamehLight', 'IranNastaliq', 'Massir']);
-const snackbarMessage = ref('')
-const snackbarColor = ref('')
+const snackbarMessage = ref('');
+const snackbarColor = ref('');
 const snackbar = ref(false);
 
 // Valid theme names for validation
 const validThemes = [
   'ModernTheme',
-  'PurpleTheme', 
+  'PurpleTheme',
   'SteelTealGreen',
   'OrangeTheme',
   'TealTheme',
@@ -98,7 +98,7 @@ const payload: CustomizerDTO = {
   layoutType: customizer.layoutType,
   actTheme: customizer.actTheme,
   themeMode: customizer.themeMode,
-  menuOrientation: customizer.menuOrientation,
+  menuOrientation: customizer.menuOrientation
 };
 // Validation functions
 function validateTheme(theme: string): string {
@@ -134,9 +134,9 @@ async function setCustomizer() {
     payload.actTheme = validateTheme(customizer.actTheme);
     payload.themeMode = validateThemeMode(customizer.themeMode);
     payload.menuOrientation = validateMenuOrientation(customizer.menuOrientation);
-    
+
     const res = await api.user.setCustomizer(payload);
-    
+
     if (res) {
       snackbarMessage.value = 'تنظیمات با موفقیت ذخیره شد';
       snackbarColor.value = 'success';
@@ -184,7 +184,7 @@ watch(
     // Get the current base theme name (remove 'Dark' prefix if present)
     const currentTheme = customizer.actTheme;
     const baseThemeName = currentTheme.startsWith('Dark') ? currentTheme.replace('Dark', '') : currentTheme;
-    
+
     // Apply the new theme based on the mode
     const newThemeName = newMode === 'dark' ? `Dark${baseThemeName}` : baseThemeName;
     customizer.SET_THEME(newThemeName);
@@ -197,7 +197,7 @@ watch(
   (newOrientation) => {
     document.body.classList.remove('menu-vertical', 'menu-horizontal');
     document.body.classList.add(`menu-${newOrientation}`);
-    
+
     if (newOrientation === 'horizontal') {
       customizer.SET_LAYOUT_TYPE('NavBar');
     } else {
@@ -271,8 +271,8 @@ onMounted(() => {
 
       <v-card>
         <v-tabs v-model="tab" bg-color="lightprimary" align-tabs="center" fixed-tabs color="primary">
-          <v-tab  value="style">ظاهر</v-tab>
-          <v-tab  value="font">فونت</v-tab>
+          <v-tab value="style">ظاهر</v-tab>
+          <v-tab value="font">فونت</v-tab>
         </v-tabs>
 
         <v-card-text>
@@ -283,7 +283,7 @@ onMounted(() => {
                 <div class="mb-6">
                   <h6 class="text-subtitle-1 font-weight-medium mb-3">حالت روز / شب</h6>
                   <div class="theme-toggle-container">
-                    <div 
+                    <div
                       class="theme-toggle"
                       :class="{ 'dark-mode': customizer.themeMode === 'dark' }"
                       @click="customizer.SET_THEME_MODE(customizer.themeMode === 'light' ? 'dark' : 'light')"
@@ -291,7 +291,7 @@ onMounted(() => {
                       <div class="toggle-slider">
                         <div class="toggle-icon sun-icon">
                           <IconSun v-if="customizer.themeMode === 'light'" size="24" stroke-width="2" />
-                          <IconMoon v-else size="24" stroke-width="2" color="white" background-color="black"/>
+                          <IconMoon v-else size="24" stroke-width="2" color="white" background-color="black" />
                         </div>
                       </div>
                     </div>
@@ -308,62 +308,59 @@ onMounted(() => {
                       :class="['color-option', { selected: customizer.actTheme === getCurrentThemeName(color.themeName) }]"
                       :style="{ background: `conic-gradient(${color.primary} 50%, ${color.secondary} 50%)` }"
                       @click="selectTheme(color.themeName)"
-                    >
-                    </div>
+                    ></div>
                   </div>
                 </div>
 
-<!--                &lt;!&ndash; INPUT BACKGROUND &ndash;&gt;-->
-<!--                <div class="mb-6">-->
-<!--                  <h6 class="text-subtitle-1 font-weight-medium mb-3">INPUT BACKGROUND</h6>-->
-<!--                  <div class="d-flex gap-2">-->
-<!--                    <v-btn-->
-<!--                      variant="outlined"-->
-<!--                      :color="!customizer.inputBg ? 'primary' : 'grey'"-->
-<!--                      @click="customizer.inputBg = false"-->
-<!--                      class="flex-1"-->
-<!--                    >-->
-<!--                      <div class="input-preview bg-white border"></div>-->
-<!--                      Default-->
-<!--                    </v-btn>-->
-<!--                    <v-btn-->
-<!--                      variant="outlined"-->
-<!--                      :color="customizer.inputBg ? 'primary' : 'grey'"-->
-<!--                      @click="customizer.inputBg = true"-->
-<!--                      class="flex-1"-->
-<!--                    >-->
-<!--                      <div class="input-preview bg-grey-lighten-4 border"></div>-->
-<!--                      Filled-->
-<!--                    </v-btn>-->
-<!--                  </div>-->
-<!--                </div>-->
+                <!--                &lt;!&ndash; INPUT BACKGROUND &ndash;&gt;-->
+                <!--                <div class="mb-6">-->
+                <!--                  <h6 class="text-subtitle-1 font-weight-medium mb-3">INPUT BACKGROUND</h6>-->
+                <!--                  <div class="d-flex gap-2">-->
+                <!--                    <v-btn-->
+                <!--                      variant="outlined"-->
+                <!--                      :color="!customizer.inputBg ? 'primary' : 'grey'"-->
+                <!--                      @click="customizer.inputBg = false"-->
+                <!--                      class="flex-1"-->
+                <!--                    >-->
+                <!--                      <div class="input-preview bg-white border"></div>-->
+                <!--                      Default-->
+                <!--                    </v-btn>-->
+                <!--                    <v-btn-->
+                <!--                      variant="outlined"-->
+                <!--                      :color="customizer.inputBg ? 'primary' : 'grey'"-->
+                <!--                      @click="customizer.inputBg = true"-->
+                <!--                      class="flex-1"-->
+                <!--                    >-->
+                <!--                      <div class="input-preview bg-grey-lighten-4 border"></div>-->
+                <!--                      Filled-->
+                <!--                    </v-btn>-->
+                <!--                  </div>-->
+                <!--                </div>-->
 
-<!--                &lt;!&ndash; LAYOUT TYPE &ndash;&gt;-->
-<!--                <div class="mb-6">-->
-<!--                  <h6 class="text-subtitle-1 font-weight-medium mb-3">LAYOUT TYPE</h6>-->
-<!--                  <div class="d-flex gap-2">-->
-<!--                    <v-btn-->
-<!--                      variant="outlined"-->
-<!--                      :color="customizer.layoutType === 'SideBar' ? 'primary' : 'grey'"-->
-<!--                      @click="customizer.SET_LAYOUT_TYPE('SideBar')"-->
-<!--                      class="flex-1"-->
-<!--                    >-->
-<!--                      <div class="layout-preview sidebar-layout"></div>-->
-<!--                      Sidebar-->
-<!--                    </v-btn>-->
-<!--                    <v-btn-->
-<!--                      variant="outlined"-->
-<!--                      :color="customizer.layoutType === 'NavBar' ? 'primary' : 'grey'"-->
-<!--                      @click="customizer.SET_LAYOUT_TYPE('NavBar')"-->
-<!--                      class="flex-1"-->
-<!--                    >-->
-<!--                      <div class="layout-preview navbar-layout"></div>-->
-<!--                      Navbar-->
-<!--                    </v-btn>-->
-<!--                  </div>-->
-<!--                </div>-->
-
-              
+                <!--                &lt;!&ndash; LAYOUT TYPE &ndash;&gt;-->
+                <!--                <div class="mb-6">-->
+                <!--                  <h6 class="text-subtitle-1 font-weight-medium mb-3">LAYOUT TYPE</h6>-->
+                <!--                  <div class="d-flex gap-2">-->
+                <!--                    <v-btn-->
+                <!--                      variant="outlined"-->
+                <!--                      :color="customizer.layoutType === 'SideBar' ? 'primary' : 'grey'"-->
+                <!--                      @click="customizer.SET_LAYOUT_TYPE('SideBar')"-->
+                <!--                      class="flex-1"-->
+                <!--                    >-->
+                <!--                      <div class="layout-preview sidebar-layout"></div>-->
+                <!--                      Sidebar-->
+                <!--                    </v-btn>-->
+                <!--                    <v-btn-->
+                <!--                      variant="outlined"-->
+                <!--                      :color="customizer.layoutType === 'NavBar' ? 'primary' : 'grey'"-->
+                <!--                      @click="customizer.SET_LAYOUT_TYPE('NavBar')"-->
+                <!--                      class="flex-1"-->
+                <!--                    >-->
+                <!--                      <div class="layout-preview navbar-layout"></div>-->
+                <!--                      Navbar-->
+                <!--                    </v-btn>-->
+                <!--                  </div>-->
+                <!--                </div>-->
 
                 <!-- Menu Orientation -->
                 <div class="mb-6">
@@ -380,7 +377,7 @@ onMounted(() => {
                     <v-btn
                       variant="outlined"
                       :color="customizer.menuOrientation === 'horizontal' ? 'primary' : 'grey'"
-                       @click="customizer.SET_MENU_ORIENTATION('horizontal')"
+                      @click="customizer.SET_MENU_ORIENTATION('horizontal')"
                       class="flex-1"
                     >
                       <div class="sidebar-preview open"></div>
@@ -411,9 +408,7 @@ onMounted(() => {
         </v-card-text>
       </v-card>
       <div class="d-flex py-5 align-center justify-center">
-        <v-btn variant="tonal" color="primary" @click="setCustomizer">
-          تایید
-        </v-btn>
+        <v-btn variant="tonal" color="primary" @click="setCustomizer"> تایید </v-btn>
       </div>
     </perfect-scrollbar>
   </v-navigation-drawer>
@@ -674,7 +669,7 @@ onMounted(() => {
 
   &.dark-mode {
     background: #2c3e50;
-    
+
     .toggle-slider {
       transform: translateX(50px);
       background: #000000;

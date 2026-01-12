@@ -15,7 +15,7 @@ const props = withDefaults(defineProps<Props>(), {
 const isDialogActive = ref(false);
 const error = ref<string | null>(null);
 const showError = ref(false);
-const approvalStore = useApprovalStore()
+const approvalStore = useApprovalStore();
 
 // Watch for error changes
 watch(error, (newError) => {
@@ -52,14 +52,12 @@ const header = ref([
   { title: 'مبلغ وثیقه/ سپرده', key: 'depositAmount', sortable: true, editable: true, type: 'money' },
   { title: 'مبلغ وثیقه/ غیر منقول', key: 'estateAmount', sortable: true, editable: true, type: 'money' },
   { title: 'مبلغ وثیقه/ سایر', key: 'otherCollateralAmount', sortable: true, editable: true, type: 'money' },
-  { title: 'مبلغ وثیقه/ سفته', key: 'promissoryNoteAmount', sortable: true, editable: true, type: 'money' },
+  { title: 'مبلغ وثیقه/ سفته', key: 'promissoryNoteAmount', sortable: true, editable: true, type: 'money' }
 ]);
 </script>
 
 <template>
-  <v-btn size="large" @click="isDialogActive = true">
- سوابق اعتبار اسنادی
-  </v-btn>
+  <v-btn size="large" @click="isDialogActive = true"> سوابق اعتبار اسنادی </v-btn>
   <v-dialog max-width="full" min-height="full" v-model="isDialogActive">
     <v-card title="سوابق اعتبار اسنادی">
       <v-card-text>
@@ -76,9 +74,9 @@ const header = ref([
           </v-col>
         </v-row>
       </v-card-text>
-        <v-card-actions style="display: flex; justify-content: space-evenly">
-          <v-btn color="error" variant="elevated" text="بستن" @click="isDialogActive = false"></v-btn>
-        </v-card-actions>
+      <v-card-actions style="display: flex; justify-content: space-evenly">
+        <v-btn color="error" variant="elevated" text="بستن" @click="isDialogActive = false"></v-btn>
+      </v-card-actions>
     </v-card>
   </v-dialog>
   <v-snackbar v-if="error" v-model="showError" color="error" timeout="2500">

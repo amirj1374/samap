@@ -51,4 +51,3 @@ const DarkNavyGoldTheme: ThemeTypes = {
 };
 
 export { DarkNavyGoldTheme };
-

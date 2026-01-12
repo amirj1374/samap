@@ -51,4 +51,3 @@ const NavyGoldTheme: ThemeTypes = {
 };
 
 export { NavyGoldTheme };
-

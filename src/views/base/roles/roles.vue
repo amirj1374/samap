@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import FilterRole from '@/components/sections/roles/filter/FilterRole.vue';
-import { CustomDataTable,BaseBreadcrumb } from '@amirjalili1374/ui-kit';
+import { CustomDataTable, BaseBreadcrumb } from '@amirjalili1374/ui-kit';
 import { BooleanEnumOptions } from '@/types/enums/global';
 import { h, ref } from 'vue';
 
@@ -25,7 +25,7 @@ const header = ref([
     sortable: true,
     width: 200,
     nestedKey: 'samapRole.description',
-       formatter: (value: any, item: any) => {
+    formatter: (value: any, item: any) => {
       if (item.samapRole && typeof item.samapRole === 'object') {
         return `${item.samapRole.description}`;
       }
@@ -38,7 +38,7 @@ const header = ref([
     sortable: true,
     width: 200,
     nestedKey: 'lotusRoles.description',
-       formatter: (value: any, item: any) => {
+    formatter: (value: any, item: any) => {
       if (item.lotusRoles && Array.isArray(item.lotusRoles)) {
         return item.lotusRoles.map((role: any) => role.description).join(', ');
       }
@@ -48,12 +48,12 @@ const header = ref([
   {
     title: 'حداقل تعداد کاربران',
     key: 'minUserNumber',
-    sortable: true,
+    sortable: true
   },
   {
     title: 'حداکثر تعداد کاربران',
     key: 'maxUserNumber',
-    sortable: true,
+    sortable: true
   },
   {
     title: 'وضعیت',
@@ -74,21 +74,21 @@ function handleReferenceSuccess() {
 <template>
   <BaseBreadcrumb :title="page.title" :breadcrumbs="breadcrumbs"></BaseBreadcrumb>
   <!-- Custom Data Table Component -->
-    <CustomDataTable
-      ref="tableRef"
-      :apiResource="`back/api/v1/department-role`"
-      :headers="header"
-      :height="550"
-      :auto-fetch="true"
-      :show-pagination="true"
-      :show-refresh-button="true"
-      :custom-actions="[
-        {
-          title: 'ویرایش',
-          component: (props: any) => h(FilterRole, { ...props, onSuccess: handleReferenceSuccess }),
-        },
-      ]"
-    />
+  <CustomDataTable
+    ref="tableRef"
+    :apiResource="`back/api/v1/department-role`"
+    :headers="header"
+    :height="550"
+    :auto-fetch="true"
+    :show-pagination="true"
+    :show-refresh-button="true"
+    :custom-actions="[
+      {
+        title: 'ویرایش',
+        component: (props: any) => h(FilterRole, { ...props, onSuccess: handleReferenceSuccess })
+      }
+    ]"
+  />
 </template>
 <style scoped>
 .upload-page {

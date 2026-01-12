@@ -158,7 +158,7 @@ const getInquiry = async (retry: boolean) => {
 };
 
 onMounted(() => {
-    getInquiry(false);
+  getInquiry(false);
 });
 
 const submitData = async () => {
@@ -173,12 +173,12 @@ defineExpose({ submitData });
 <template>
   <div class="approval-section">
     <h4 class="group-title">استعلام</h4>
-    
+
     <!-- Global retry button -->
     <div class="mb-4 text-center">
-      <v-btn 
+      <v-btn
         color="secondary"
-        variant="tonal" 
+        variant="tonal"
         @click="getInquiry(true)"
         :loading="isLoadingCheque || isLoadingIndirect || isLoadingDirect || isLoadingSap"
         class="me-2"
@@ -194,10 +194,10 @@ defineExpose({ submitData });
         <v-card color="grey-lighten-4" class="pa-4 text-start" rounded="sm" variant="outlined">
           <div class="d-flex justify-space-between align-center mb-2">
             <h3 class="text-4 text-secondary text-center">استعلام تعهدات مستقیم</h3>
-            <v-btn 
+            <v-btn
               v-if="!isLoadingDirect"
-              color="secondary" 
-              size="small" 
+              color="secondary"
+              size="small"
               variant="tonal"
               @click="retryDirectInquiry"
               :loading="isLoadingDirect"
@@ -212,7 +212,7 @@ defineExpose({ submitData });
               <div>در حال استعلام تعهدات مستقیم...</div>
             </div>
             <template v-else-if="DirectObligationData">
-              <div><b>مبلغ کل : </b> {{ formatNumberWithCommas(DirectObligationData?.totalAmount )}}</div>
+              <div><b>مبلغ کل : </b> {{ formatNumberWithCommas(DirectObligationData?.totalAmount) }}</div>
             </template>
             <template v-else>
               <div class="text-center text-error">
@@ -229,10 +229,10 @@ defineExpose({ submitData });
         <v-card color="grey-lighten-4" class="pa-4 text-start" rounded="sm" variant="outlined">
           <div class="d-flex justify-space-between align-center mb-2">
             <h3 class="text-4 text-secondary text-center">استعلام تعهدات غیر مستقیم</h3>
-            <v-btn 
+            <v-btn
               v-if="!isLoadingIndirect"
-              color="secondary" 
-              size="small" 
+              color="secondary"
+              size="small"
               variant="tonal"
               @click="retryIndirectInquiry"
               :loading="isLoadingIndirect"
@@ -265,10 +265,10 @@ defineExpose({ submitData });
           <v-card color="grey-lighten-4" class="pa-4 text-start mb-4" rounded="sm" variant="outlined">
             <div class="d-flex justify-space-between align-center mb-2">
               <h3 class="text-4 text-secondary text-center">استعلام چک های برگشتی</h3>
-              <v-btn 
+              <v-btn
                 v-if="!isLoadingCheque"
-                color="secondary" 
-                size="small" 
+                color="secondary"
+                size="small"
                 variant="tonal"
                 @click="retryChequeInquiry"
                 :loading="isLoadingCheque"
@@ -304,10 +304,10 @@ defineExpose({ submitData });
         <v-card color="grey-lighten-4" class="pa-4 text-start" rounded="sm" variant="outlined">
           <div class="d-flex justify-space-between align-center mb-2">
             <h3 class="text-4 text-secondary text-center">استعلام ساپ</h3>
-            <v-btn 
+            <v-btn
               v-if="!isLoadingSap"
-              color="secondary" 
-              size="small" 
+              color="secondary"
+              size="small"
               variant="tonal"
               @click="retrySapInquiry"
               :loading="isLoadingSap"
@@ -339,7 +339,6 @@ defineExpose({ submitData });
   </div>
 </template>
 
-
 <style scoped>
 .inquiry-result-container {
   display: flex;
@@ -351,10 +350,9 @@ defineExpose({ submitData });
   position: relative;
   border-radius: 12px;
 }
-.loading-container{
-    display: flex;
-    flex-direction: row-reverse;
-    justify-content: space-between;
+.loading-container {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
 }
 </style>
-

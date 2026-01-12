@@ -1,5 +1,17 @@
-import type { CustomerDto, FacilitiesRequest, Facility, GreenLicense, Guarantee, GuaranteeRequest, GuarantorDto, Lc, LcRequest, LoanRequestDetail, SummaryDto } from '@/types/approval/approvalType'
-import { defineStore } from 'pinia'
+import type {
+  CustomerDto,
+  FacilitiesRequest,
+  Facility,
+  GreenLicense,
+  Guarantee,
+  GuaranteeRequest,
+  GuarantorDto,
+  Lc,
+  LcRequest,
+  LoanRequestDetail,
+  SummaryDto
+} from '@/types/approval/approvalType';
+import { defineStore } from 'pinia';
 
 export const useApprovalStore = defineStore('approvalStore', {
   state: () => ({
@@ -12,22 +24,22 @@ export const useApprovalStore = defineStore('approvalStore', {
     greenLicenseItems: [] as GreenLicense[],
     loanRequestId: '' as string,
     trackingCode: '' as string,
-    loanRequestStatus: '' as string,
+    loanRequestStatus: '' as string
   }),
 
   actions: {
     setCustomerInfo(payload: Partial<CustomerDto>) {
       // Allow arrays to be stored in customerInfo if provided; otherwise keep existing
-      const { facilities, guarantee, lc, greenLicense, ...rest } = payload as any
-      const existing = this.customerInfo
+      const { facilities, guarantee, lc, greenLicense, ...rest } = payload as any;
+      const existing = this.customerInfo;
       this.customerInfo = {
         ...existing,
         ...rest,
         facilities: facilities !== undefined ? facilities : existing?.facilities,
         guarantee: guarantee !== undefined ? guarantee : existing?.guarantee,
         lc: lc !== undefined ? lc : existing?.lc,
-        greenLicense: greenLicense !== undefined ? greenLicense : existing?.greenLicense,
-      }
+        greenLicense: greenLicense !== undefined ? greenLicense : existing?.greenLicense
+      };
     },
 
     removeCustomerFacilities() {
@@ -43,7 +55,6 @@ export const useApprovalStore = defineStore('approvalStore', {
         guarantee: undefined
       };
     },
-    
 
     removeCustomerLc() {
       this.customerInfo = {
@@ -51,7 +62,6 @@ export const useApprovalStore = defineStore('approvalStore', {
         lc: undefined
       };
     },
-    
 
     removeCustomerGreenLicense() {
       this.customerInfo = {
@@ -62,34 +72,34 @@ export const useApprovalStore = defineStore('approvalStore', {
 
     setRequestItems(payload: { facilities?: Facility[]; guarantee?: Guarantee[]; lc?: Lc[]; greenLicense?: GreenLicense[] }) {
       if (payload.facilities !== undefined) {
-        this.facilitiesItems = payload.facilities
+        this.facilitiesItems = payload.facilities;
       }
       if (payload.guarantee !== undefined) {
-        this.guaranteeItems = payload.guarantee
+        this.guaranteeItems = payload.guarantee;
       }
       if (payload.lc !== undefined) {
-        this.lcItems = payload.lc
+        this.lcItems = payload.lc;
       }
       if (payload.greenLicense !== undefined) {
-        this.greenLicenseItems = payload.greenLicense
+        this.greenLicenseItems = payload.greenLicense;
       }
     },
 
     setLoanRequestDetailList(payload: LoanRequestDetail) {
-      this.loanRequestDetailList = payload
+      this.loanRequestDetailList = payload;
     },
 
     setLoanRequestId(payload: string) {
-      this.loanRequestId = payload
+      this.loanRequestId = payload;
     },
 
     setTrackingCode(payload: string) {
-      this.trackingCode = payload
+      this.trackingCode = payload;
     },
 
     setLoanRequestStatus(payload: string) {
-      this.loanRequestStatus = payload
-    },  
+      this.loanRequestStatus = payload;
+    },
 
     updateSummaryRequest(summary: SummaryDto) {
       if (!this.loanRequestDetailList) {
@@ -99,9 +109,9 @@ export const useApprovalStore = defineStore('approvalStore', {
           guarantee: [] as GuaranteeRequest[],
           lc: [] as LcRequest[],
           greenLicense: [] as GreenLicense[]
-        }
+        };
       } else {
-        this.loanRequestDetailList.summaryRequest = summary
+        this.loanRequestDetailList.summaryRequest = summary;
       }
     },
 
@@ -113,9 +123,9 @@ export const useApprovalStore = defineStore('approvalStore', {
           guarantee: [] as GuaranteeRequest[],
           lc: [] as LcRequest[],
           greenLicense: [] as GreenLicense[]
-        }
+        };
       } else {
-        this.loanRequestDetailList.facilities = facilities
+        this.loanRequestDetailList.facilities = facilities;
       }
     },
 
@@ -127,9 +137,9 @@ export const useApprovalStore = defineStore('approvalStore', {
           guarantee,
           lc: [] as LcRequest[],
           greenLicense: [] as GreenLicense[]
-        }
+        };
       } else {
-        this.loanRequestDetailList.guarantee = guarantee
+        this.loanRequestDetailList.guarantee = guarantee;
       }
     },
 
@@ -141,9 +151,9 @@ export const useApprovalStore = defineStore('approvalStore', {
           guarantee: [] as GuaranteeRequest[],
           lc,
           greenLicense: [] as GreenLicense[]
-        }
+        };
       } else {
-        this.loanRequestDetailList.lc = lc
+        this.loanRequestDetailList.lc = lc;
       }
     },
 
@@ -155,27 +165,27 @@ export const useApprovalStore = defineStore('approvalStore', {
           guarantee: [] as GuaranteeRequest[],
           lc: [] as LcRequest[],
           greenLicense
-        }
+        };
       } else {
-        this.loanRequestDetailList.greenLicense = greenLicense
+        this.loanRequestDetailList.greenLicense = greenLicense;
       }
     },
 
     resetAll() {
-      this.customerInfo = {} as CustomerDto
-      this.loanRequestDetailList = null
-      this.guarantor = [] as GuarantorDto[]
-      this.facilitiesItems = [] as Facility[]
-      this.guaranteeItems = [] as Guarantee[]
-      this.lcItems = [] as Lc[]
-      this.greenLicenseItems = [] as GreenLicense[]
-      this.loanRequestId = ''
-      this.trackingCode = ''
-      this.loanRequestStatus = ''
+      this.customerInfo = {} as CustomerDto;
+      this.loanRequestDetailList = null;
+      this.guarantor = [] as GuarantorDto[];
+      this.facilitiesItems = [] as Facility[];
+      this.guaranteeItems = [] as Guarantee[];
+      this.lcItems = [] as Lc[];
+      this.greenLicenseItems = [] as GreenLicense[];
+      this.loanRequestId = '';
+      this.trackingCode = '';
+      this.loanRequestStatus = '';
     },
 
     setGuarantor(payload: GuarantorDto[]) {
-      this.guarantor = payload
+      this.guarantor = payload;
     }
   }
-})
+});

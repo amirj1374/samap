@@ -163,13 +163,7 @@
             >
               {{ 'ذخیره' }}
             </v-btn>
-            <v-btn
-              v-if="props.period"
-              color="primary"
-              @click="savePeriodGreenLicense"
-              :loading="loading"
-              :disabled="!expiryDateValid"
-            >
+            <v-btn v-if="props.period" color="primary" @click="savePeriodGreenLicense" :loading="loading" :disabled="!expiryDateValid">
               {{ 'ذخیره' }}
             </v-btn>
 
@@ -186,7 +180,13 @@
       :collateral-options="baseStore.collateral"
       :existing-collaterals="selectedCollaterals.map((item) => item.collateral)"
       @save="onCollateralDialogSave"
-      @error="(msg) => { error = msg; snackbarColor = 'error'; showError = true; }"
+      @error="
+        (msg) => {
+          error = msg;
+          snackbarColor = 'error';
+          showError = true;
+        }
+      "
     />
 
     <!-- Confirmation Dialog -->
@@ -256,7 +256,7 @@ const expiryDateValid = computed(() => formData.expiryDate && formData.expiryDat
 
 // Dynamic suffix based on currency code
 const dynamicSuffix = computed(() => {
-  return formData.currency === 'IRR' ? ' میلیون ریال' : '';
+  return formData.currency === 'IRR' ? 'ریال' : '';
 });
 
 const props = defineProps<{
@@ -401,9 +401,9 @@ async function savePeriodGreenLicense() {
       error.value = 'مدت اعتبار مصوبه با موفقیت ذخیره شد';
       snackbarColor.value = 'success';
       showError.value = true;
-      
+
       // Find the updated green license and emit edit event
-      const updatedGreenLicense = greenLicense.value.find(g => g.id === editingId.value);
+      const updatedGreenLicense = greenLicense.value.find((g) => g.id === editingId.value);
       if (updatedGreenLicense) {
         const greenLicenseData: GreenLicense = {
           ...updatedGreenLicense,
@@ -411,7 +411,7 @@ async function savePeriodGreenLicense() {
         } as GreenLicense;
         emit('edit', greenLicenseData);
       }
-      
+
       closeDialog();
     } else {
       error.value = 'خطا در ذخیره مدت اعتبار مصوبه';

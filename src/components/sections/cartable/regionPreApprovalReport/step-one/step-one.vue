@@ -19,12 +19,7 @@
     </v-form>
 
     <!-- Success Snackbar -->
-    <v-snackbar
-      v-model="showSuccess"
-      color="success"
-      timeout="3000"
-      location="top"
-    >
+    <v-snackbar v-model="showSuccess" color="success" timeout="3000" location="top">
       <div class="d-flex align-center">
         <v-icon class="me-2" :icon="icons.checkCircle"></v-icon>
         {{ successMessage }}
@@ -32,12 +27,7 @@
     </v-snackbar>
 
     <!-- Error Snackbar -->
-    <v-snackbar
-      v-model="showError"
-      color="error"
-      timeout="5000"
-      location="top"
-    >
+    <v-snackbar v-model="showError" color="error" timeout="5000" location="top">
       <div class="d-flex align-center">
         <v-icon class="me-2" :icon="icons.alertCircle"></v-icon>
         {{ errorMessage }}
@@ -132,7 +122,7 @@ const submitData = async () => {
   try {
     const payload = {
       cartableId: Number(props.cartableId),
-      description: formData.value.templateBody,
+      description: formData.value.templateBody
     };
 
     console.log('Submitting payload:', payload);

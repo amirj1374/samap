@@ -188,12 +188,12 @@ const submitData = async () => {
       success.value = response.data.trackingCode;
       approvalStore.setLoanRequestId(response.data.loanRequestId);
       approvalStore.setTrackingCode(response.data.trackingCode);
-      
+
       // Only show dialog if we didn't have a trackingCode before
       if (!hasExistingTrackingCode) {
         dialog.value = true;
       }
-      
+
       // Return success without waiting for dialog to close
       return data.value;
     } else {
@@ -255,7 +255,13 @@ defineExpose({ submitData });
           />
         </v-col>
         <v-col v-if="searchParam === 'cif'" cols="12" md="3">
-          <v-text-field v-model="formData.cif" label="شماره مشتری" variant="outlined" density="comfortable" :disabled="approvalStore.loanRequestStatus === 'CORRECT_FROM_REGION'" />
+          <v-text-field
+            v-model="formData.cif"
+            label="شماره مشتری"
+            variant="outlined"
+            density="comfortable"
+            :disabled="approvalStore.loanRequestStatus === 'CORRECT_FROM_REGION'"
+          />
         </v-col>
         <v-col v-if="searchParam === 'nationalCode'" cols="12" md="3">
           <v-text-field
@@ -270,10 +276,24 @@ defineExpose({ submitData });
         </v-col>
 
         <v-col v-if="hideInput" cols="12" md="4">
-          <v-text-field v-model="formData.GuarantorName" label="نام و نام خانوادگی" variant="outlined" density="comfortable" :disabled="approvalStore.loanRequestStatus === 'CORRECT_FROM_REGION'" />
+          <v-text-field
+            v-model="formData.GuarantorName"
+            label="نام و نام خانوادگی"
+            variant="outlined"
+            density="comfortable"
+            :disabled="approvalStore.loanRequestStatus === 'CORRECT_FROM_REGION'"
+          />
         </v-col>
         <v-col cols="12" md="12" class="text-center">
-          <v-btn color="secondary" @click="addGuarantor" type="button" :loading="customizerStore.loading" :disabled="approvalStore.loanRequestStatus === 'CORRECT_FROM_REGION'"> جستجو</v-btn>
+          <v-btn
+            color="secondary"
+            @click="addGuarantor"
+            type="button"
+            :loading="customizerStore.loading"
+            :disabled="approvalStore.loanRequestStatus === 'CORRECT_FROM_REGION'"
+          >
+            جستجو</v-btn
+          >
         </v-col>
         <v-col cols="12" md="12">
           <v-data-table
@@ -295,7 +315,9 @@ defineExpose({ submitData });
               {{ item.createdAt ? new Date(item.createdAt).toLocaleDateString('fa-IR') : '-' }}
             </template>
             <template v-slot:item.actions="{ item }">
-              <v-btn size="x-small" @click="deleteGuarantor(item)" :disabled="approvalStore.loanRequestStatus === 'CORRECT_FROM_REGION'"> ❌حذف</v-btn>
+              <v-btn size="x-small" @click="deleteGuarantor(item)" :disabled="approvalStore.loanRequestStatus === 'CORRECT_FROM_REGION'">
+                ❌حذف</v-btn
+              >
             </template>
           </v-data-table>
         </v-col>

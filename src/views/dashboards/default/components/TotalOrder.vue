@@ -133,9 +133,7 @@ const lineChart2 = {
         <v-tabs-window-item value="1">
           <v-row>
             <v-col cols="6">
-              <h2 class="text-h1 font-weight-medium">
-                 35,000,000
-              </h2>
+              <h2 class="text-h1 font-weight-medium">35,000,000</h2>
               <span class="text-subtitle-1 text-medium-emphasis text-white">مقدار دریافتی</span>
             </v-col>
             <v-col cols="6">
@@ -146,9 +144,7 @@ const lineChart2 = {
         <v-tabs-window-item value="2">
           <v-row>
             <v-col cols="6">
-              <h2 class="text-h1 font-weight-medium">
-                95,000,000
-              </h2>
+              <h2 class="text-h1 font-weight-medium">95,000,000</h2>
               <span class="text-subtitle-1 text-medium-emphasis text-white">مقدار دریافتی</span>
             </v-col>
             <v-col cols="6">

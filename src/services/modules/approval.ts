@@ -1,4 +1,4 @@
-import type { AxiosInstance } from "axios";
+import type { AxiosInstance } from 'axios';
 import type {
   addCreditApprovalDescriptionPayload,
   CollateralsInfoPayload,
@@ -12,44 +12,43 @@ import type {
   UploadFile
 } from '@/types/approval/approvalType';
 
-
 export default (axiosInstance: AxiosInstance) => ({
   fetchCustomer(data: FetchCustomerPayload) {
     return axiosInstance.get(`api/v1/customer-info/pure`, { params: data });
   },
   getLoanRequestDetail(loanRequestId: string) {
-    return axiosInstance.get(`api/v1/loan-requests`, { params: {loanRequestId},});
+    return axiosInstance.get(`api/v1/loan-requests`, { params: { loanRequestId } });
   },
   fetchSummary(data: SummaryDto) {
     return axiosInstance.post(`api/v1/loan-requests/summary-request`, data);
   },
   fetchGuarantor(data: FetchGuarantorPayload) {
-    return axiosInstance.get(`api/v1/guarantor/pure`, { params:data });
+    return axiosInstance.get(`api/v1/guarantor/pure`, { params: data });
   },
   fetchCurrencies() {
-    return axiosInstance.post("api/v1/general/currencies",);
+    return axiosInstance.post('api/v1/general/currencies');
   },
   getContractType(loanRequestType: string) {
-    return axiosInstance.get("api/v1/general/get-contract-type", {
-      params: {loanRequestType},
+    return axiosInstance.get('api/v1/general/get-contract-type', {
+      params: { loanRequestType },
       timeout: 60000
     });
   },
   getGuaranteeType() {
-    return axiosInstance.get("api/v1/general/get-guarantee-type");
+    return axiosInstance.get('api/v1/general/get-guarantee-type');
   },
   getFacilities(contractId: number, loanRequestTypeCode: string) {
-    return axiosInstance.get("api/v1/general/get-facilities", {
-      params: {contractId, loanRequestTypeCode}
+    return axiosInstance.get('api/v1/general/get-facilities', {
+      params: { contractId, loanRequestTypeCode }
     });
   },
 
-  getCalculatedDay( year: number | null , month: number | null, day: number | null,) {
-    return axiosInstance.post("api/v1/general/calculate-day", {year, month, day});
+  getCalculatedDay(year: number | null, month: number | null, day: number | null) {
+    return axiosInstance.post('api/v1/general/calculate-day', { year, month, day });
   },
 
   getCollateral() {
-    return axiosInstance.get("api/v1/general/collateral");
+    return axiosInstance.get('api/v1/general/collateral');
   },
 
   saveGeneral(data: SaveGeneralPayload) {
@@ -85,11 +84,11 @@ export default (axiosInstance: AxiosInstance) => ({
   },
 
   getAllDeposit(loanRequestId: string) {
-    return axiosInstance.get('api/v1/deposit-info/get-all-deposit', {params: {loanRequestId},timeout: 50000});
+    return axiosInstance.get('api/v1/deposit-info/get-all-deposit', { params: { loanRequestId }, timeout: 50000 });
   },
 
   getActiveDeposit(loanRequestId: string) {
-    return axiosInstance.get('api/v1/deposit-info', {params: {loanRequestId}});
+    return axiosInstance.get('api/v1/deposit-info', { params: { loanRequestId } });
   },
 
   saveDeposit(loanRequestId: string, depositList: DepositAccount) {
@@ -111,9 +110,9 @@ export default (axiosInstance: AxiosInstance) => ({
     return axiosInstance.put('api/v1/collaterals-info', payload);
   },
 
-    saveConsideration(payload: ConsiderationPayload) {
-      return axiosInstance.post('api/v1/consideration',payload);
-    },
+  saveConsideration(payload: ConsiderationPayload) {
+    return axiosInstance.post('api/v1/consideration', payload);
+  },
   deleteTransaction(id: string) {
     return axiosInstance.delete(`api/v1/personTransaction-requests/${id}`);
   },
@@ -124,39 +123,38 @@ export default (axiosInstance: AxiosInstance) => ({
   saveDoc(formData: FormData) {
     return axiosInstance.post('api/v1/general/save-doc', formData, {
       headers: {
-        'Content-Type': 'multipart/form-data',
+        'Content-Type': 'multipart/form-data'
       },
       timeout: 60000
     });
   },
   getResult(loanRequestId: string) {
-    return axiosInstance.get("api/v1/1016/base", {
-      params: {loanRequestId},
-      responseType: 'text', // 👈 Required for binary data like PDFs
-    },);
+    return axiosInstance.get('api/v1/1016/base', {
+      params: { loanRequestId },
+      responseType: 'text' // 👈 Required for binary data like PDFs
+    });
   },
   logout() {
-    return axiosInstance.get("logout");
+    return axiosInstance.get('logout');
   },
   getBranch(parentCode: string) {
     return axiosInstance.get(`api/v1/branch?parentBranchCode=${parentCode}`);
   },
   getRegions() {
-    return axiosInstance.get("api/v1/branch/regions");
+    return axiosInstance.get('api/v1/branch/regions');
   },
   getCartableReport() {
-    return axiosInstance.get("api/v1/cartable-report");
+    return axiosInstance.get('api/v1/cartable-report');
   },
   getApprovalEdit(loanRequestId: string) {
     return axiosInstance.get(`api/v1/general/more-detail?loanRequestId=${loanRequestId}`);
   },
 
   addCreditApprovalDescription(payload: addCreditApprovalDescriptionPayload) {
-    return axiosInstance.post(`api/v1/credit-suggestions /add-Credit-Approval-Description`,payload);
+    return axiosInstance.post(`api/v1/credit-suggestions /add-Credit-Approval-Description`, payload);
   },
 
   deleteApprovalRequest(id: number) {
     return axiosInstance.delete(`api/v1/loan-requests/${id}`);
-  },
-
+  }
 });

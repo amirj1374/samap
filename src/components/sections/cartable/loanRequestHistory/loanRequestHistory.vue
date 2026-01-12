@@ -97,9 +97,13 @@ const getGroupHeaderTemplate = (groupKey: string | number, groupItems: any[]): s
 const tableKey = computed(() => `history-table-${activeTab.value}`);
 
 // Reset counter when table key changes (when tab changes)
-watch(tableKey, () => {
-  groupIndexRef.value = 0;
-}, { immediate: true });
+watch(
+  tableKey,
+  () => {
+    groupIndexRef.value = 0;
+  },
+  { immediate: true }
+);
 </script>
 
 <template>

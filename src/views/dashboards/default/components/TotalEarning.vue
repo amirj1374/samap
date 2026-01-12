@@ -17,8 +17,7 @@ const items = shallowRef([
         <div class="ml-auto z-1">
           <v-menu :close-on-content-click="false">
             <template v-slot:activator="{ props }">
-              <v-btn icon rounded="sm" color="secondary" variant="flat" size="small" v-bind="props">
-              </v-btn>
+              <v-btn icon rounded="sm" color="secondary" variant="flat" size="small" v-bind="props"> </v-btn>
             </template>
             <v-sheet rounded="md" width="150" class="elevation-10">
               <v-list density="compact">
@@ -33,9 +32,7 @@ const items = shallowRef([
           </v-menu>
         </div>
       </div>
-      <h2 class="text-h1 font-weight-medium">
-         54,546,444 <a href="#"></a>
-      </h2>
+      <h2 class="text-h1 font-weight-medium">54,546,444 <a href="#"></a></h2>
       <span class="text-subtitle-1 text-medium-emphasis text-white">رسوب کل </span>
     </v-card-text>
   </v-card>

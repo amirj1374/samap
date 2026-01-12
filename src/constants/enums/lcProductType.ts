@@ -17,5 +17,5 @@ export const LcProductOption = [
   { title: 'اعتبار اسنادی وارداتی عادی', value: LcProductTypeEnum.NORMAL_LC },
   { title: 'مشتریان بانکی', value: LcProductTypeEnum.CUSTOMER_LC },
   { title: 'اعتبار اسنادی صادراتی عادی', value: LcProductTypeEnum.NORMAL_EXPORT },
-  { title: 'اعتبار اسنادی صادراتی داخلی', value: LcProductTypeEnum.INTERNAL_INSIDE },
+  { title: 'اعتبار اسنادی صادراتی داخلی', value: LcProductTypeEnum.INTERNAL_INSIDE }
 ];

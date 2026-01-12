@@ -10,7 +10,7 @@ import AuthLogin from '../authForms/AuthLogin.vue';
         <div class="pa-7 pa-sm-12">
           <v-row justify="center">
             <div class="colorized-bg-effect-wrapper">
-              <img src="/src/assets/images/vectors/colorized-bg.svg" class="colorized-bg-effect" alt="bg effect" draggable="false">
+              <img src="/src/assets/images/vectors/colorized-bg.svg" class="colorized-bg-effect" alt="bg effect" draggable="false" />
             </div>
             <v-col cols="12" lg="10" xl="6" md="7">
               <v-card elevation="0" class="loginBox">

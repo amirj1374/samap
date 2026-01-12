@@ -37,7 +37,7 @@ export const useAuthStore = defineStore({
     logout() {
       this.user = null;
       localStorage.removeItem('user');
-      window.location.href = "back/logout"
+      window.location.href = 'back/logout';
     }
   }
 });

@@ -18,16 +18,14 @@ const props = defineProps<{
   item: any;
   onSuccess?: () => void;
 }>();
-
-
 </script>
 
 <template>
-    <v-row>
-      <v-col cols="12" md="12">
-        <ApprovalRequestViewer :loan-request-id="props.item.loanRequestId" />
-      </v-col>
-    </v-row>
+  <v-row>
+    <v-col cols="12" md="12">
+      <ApprovalRequestViewer :loan-request-id="props.item.loanRequestId" />
+    </v-col>
+  </v-row>
   <v-snackbar v-if="error" v-model="showError" color="error" timeout="2500">
     {{ error }}
   </v-snackbar>

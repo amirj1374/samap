@@ -35,9 +35,7 @@ const isVerificationFormValid = computed(() => {
   return currentStepComponent?.isFormValid ?? true;
 });
 
-onMounted(async () => {
-
-});
+onMounted(async () => {});
 // Steps array for AppStepper
 const steps = [
   {

@@ -15,7 +15,7 @@ const props = withDefaults(defineProps<Props>(), {
 const isDialogActive = ref(false);
 const error = ref<string | null>(null);
 const showError = ref(false);
-const approvalStore = useApprovalStore()
+const approvalStore = useApprovalStore();
 
 // Watch for error changes
 watch(error, (newError) => {
@@ -41,13 +41,25 @@ const tableActions = computed(() => {
 //   isDialogActive.value = false;
 // });
 const header = ref([
-  { title: 'نوع ارز', key: 'currencyCode', sortable: true, editable: false},
-  { title: 'نوع تسهیلات', key: 'loanContractTypeTitle', sortable: true, editable: false},
+  { title: 'نوع ارز', key: 'currencyCode', sortable: true, editable: false },
+  { title: 'نوع تسهیلات', key: 'loanContractTypeTitle', sortable: true, editable: false },
   { title: 'مبلغ تصویبی حد سالانه', key: 'annualLimitApprovalAmount', sortable: true, editable: true, type: 'money' },
   { title: 'مبلغ تصویبی سقف', key: 'maximumLimitApprovalAmount', sortable: true, editable: true, type: 'money' },
   { title: 'مبلغ تصویبی موردی', key: 'caseLimitApprovalAmount', sortable: true, editable: true, type: 'money' },
-  { title: ' اصل - مانده استفاده شدهی جاری حد سالانه', key: 'annualLimitCurrentPrincipalRemain', sortable: true, editable: true, type: 'money' },
-  { title: 'سود - مانده استفاده شدهی جاری حد سالانه', key: 'annualLimitCurrentInterestRemain', sortable: true, editable: true, type: 'money' },
+  {
+    title: ' اصل - مانده استفاده شدهی جاری حد سالانه',
+    key: 'annualLimitCurrentPrincipalRemain',
+    sortable: true,
+    editable: true,
+    type: 'money'
+  },
+  {
+    title: 'سود - مانده استفاده شدهی جاری حد سالانه',
+    key: 'annualLimitCurrentInterestRemain',
+    sortable: true,
+    editable: true,
+    type: 'money'
+  },
   { title: 'اصل - مانده استفاده شدهی جاری سقف', key: 'maximumLimitCurrentPrincipalRemain', sortable: true, editable: true, type: 'money' },
   { title: 'سود - مانده استفاده شدهی جاری سقف', key: 'maximumLimitCurrentInterestRemain', sortable: true, editable: true, type: 'money' },
   { title: '- اصل - مانده استفاده شدهی جاری موردی', key: 'caseLimitCurrentPrincipalRemain', sortable: true, editable: true, type: 'money' },
@@ -58,14 +70,12 @@ const header = ref([
   { title: 'مبالغ سفته', key: 'promissoryNoteAmount', sortable: true, editable: true, type: 'money' },
   { title: 'مبلغ سپرده', key: 'depositAmount', sortable: true, editable: true, type: 'money' },
   { title: 'مبلغ غیر منقول', key: 'estateAmount', sortable: true, editable: true, type: 'money' },
-  { title: 'مبلغ سایر', key: 'otherCollateralAmount', sortable: true, editable: true, type: 'money' },
+  { title: 'مبلغ سایر', key: 'otherCollateralAmount', sortable: true, editable: true, type: 'money' }
 ]);
 </script>
 
 <template>
-  <v-btn size="large" @click="isDialogActive = true">
-    سوابق تسهیلات غیر ریالی
-  </v-btn>
+  <v-btn size="large" @click="isDialogActive = true"> سوابق تسهیلات غیر ریالی </v-btn>
   <v-dialog max-width="full" min-height="full" v-model="isDialogActive">
     <v-card title="سوابق تسهیلات غیر ریالی">
       <v-card-text>

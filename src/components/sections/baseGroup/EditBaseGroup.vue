@@ -15,7 +15,7 @@ const props = defineProps<{
   item: any;
   onSuccess?: () => void;
 }>();
-console.log(props.item.children)
+console.log(props.item.children);
 
 const id = ref(props.item?.id ?? '');
 const name = ref('');
@@ -55,10 +55,10 @@ const isChildDisabled = (child: any) => {
 const handleChildrenSelectionChange = (newSelection: any[]) => {
   // Get currently selected disabled children that should remain selected
   const currentDisabledSelected = selectedChildren.value.filter((child: any) => isChildDisabled(child));
-  
+
   // Start with the new selection
   const finalSelection = [...newSelection];
-  
+
   // Ensure all previously selected disabled children remain in the selection
   currentDisabledSelected.forEach((disabledChild: any) => {
     const exists = finalSelection.some((c: any) => c.id === disabledChild.id || c.code === disabledChild.code);
@@ -66,7 +66,7 @@ const handleChildrenSelectionChange = (newSelection: any[]) => {
       finalSelection.push(disabledChild);
     }
   });
-  
+
   selectedChildren.value = finalSelection;
 };
 
@@ -104,20 +104,20 @@ const submitForm = async () => {
     // Prepare update payload
     const updatePayload = {
       id: id.value,
-      name: name.value.trim(),
+      name: name.value.trim()
     };
 
     // Call update API using the public-category resource
     const response = await apiService(axiosInstance, 'public-category').update(updatePayload);
-    
+
     if (response.status === 200) {
       snackbarMessage.value = 'گروه با موفقیت بروزرسانی شد';
       snackbarColor.value = 'success';
       snackbar.value = true;
-      
+
       // Call success callback if provided
       props.onSuccess?.();
-      
+
       // Close the dialog
       emit('close');
     } else {
@@ -146,13 +146,7 @@ onMounted(() => {
   <form @submit.prevent="submitForm">
     <v-row>
       <v-col cols="12" md="6">
-        <v-text-field
-          v-model="props.item.groupId"
-          label="نوع گروه"
-          variant="outlined"
-          readonly
-          density="comfortable"
-        />
+        <v-text-field v-model="props.item.groupId" label="نوع گروه" variant="outlined" readonly density="comfortable" />
       </v-col>
       <v-col cols="12" md="6">
         <v-text-field
@@ -189,7 +183,7 @@ onMounted(() => {
                 size="16"
                 color="red"
                 class="mr-2"
-                style="cursor: pointer;"
+                style="cursor: pointer"
                 @click.stop="handleChipClose(item.raw as any)"
               />
             </v-chip>
@@ -199,27 +193,18 @@ onMounted(() => {
     </v-row>
     <v-row>
       <v-col cols="12" md="12" class="d-flex justify-center gap-3">
-        <v-btn 
-          type="submit" 
-          color="primary" 
-          :loading="loading"
-        >
+        <v-btn type="submit" color="primary" :loading="loading">
           <IconDeviceFloppy size="16" class="ml-1" />
           بروزرسانی گروه
         </v-btn>
-        <v-btn 
-          color="grey" 
-          variant="outlined"
-          @click="emit('close')"
-          :disabled="loading"
-        >
+        <v-btn color="grey" variant="outlined" @click="emit('close')" :disabled="loading">
           <IconX size="16" class="ml-1" />
           انصراف
         </v-btn>
       </v-col>
     </v-row>
   </form>
-  
+
   <!-- Success/Error Messages -->
   <v-snackbar v-model="snackbar" :color="snackbarColor" timeout="3000" location="top">
     {{ snackbarMessage }}

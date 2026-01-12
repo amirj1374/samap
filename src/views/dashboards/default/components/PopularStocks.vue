@@ -8,9 +8,12 @@ const currentTheme = ref(vuetify.theme.themes.value[customizerStore.value.getAct
 // import icons
 import { IconChevronUp, IconChevronDown } from '@tabler/icons-vue';
 // Watch for theme changes and update currentTheme dynamically
-watch(() => customizerStore.value.getActTheme, (newTheme) => {
-  currentTheme.value = vuetify.theme.themes.value[newTheme];
-});
+watch(
+  () => customizerStore.value.getActTheme,
+  (newTheme) => {
+    currentTheme.value = vuetify.theme.themes.value[newTheme];
+  }
+);
 // chart 1
 const chartOptions1 = computed(() => {
   return {

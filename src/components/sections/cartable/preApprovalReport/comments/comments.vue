@@ -4,7 +4,7 @@
     <p>Loan Request ID: {{ props.loanRequestId }}</p>
     <p>Cartable ID: {{ props.cartableId }}</p>
     <p>Current Step: {{ props.currentStep }} / {{ props.totalSteps }}</p>
-    
+
     <!-- Add your component content here -->
     <div class="content">
       <p>محتوای ساير شرايط و ملاحظات</p>
@@ -13,7 +13,6 @@
 </template>
 
 <script lang="ts" setup>
-
 // Define props for the component
 const props = defineProps({
   loanRequestId: {
@@ -41,12 +40,12 @@ const submitData = async () => {
   try {
     // Add your validation and submission logic here
     console.log('Submitting comments data for loan request:', props.loanRequestId);
-    
+
     // Example: Validate data before proceeding
     // if (!someRequiredData) {
     //   throw new Error('اطلاعات الزامی وارد نشده است');
     // }
-    
+
     return Promise.resolve();
   } catch (error) {
     return Promise.reject(error);

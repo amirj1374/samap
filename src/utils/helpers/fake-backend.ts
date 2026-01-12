@@ -17,16 +17,23 @@ interface User {
 // }
 
 function fakeBackend() {
-  const users: User[] = [
-    { id: 1, username: 'info@codedthemes.com', password: 'admin123', firstName: 'Codedthemes', lastName: '.com' }
-  ];
+  const users: User[] = [{ id: 1, username: 'info@codedthemes.com', password: 'admin123', firstName: 'Codedthemes', lastName: '.com' }];
 
   const customers = [
     {
-      id: 1, firstName: 'امیر', lastName: 'جلیلی', nationalCode: '0018523897', personType: 'حقیقی',
-      personRelationType: 'ویژه', customerType: 'کاسپین', address: 'تهران, ایران', postalCode: '1111111111',
-      name: '021-12345678', branchName: 'تختی', branchCode: '1054'
-    },
+      id: 1,
+      firstName: 'امیر',
+      lastName: 'جلیلی',
+      nationalCode: '0018523897',
+      personType: 'حقیقی',
+      personRelationType: 'ویژه',
+      customerType: 'کاسپین',
+      address: 'تهران, ایران',
+      postalCode: '1111111111',
+      name: '021-12345678',
+      branchName: 'تختی',
+      branchCode: '1054'
+    }
   ];
 
   const realFetch = window.fetch;
@@ -48,8 +55,7 @@ function fakeBackend() {
         const { nationalCode, personType } = body();
         const results = customers.filter(
           (customer) =>
-            (!nationalCode || customer.nationalCode.includes(nationalCode)) &&
-            (!personType || customer.personType === personType)
+            (!nationalCode || customer.nationalCode.includes(nationalCode)) && (!personType || customer.personType === personType)
         );
         return ok(results);
       }
@@ -58,11 +64,9 @@ function fakeBackend() {
         resolve(new Response(JSON.stringify(body), { status: 200, headers: { 'Content-Type': 'application/json' } }));
       }
 
-
       function body() {
         return opts.body && JSON.parse(opts.body);
       }
     });
   } as typeof window.fetch;
 }
-

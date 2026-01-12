@@ -304,13 +304,7 @@
             >
               {{ 'ذخیره' }}
             </v-btn>
-            <v-btn
-              v-if="props.period"
-              color="primary"
-              @click="savePeriodGuarantee"
-              :loading="loading"
-              :disabled="!expiryDateValid"
-            >
+            <v-btn v-if="props.period" color="primary" @click="savePeriodGuarantee" :loading="loading" :disabled="!expiryDateValid">
               {{ 'ذخیره' }}
             </v-btn>
             <v-btn v-if="!props.readonly" color="error" variant="text" @click="closeDialog"> انصراف</v-btn>
@@ -321,12 +315,18 @@
     </v-dialog>
 
     <!-- CollateralInputDialog component -->
-    <CollateralInputDialog 
-      v-model="showCollateralInputDialog" 
-      :collateral-options="baseStore.collateral" 
+    <CollateralInputDialog
+      v-model="showCollateralInputDialog"
+      :collateral-options="baseStore.collateral"
       :existing-collaterals="selectedCollaterals.map((item) => item.collateral)"
       @save="onCollateralDialogSave"
-      @error="(msg) => { error = msg; snackbarColor = 'error'; showError = true; }"
+      @error="
+        (msg) => {
+          error = msg;
+          snackbarColor = 'error';
+          showError = true;
+        }
+      "
     />
 
     <!-- Confirmation Dialog -->
@@ -402,7 +402,7 @@ const collateralTableItems = computed(() =>
     equivalentValue: (item.amount * item.percent) / 100
   }))
 );
-const percentRule = (v: string) => ( Number(v) <= 100) || 'درصد باید بین 1 تا 100 باشد';
+const percentRule = (v: string) => Number(v) <= 100 || 'درصد باید بین 1 تا 100 باشد';
 
 const props = defineProps<{
   loading?: boolean;
@@ -569,7 +569,7 @@ function resetForm() {
 
 // Dynamic suffix based on currency code
 const dynamicSuffix = computed(() => {
-  return formData.currency === 'IRR' ? ' میلیون ریال' : '';
+  return formData.currency === 'IRR' ? 'ریال' : '';
 });
 
 function editItem(item: GuaranteeRequest) {
@@ -649,9 +649,9 @@ async function savePeriodGuarantee() {
       error.value = 'مدت اعتبار مصوبه با موفقیت ذخیره شد';
       snackbarColor.value = 'success';
       showError.value = true;
-      
+
       // Find the updated guarantee and emit edit event
-      const updatedGuarantee = guarantee.value.find(g => g.id === editingId.value);
+      const updatedGuarantee = guarantee.value.find((g) => g.id === editingId.value);
       if (updatedGuarantee) {
         const guaranteeData: GuaranteeRequest = {
           ...updatedGuarantee,
@@ -659,7 +659,7 @@ async function savePeriodGuarantee() {
         } as GuaranteeRequest;
         emit('edit', guaranteeData);
       }
-      
+
       closeDialog();
     } else {
       error.value = 'خطا در ذخیره مدت اعتبار مصوبه';
