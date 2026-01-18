@@ -271,7 +271,7 @@
               <v-col cols="12" md="4">
                 <v-text-field
                   v-model="formData.sitDuration"
-                  label="دوره اقساط"
+                  label="تعداد اقساط"
                   variant="outlined"
                   density="comfortable"
                   hide-details="auto"
@@ -282,7 +282,7 @@
               <v-col cols="12" md="4">
                 <v-text-field
                   v-model="formData.frequency"
-                  label="فاصله"
+                  label=" فاصله اقساط"
                   variant="outlined"
                   density="comfortable"
                   hide-details="auto"
@@ -293,7 +293,7 @@
               <v-col cols="12" md="4">
                 <v-text-field
                   v-model="formData.durationMonth"
-                  label="مدت بازپرداخت"
+                  label="دوره تنفس"
                   variant="outlined"
                   density="comfortable"
                   hide-details="auto"
