@@ -5,6 +5,7 @@ import { ApprovalTypeNameOptions, LoanRequestStatusOptions } from '@/types/enums
 import { BaseBreadcrumb, CustomDataTable } from '@amirjalili1374/ui-kit';
 import { computed, ref } from 'vue';
 import { useRoute } from 'vue-router';
+import { DateConverter } from '@/utils/date-convertor';
 
 // Get params from route
 const route = useRoute();
@@ -153,7 +154,12 @@ const header = ref([
     title: 'تاریخ ایجاد',
     key: 'createdAt',
     sortable: true,
-    isDate: true,
+    formatter: (value: any, item: any) => {
+      return `${new Date(value).toLocaleTimeString('fa-IR', {
+        hour: '2-digit',
+        minute: '2-digit'
+      })} -- ${DateConverter.toShamsi(value)}`;
+    },
     width: 300
   },
   {
