@@ -1,3 +1,5 @@
+import type { CreditContractType } from '@/types/enums/global';
+
 export interface CustomerDto {
   createdAt?: string;
   updatedAt?: string;
@@ -363,7 +365,7 @@ export interface LcRequest {
   collaterals: Collaterals[];
   intermediatePayment: string;
   advancePayment: string;
-  creditContractType: string;
+  creditContractType: CreditContractType[];
   expiryDays: string;
   other: string;
 }

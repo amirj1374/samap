@@ -498,6 +498,10 @@ const onCollateralDialogSave = (data: { collateral: CollateralDto | null; amount
     const percentValue = parseFloat(data.percent);
     if (isNaN(percentValue) || percentValue < 0 || percentValue > 100) throw new Error('درصد ارزش گذاری باید بین 0 تا 100 باشد');
     const newCollateralEntry = { collateral: data.collateral, amount: amountValue, percent: percentValue };
+    selectedCollaterals.value.map((item: { collateral: CollateralDto; amount: number; percent: number }) => {
+      if (newCollateralEntry.collateral.collateralTypeCode == item.collateral.collateralTypeCode)
+        throw new Error('نمیتوانید وثیقه تکراری ثبت کنید');
+    });
     selectedCollaterals.value = [...selectedCollaterals.value, newCollateralEntry];
     showCollateralInputDialog.value = false;
   } catch (err) {

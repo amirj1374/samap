@@ -18,6 +18,7 @@ import AppStepper from '@/components/common/AppStepper.vue';
 import { BaseBreadcrumb } from '@amirjalili1374/ui-kit';
 import { computed, defineAsyncComponent, onMounted, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
+import { api } from '@/services/api';
 
 const { id } = useRoute().params;
 const router = useRouter();
@@ -35,7 +36,19 @@ const isVerificationFormValid = computed(() => {
   return currentStepComponent?.isFormValid ?? true;
 });
 
-onMounted(async () => {});
+onMounted(async () => {
+  console.log(id)
+  if (id) {
+    try {
+      const res = await api.approval.checkVerifyAuthority(id as string);
+      if (res.status === 200) {
+        console.log('API Response:', res.data); // Debug log
+      }
+    } catch (err) {
+      console.error('Error fetching approval data:', err);
+    }
+  }
+});
 // Steps array for AppStepper
 const steps = [
   {

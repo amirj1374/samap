@@ -38,7 +38,9 @@
         {{ (item as any).contractType?.longTitle || '-' }}
       </template>
       <template #item.CreditContractType="{ item }">
-        {{ CreditContractTypeOptions.find((opt) => opt.value === (item as any).creditContractType)?.title || '-' }}
+        <div v-for="(selection, index) in item.creditContractType" :key="`creditContractType-${item.id}-${index}`">
+          {{ CreditContractTypeOptions.find((opt) => opt.value === (selection as any))?.title || '-' }}
+        </div>
       </template>
       <template #item.amount="{ item }">
         {{ formatNumberWithCommas(item.amount) }}
@@ -103,6 +105,7 @@
                   item-value="value"
                   variant="outlined"
                   density="comfortable"
+                  multiple
                   :items="CreditContractTypeOptions || []"
                   :rules="[required]"
                   :disabled="props.readonly"
@@ -364,10 +367,10 @@ const contractTypes = ref<ContractType[]>([]);
 const facilityList = ref<FacilityDto[]>([]);
 const collateralTableItems = computed(() =>
   selectedCollaterals.value.map((item) => ({
-    ...item,
-    equivalentValue: (item.amount * item.percent) / 100
+    ...item
   }))
 );
+console.log(collateralTableItems);
 
 const props = defineProps<{
   loading?: boolean;
@@ -393,7 +396,7 @@ const formData = reactive({
   collateral: true,
   intermediatePayment: '',
   advancePayment: '',
-  creditContractType: '',
+  creditContractType: [],
   expiryDays: '',
   other: ''
 });
@@ -430,6 +433,10 @@ const onCollateralDialogSave = (data: { collateral: CollateralDto | null; amount
     const percentValue = parseFloat(data.percent);
     if (isNaN(percentValue) || percentValue < 0 || percentValue > 100) throw new Error('درصد ارزش گذاری باید بین 0 تا 100 باشد');
     const newCollateralEntry = { collateral: data.collateral, amount: amountValue, percent: percentValue };
+    selectedCollaterals.value.map((item: { collateral: CollateralDto; amount: number; percent: number }) => {
+      if (newCollateralEntry.collateral.collateralTypeCode == item.collateral.collateralTypeCode)
+        throw new Error('نمیتوانید وثیقه تکراری ثبت کنید');
+    });
     selectedCollaterals.value = [...selectedCollaterals.value, newCollateralEntry];
     showCollateralInputDialog.value = false;
   } catch (err) {

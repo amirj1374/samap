@@ -150,6 +150,10 @@ export default (axiosInstance: AxiosInstance) => ({
     return axiosInstance.get(`api/v1/general/more-detail?loanRequestId=${loanRequestId}`);
   },
 
+  checkVerifyAuthority(id: string) {
+    return axiosInstance.get(`api/v1/cartable/${id}/check-verify-authority`);
+  },
+
   addCreditApprovalDescription(payload: addCreditApprovalDescriptionPayload) {
     return axiosInstance.post(`api/v1/credit-suggestions /add-Credit-Approval-Description`, payload);
   },
