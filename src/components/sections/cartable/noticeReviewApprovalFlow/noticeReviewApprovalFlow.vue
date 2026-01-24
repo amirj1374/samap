@@ -1,13 +1,12 @@
 <template>
   <BaseBreadcrumb :title="page.title" :breadcrumbs="breadcrumbs"></BaseBreadcrumb>
   <AppStepper v-model="stepper" :steps="steps" :step-props="stepProps" contentMinHeight="60vh" ref="stepperRef" />
-
+  <v-alert variant="tonal" type="error" v-if="!accessApprove">با توجه به حدود اختیار شعبه شما ، امکان ادامه فرآیند برای شما موجود نیست</v-alert>
   <div class="actions">
-    <v-btn v-if="stepper < totalSteps" color="secondary" @click="nextStep" :loading="submitting"> مرحله بعد </v-btn>
+    <v-btn v-if="stepper < totalSteps" color="secondary" @click="nextStep" :loading="submitting" :disabled="!accessApprove"> مرحله بعد </v-btn>
     <v-btn v-else color="secondary" @click="handleSubmit" :loading="submitting" :disabled="!isVerificationFormValid">ثبت تایید</v-btn>
     <v-btn @click="prevStep" :disabled="stepper === 1"> مرحله قبلی </v-btn>
   </div>
-
   <v-snackbar v-model="showError" color="error" timeout="2500">
     {{ error }}
   </v-snackbar>
@@ -28,6 +27,7 @@ const submitting = ref(false);
 const error = ref<string | null>(null);
 const showError = ref(false);
 const loanRequestId = ref<string>('');
+const accessApprove = ref<boolean>(false);
 
 // Check if verification form is valid (only relevant on last step)
 const isVerificationFormValid = computed(() => {
@@ -37,11 +37,11 @@ const isVerificationFormValid = computed(() => {
 });
 
 onMounted(async () => {
-  console.log(id)
   if (id) {
     try {
       const res = await api.approval.checkVerifyAuthority(id as string);
       if (res.status === 200) {
+        accessApprove.value = res.data
         console.log('API Response:', res.data); // Debug log
       }
     } catch (err) {
