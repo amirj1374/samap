@@ -432,7 +432,8 @@ const formData = reactive({
   facility: null as FacilityDto | null,
   considerPreviousDebt: false,
   expiryDays: '',
-  other: ''
+  other: '',
+  expiryDate: ''
 });
 
 const contractTypeModel = computed({

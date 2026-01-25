@@ -73,6 +73,8 @@ export interface GreenLicense {
   expiryDays: string;
   other: string;
   collaterals: Collaterals[];
+  expiryDate: string;
+  expiryDay:string
 }
 
 export interface Collaterals {

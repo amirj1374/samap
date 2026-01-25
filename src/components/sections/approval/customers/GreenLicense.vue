@@ -236,7 +236,11 @@ const formData = reactive({
   day: '',
   durationDay: '',
   amount: 0,
-  collateral: true
+  collateral: true,
+  expiryDays: '',
+  other: '',
+  expiryDate: '',
+  expiryDay: ''
 });
 
 const headers = [

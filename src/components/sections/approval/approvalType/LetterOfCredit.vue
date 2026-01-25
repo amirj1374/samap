@@ -398,7 +398,9 @@ const formData = reactive({
   advancePayment: '',
   creditContractType: [],
   expiryDays: '',
-  other: ''
+  other: '',
+  expireDate: '',
+  expiryDate: ''
 });
 
 const headers = computed(() => {
