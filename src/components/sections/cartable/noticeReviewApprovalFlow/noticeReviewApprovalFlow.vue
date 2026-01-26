@@ -1,9 +1,9 @@
 <template>
   <BaseBreadcrumb :title="page.title" :breadcrumbs="breadcrumbs"></BaseBreadcrumb>
   <AppStepper v-model="stepper" :steps="steps" :step-props="stepProps" contentMinHeight="60vh" ref="stepperRef" />
-  <v-alert variant="tonal" type="error" v-if="!accessApprove">با توجه به حدود اختیار شعبه شما ، امکان ادامه فرآیند برای شما موجود نیست</v-alert>
+  <v-alert variant="tonal" type="error" v-if="accessApprove">با توجه حدود اختیارات شعبه شما ، ادامه فرآیند ممکن نیست</v-alert>
   <div class="actions">
-    <v-btn v-if="stepper < totalSteps" color="secondary" @click="nextStep" :loading="submitting" :disabled="!accessApprove"> مرحله بعد </v-btn>
+    <v-btn v-if="stepper < totalSteps" color="secondary" @click="nextStep" :loading="submitting" :disabled="accessApprove"> مرحله بعد </v-btn>
     <v-btn v-else color="secondary" @click="handleSubmit" :loading="submitting" :disabled="!isVerificationFormValid">ثبت تایید</v-btn>
     <v-btn @click="prevStep" :disabled="stepper === 1"> مرحله قبلی </v-btn>
   </div>
