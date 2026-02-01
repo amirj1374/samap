@@ -270,7 +270,7 @@
             <v-row>
               <v-col cols="12" md="4">
                 <v-text-field
-                  v-model="formData.sitDuration"
+                  v-model="formData.durationMonth"
                   label="تعداد اقساط"
                   variant="outlined"
                   density="comfortable"
@@ -292,7 +292,7 @@
               </v-col>
               <v-col cols="12" md="4">
                 <v-text-field
-                  v-model="formData.durationMonth"
+                  v-model="formData.sitDuration"
                   label="دوره تنفس"
                   variant="outlined"
                   density="comfortable"
