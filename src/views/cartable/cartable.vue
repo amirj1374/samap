@@ -178,7 +178,7 @@ const customActions = computed(() => [
         item: props.item,
         onSuccess: handleReferenceSuccess
       }),
-    condition: (item: any) => item.mainAssignee === true && item.commiteInquiries !== null
+    condition: (item: any) => item.commiteInquiries !== null
   },
   {
     title: 'گزارش کارشناسی',

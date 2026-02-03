@@ -298,7 +298,6 @@
                   density="comfortable"
                   hide-details="auto"
                   type="number"
-                  :rules="[required]"
                 />
               </v-col>
             </v-row>

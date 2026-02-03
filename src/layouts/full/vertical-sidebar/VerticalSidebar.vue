@@ -54,6 +54,7 @@ function hasActiveChild(children: menu[]): boolean {
     :sidebar-drawer="customizer.Sidebar_drawer"
     :mini-sidebar="customizer.mini_sidebar"
     @update:sidebarDrawer="customizer.SET_SIDEBAR_DRAWER"
+    :version="'asdasd'"
   />
 </template>
 <style>
