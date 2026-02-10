@@ -276,6 +276,7 @@
                   density="comfortable"
                   hide-details="auto"
                   type="number"
+                  :disabled="props.readonly"
                   :rules="[required]"
                 />
               </v-col>
@@ -287,6 +288,7 @@
                   density="comfortable"
                   hide-details="auto"
                   type="number"
+                  :disabled="props.readonly"
                   :rules="[required]"
                 />
               </v-col>
@@ -298,11 +300,12 @@
                   density="comfortable"
                   hide-details="auto"
                   type="number"
+                  :disabled="props.readonly"
                 />
               </v-col>
             </v-row>
             <v-row>
-              <v-col cols="12" md="4" v-if="props.period">
+              <v-col cols="12" md="4" v-if="props.period" class="my-3">
                 <v-text-field
                   v-model="formData.expiryDays"
                   label=" مدت اعتبار مصوبه"
@@ -315,7 +318,14 @@
                 />
               </v-col>
               <v-col cols="12" md="12">
-                <v-textarea label="توضیحات" v-model="formData.other" variant="outlined" density="comfortable" hide-details="auto" />
+                <v-textarea
+                  label="توضیحات"
+                  v-model="formData.other"
+                  variant="outlined"
+                  density="comfortable"
+                  hide-details="auto"
+                  :disabled="props.readonly"
+                />
               </v-col>
             </v-row>
 
@@ -374,7 +384,7 @@
             >
               {{ 'ذخیره' }}
             </v-btn>
-            <v-btn v-if="props.period" color="primary" @click="savePeriodFacility" :loading="loading" :disabled="!expiryDateValid">
+            <v-btn v-if="props.period" color="primary" @click="savePeriodFacility" :loading="loading">
               {{ 'ذخیره' }}
             </v-btn>
             <v-btn v-if="!props.readonly" color="error" variant="text" @click="closeDialog"> انصراف</v-btn>

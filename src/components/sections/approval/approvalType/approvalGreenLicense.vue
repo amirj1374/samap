@@ -104,7 +104,14 @@
                 />
               </v-col>
               <v-col cols="12" md="12">
-                <v-textarea label="توضیحات" v-model="formData.other" variant="outlined" density="comfortable" hide-details="auto" />
+                <v-textarea
+                  label="توضیحات"
+                  v-model="formData.other"
+                  variant="outlined"
+                  density="comfortable"
+                  hide-details="auto"
+                  :disabled="props.readonly"
+                />
               </v-col>
             </v-row>
             <v-row>
@@ -163,7 +170,7 @@
             >
               {{ 'ذخیره' }}
             </v-btn>
-            <v-btn v-if="props.period" color="primary" @click="savePeriodGreenLicense" :loading="loading" :disabled="!expiryDateValid">
+            <v-btn v-if="props.period" color="primary" @click="savePeriodGreenLicense" :loading="loading">
               {{ 'ذخیره' }}
             </v-btn>
 
