@@ -127,7 +127,7 @@ const header = ref([
     width: 200
   },
   {
-    title: 'کد CIF',
+    title: 'شماره مشتری',
     key: 'cif',
     sortable: true,
     width: 150

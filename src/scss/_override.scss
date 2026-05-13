@@ -72,3 +72,12 @@ html {
   color: rgb(var(--v-theme-primary));
   border-radius: 10px 10px 0 0;
 }
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-color);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-color);
+}

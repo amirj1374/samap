@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { RouterView } from 'vue-router';
-import { computed } from 'vue';
+import { computed, onMounted } from 'vue';
 import VerticalSidebarVue from './vertical-sidebar/VerticalSidebar.vue';
 import VerticalHeaderVue from './vertical-header/VerticalHeader.vue';
 import Customizer from './customizer/CustomizerPanel.vue';
@@ -13,6 +13,10 @@ const customizer = useCustomizerStore();
 const showSidebar = computed(() => {
   const orientation = customizer.menuOrientation || 'vertical';
   return orientation === 'vertical';
+});
+onMounted(() => {
+  document.documentElement.style.setProperty('--scrollbar-color', 'black');
+  console.log(  document.documentElement.style.setProperty('--scrollbar-color', 'black'));
 });
 </script>
 
