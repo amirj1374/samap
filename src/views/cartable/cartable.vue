@@ -158,7 +158,8 @@ const customActions = computed(() => [
   {
     title: '✍️امضا',
     component: (props: any) => h(Sign, { ...props, onSuccess: handleReferenceSuccess }),
-    condition: (item: any) => item.hasSignPermission === true
+    condition: (item: any) => item.hasSignPermission === true,
+
   },
   {
     title: '📑 لیست مدارک',

@@ -25,6 +25,7 @@
         <v-text-field v-model="filterModel.customerName" label="نام مشتری" variant="outlined" />
       </v-col>
     </v-row>
+    approval-section
     <!-- Filter Actions -->
     <v-row class="mt-4">
       <v-col cols="12" class="d-flex justify-center gap-2">

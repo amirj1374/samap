@@ -2,7 +2,7 @@
   <div class="approval-section">
     <div class="section-header">
       <h4 class="section-title">تسهیلات</h4>
-      <v-btn v-if="!props.readonly" color="secondary" @click="openDialog" :disabled="customizerStore.loading || facilities.length >= 4">
+      <v-btn v-if="!props.readonly" color="secondary" @click="openDialog" :disabled="customizerStore.loading || facilities.length >= 1">
         افزودن تسهیلات
       </v-btn>
     </div>

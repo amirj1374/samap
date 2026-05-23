@@ -2,7 +2,7 @@
   <div class="approval-section">
     <div class="section-header">
       <h4 class="section-title">تضامین جواز سبز</h4>
-      <v-btn v-if="!props.readonly" color="secondary" @click="openDialog" :disabled="loading || greenLicense.length >= 4">
+      <v-btn v-if="!props.readonly" color="secondary" @click="openDialog" :disabled="loading || greenLicense.length >= 1">
         افزودن تضامین جواز سبز</v-btn
       >
     </div>
