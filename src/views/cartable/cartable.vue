@@ -319,7 +319,7 @@ const getDynamicRoutes = (item: any) => {
       ref="tableRef"
       :apiResource="`back/api/v1/cartable`"
       :headers="header"
-      :height="550"
+      :height="500"
       :filter-component="FilterCartable"
       :auto-fetch="true"
       :show-pagination="true"

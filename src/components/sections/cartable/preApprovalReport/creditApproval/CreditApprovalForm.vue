@@ -196,6 +196,7 @@
             format="YYYY-MM-DD"
             displayFormat="jYYYY/jMM/jDD"
             placeholder="تاریخ بازدید را انتخاب کنید"
+            output-format="iso"
             emitWithTimezone
           />
         </v-col>

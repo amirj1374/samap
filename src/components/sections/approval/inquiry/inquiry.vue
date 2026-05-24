@@ -344,6 +344,7 @@ defineExpose({ submitData });
   display: flex;
   flex-direction: column;
   gap: 15px;
+  color: rgb(var(--v-theme-darkText));
 }
 
 .inquiry-card-wrapper {
