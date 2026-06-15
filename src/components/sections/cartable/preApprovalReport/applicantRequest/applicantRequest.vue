@@ -13,8 +13,8 @@
             variant="outlined"
             density="comfortable"
             mode="single"
-            format="YYYY-MM-DD"
             displayFormat="jYYYY/jMM/jDD"
+            output-format="date-only"
           />
         </v-col>
         <v-col cols="12" md="6">

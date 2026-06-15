@@ -1,36 +1,106 @@
 <script setup lang="ts">
 import { CustomAutocomplete } from '@amirjalili1374/ui-kit';
 import { api } from '@/services/api';
-import type { ContractType, FacilityDto } from '@/types/approval/approvalType';
-import { computed, ref, watch } from 'vue';
+import type { ContractType, FacilityDto, FacilitySelection } from '@/types/approval/approvalType';
+import { computed, reactive, ref, watch } from 'vue';
 
 interface FacilitySelectionPayload {
   contractType: ContractType;
-  facility: FacilityDto;
+  facility: FacilityDto | null;
 }
 
-const props = defineProps<{
-  modelValue: boolean;
-  contractTypes: ContractType[];
-  existingSelections?: FacilitySelectionPayload[];
-}>();
+/* ---------------------------------- Props --------------------------------- */
+
+const props = withDefaults(
+  defineProps<{
+    modelValue: boolean;
+    contractTypes: ContractType[];
+    existingSelections?: FacilitySelection[];
+    requireFacility?: boolean;
+  }>(),
+  {
+    requireFacility: true
+  }
+);
+
+/* ---------------------------------- Emits --------------------------------- */
 
 const emit = defineEmits<{
-  (e: 'update:modelValue', value: boolean): void;
-  (e: 'save', payload: FacilitySelectionPayload): void;
+  'update:modelValue': [value: boolean];
+  save: [payload: FacilitySelection];
 }>();
 
-const selectedContractType = ref<ContractType | null>(null);
+/* ---------------------------------- State ---------------------------------- */
+
+const form = reactive<{
+  contractType: ContractType | null;
+  facility: FacilityDto | null;
+}>({
+  contractType: null,
+  facility: null
+});
+
 const facilityOptions = ref<FacilityDto[]>([]);
-const selectedFacility = ref<FacilityDto | null>(null);
 const loadingFacilities = ref(false);
 const errorMessage = ref('');
 
+/* -------------------------------- Computed -------------------------------- */
+
 const dialogTitle = computed(() => 'افزودن محصول');
 
+const isFacilityRequired = computed(() => props.requireFacility);
+
+/* -------------------------------- Validation ------------------------------- */
+
+const rules = {
+  contractType: [(v: ContractType | null) => !!v || 'لطفا نوع عقد را انتخاب کنید.'],
+  facility: [(v: FacilityDto | null) => !isFacilityRequired.value || !!v || 'لطفا نوع محصول را انتخاب کنید.']
+};
+
+const validateForm = (): boolean => {
+  errorMessage.value = '';
+
+  const contractValid = rules.contractType.every((r) => r(form.contractType) === true);
+  if (!contractValid) {
+    errorMessage.value = rules.contractType[0](form.contractType) as string;
+    return false;
+  }
+
+  const facilityValid = rules.facility.every((r) => r(form.facility) === true);
+  if (!facilityValid) {
+    errorMessage.value = rules.facility[0](form.facility) as string;
+    return false;
+  }
+
+  return true;
+};
+
+/* -------------------------------- Duplicate -------------------------------- */
+
+const isDuplicate = (): boolean => {
+  if (!form.contractType) return false;
+
+  return !!props.existingSelections?.some((item) => {
+    const sameContract =
+      item.contractType?.coreId === form.contractType?.coreId;
+
+    if (!isFacilityRequired.value) {
+      return sameContract;
+    }
+
+    return (
+      sameContract &&
+      item.facility?.facilityCode === form.facility?.facilityCode
+    );
+  });
+};
+
+
+/* -------------------------------- Actions ---------------------------------- */
+
 const resetForm = () => {
-  selectedContractType.value = null;
-  selectedFacility.value = null;
+  form.contractType = null;
+  form.facility = null;
   facilityOptions.value = [];
   errorMessage.value = '';
 };
@@ -41,61 +111,47 @@ const closeDialog = () => {
 };
 
 const handleContractTypeChange = async (contractType: ContractType | null) => {
-  selectedFacility.value = null;
+  form.facility = null;
   facilityOptions.value = [];
 
-  if (!contractType) {
-    return;
-  }
+  if (!contractType) return;
 
   loadingFacilities.value = true;
+
   try {
     const response = await api.approval.getFacilities(contractType.coreId, 'ContractCode');
+
     facilityOptions.value = response.data.facilityDtoList || [];
   } catch (error) {
     errorMessage.value = 'خطا در دریافت لیست محصولات مرتبط با عقد انتخاب شده.';
-    console.error('FacilityProductDialog - getFacilities error:', error);
+    console.error('getFacilities error:', error);
   } finally {
     loadingFacilities.value = false;
   }
 };
 
 const handleSave = () => {
-  errorMessage.value = '';
+  if (!validateForm()) return;
 
-  if (!selectedContractType.value) {
-    errorMessage.value = 'لطفا نوع عقد را انتخاب کنید.';
-    return;
-  }
-
-  if (!selectedFacility.value) {
-    errorMessage.value = 'لطفا نوع محصول را انتخاب کنید.';
-    return;
-  }
-
-  const duplicate = props.existingSelections?.some(
-    (item) =>
-      item.contractType.coreId === selectedContractType.value?.coreId && item.facility.facilityCode === selectedFacility.value?.facilityCode
-  );
-
-  if (duplicate) {
-    errorMessage.value = 'این ترکیب عقد و محصول قبلاً اضافه شده است.';
+  if (isDuplicate()) {
+    errorMessage.value = 'این ترکیب قبلاً اضافه شده است.';
     return;
   }
 
   emit('save', {
-    contractType: selectedContractType.value,
-    facility: selectedFacility.value
-  });
+  contractType: form.contractType,
+  facility: form.facility
+});
+
   closeDialog();
 };
+
+/* -------------------------------- Watchers -------------------------------- */
 
 watch(
   () => props.modelValue,
   (value) => {
-    if (value) {
-      resetForm();
-    }
+    if (value) resetForm();
   }
 );
 </script>
@@ -110,45 +166,41 @@ watch(
       <v-card-text>
         <v-container>
           <v-row>
-            <v-col cols="12" md="12">
+            <v-col cols="12">
               <CustomAutocomplete
-                v-model="selectedContractType"
+                v-model="form.contractType"
                 :items="contractTypes"
-                :fields="{
-                  title: 'longTitle',
-                  value: 'coreId'
-                }"
+                :fields="{ title: 'longTitle', value: 'coreId' }"
                 display-style="detailed"
                 label="نوع عقد"
                 placeholder="جستجو در انواع عقد..."
                 density="comfortable"
                 return-object
                 clearable
-                hide-details="auto"
+                :rules="rules.contractType"
                 @update:model-value="handleContractTypeChange"
               />
             </v-col>
 
-            <v-col cols="12" md="12">
+            <v-col cols="12">
               <v-autocomplete
-                v-model="selectedFacility"
+                v-model="form.facility"
                 :items="facilityOptions"
                 :loading="loadingFacilities"
                 item-title="facilityName"
                 item-value="facilityCode"
-                label="نوع محصول"
-                placeholder="ابتدا نوع عقد را انتخاب کنید"
+                :label="isFacilityRequired ? 'نوع محصول' : 'نوع محصول (اختیاری)'"
                 variant="outlined"
                 density="comfortable"
-                hide-details="auto"
-                clearable
                 return-object
-                :disabled="loadingFacilities || !selectedContractType"
+                clearable
+                :rules="rules.facility"
+                :disabled="loadingFacilities || !form.contractType"
               />
             </v-col>
           </v-row>
 
-          <v-row v-if="errorMessage" dense>
+          <v-row v-if="errorMessage">
             <v-col cols="12">
               <v-alert type="error" density="compact" class="mt-3">
                 {{ errorMessage }}
@@ -159,8 +211,8 @@ watch(
       </v-card-text>
 
       <v-card-actions>
-        <v-spacer></v-spacer>
-        <div style="display: flex; justify-content: space-evenly; width: 100%">
+        <v-spacer />
+        <div class="d-flex justify-space-evenly w-100">
           <v-btn color="primary" variant="outlined" @click="handleSave"> ذخیره </v-btn>
           <v-btn color="error" variant="tonal" @click="closeDialog"> انصراف </v-btn>
         </div>

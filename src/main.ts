@@ -17,6 +17,7 @@ import { vPermission } from '@/directives/v-permission';
 
 // Styles
 import '@/scss/style.scss';
+import '@/assets/styles/fonts.scss'
 
 // Services and utilities
 import envConfig from '@/config/envConfig';

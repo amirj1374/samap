@@ -49,7 +49,8 @@ const headers = [
     title: 'تاریخ افتتاح',
     key: 'openingDate',
     sortable: true,
-    width: 250
+    width: 250,
+    isDate: true
   },
 
   {
@@ -62,13 +63,15 @@ const headers = [
     title: 'میانگین موجودی شش ماه گذشته',
     key: 'finalBalance',
     sortable: true,
-    width: 500
+    width: 500,
+    type: 'money'
   },
   {
     title: 'مبلغ گردش بدهکار',
     key: 'creditTurnoverHalf',
     sortable: true,
-    width: 400
+    width: 400,
+    type: 'money'
   },
   {
     title: 'تعداد گردش بدهکار',
@@ -86,13 +89,15 @@ const headers = [
     title: 'مبلغ گردش بستانکار',
     key: 'debitTurnoverHalf',
     sortable: true,
-    width: 250
+    width: 250,
+    type: 'money'
   },
   {
     title: 'مانده موجودی',
     key: 'finalBalance',
     sortable: true,
-    width: 250
+    width: 250,
+    type: 'money'
   }
 ];
 

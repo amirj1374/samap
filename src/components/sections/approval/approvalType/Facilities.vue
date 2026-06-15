@@ -118,7 +118,7 @@
                 <v-btn
                   color="primary"
                   variant="tonal"
-                  :disabled="props.readonly || (!requiresFacilitySelection && contractTypeAndFacilityList.length >= 1)"
+                  :disabled="props.readonly || (formData.approvalType !== 'ANNUAL_LIMIT' && contractTypeAndFacilityList.length >= 1)"
                   class="mb-4"
                   @click="showFacilityProductDialog = true"
                 >
@@ -398,6 +398,7 @@
       v-model="showFacilityProductDialog"
       :contract-types="contractTypes"
       :existing-selections="contractTypeAndFacilityList"
+      :require-facility="formData.approvalType !== 'ANNUAL_LIMIT'"
       @save="onFacilityProductDialogSave"
     />
 
@@ -502,14 +503,16 @@ const emit = defineEmits<{
 }>();
 const collateralRequired = computed(() => selectedCollaterals.value.length > 0);
 const expiryDateValid = computed(() => formData.expiryDays && String(formData.expiryDays).trim() !== '');
+
 const facilitySelectionTableItems = computed(() =>
   contractTypeAndFacilityList.value
-    .filter((item) => item.contractType && item.facility)
-    .map((item) => ({
-      contractTypeTitle: item.contractType?.longTitle || '-',
-      facilityTitle: item.facility?.facilityName || '-'
+    .filter((i) => i.contractType)
+    .map((i) => ({
+      contractTypeTitle: i.contractType?.longTitle || '-',
+      facilityTitle: i.facility?.facilityName || '---'
     }))
 );
+
 const formData = reactive({
   approvalType: '',
   currency: '',
@@ -533,8 +536,13 @@ const formData = reactive({
 });
 
 const requiresFacilitySelection = computed(() => formData.approvalType === 'ANNUAL_LIMIT');
-const facilitySelectionValid = computed(() => !requiresFacilitySelection.value || contractTypeAndFacilityList.value.length > 0);
+const facilitySelectionValid = computed(() => {
+  if (formData.approvalType === 'ANNUAL_LIMIT') {
+    return contractTypeAndFacilityList.value.length > 0;
+  }
 
+  return contractTypeAndFacilityList.value.some((i) => i.contractType && i.facility);
+});
 const headers = computed(() => {
   const baseHeaders = [
     { title: 'نوع مصوبه', key: 'approvalType', width: '200px' },
@@ -720,6 +728,7 @@ function editItem(item: FacilitiesRequest) {
   isInitializingForm.value = true;
   isEditing.value = true;
   editingId.value = item.id;
+
   formData.approvalType = item.approvalType || '';
   formData.currency = item.currency;
   formData.amount = item.amount;
@@ -733,20 +742,20 @@ function editItem(item: FacilitiesRequest) {
   formData.sitDuration = item.sitDuration || '';
   formData.durationMonth = item.durationMonth || '';
   formData.other = item.other || '';
+
   selectedCollaterals.value = item.collaterals ? item.collaterals : [];
+
   const existingSelections =
     Array.isArray(item.contractTypeAndFacilityList) && item.contractTypeAndFacilityList.length > 0
       ? item.contractTypeAndFacilityList
-      : item.contractType && item.facility
-        ? [{ contractType: item.contractType, facility: item.facility }]
+      : item.contractType
+        ? [{ contractType: item.contractType, facility: item.facility || null }]
         : [];
 
-  contractTypeAndFacilityList.value = existingSelections
-    .filter((selection) => selection.contractType && selection.facility)
-    .map((selection) => ({
-      contractType: selection.contractType,
-      facility: selection.facility
-    }));
+  contractTypeAndFacilityList.value = existingSelections.map((selection) => ({
+    contractType: selection.contractType || null,
+    facility: selection.facility || null
+  }));
 
   const primarySelection = contractTypeAndFacilityList.value[0];
 
@@ -756,13 +765,16 @@ function editItem(item: FacilitiesRequest) {
   } else {
     formData.contractType = primarySelection?.contractType || item.contractType || null;
     formData.facility = primarySelection?.facility || item.facility || null;
+
     if (contractTypeAndFacilityList.value.length > 1) {
       contractTypeAndFacilityList.value = [contractTypeAndFacilityList.value[0]];
     }
   }
+
   formData.preferentialRate = item.preferentialRate;
   formData.advancePayment = item.advancePayment;
   formData.considerPreviousDebt = item.considerPreviousDebt;
+
   dialog.value = true;
   isInitializingForm.value = false;
 }

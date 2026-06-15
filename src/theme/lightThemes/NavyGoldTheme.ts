@@ -4,49 +4,79 @@ const NavyGoldTheme: ThemeTypes = {
   name: 'NavyGoldTheme',
   dark: false,
   variables: {
-    'border-color': '#FFD43B',
+    'border-color': '#d1a407', // Gold Border
     'carousel-control-size': 10
   },
   colors: {
-    primary: '#FFD43B',
-    secondary: '#001F54',
-    info: '#4FC3F7',
+    primary: '#001F54', // Navy
+    secondary: '#d1a407', // Gold
+    info: '#0288D1',
     success: '#2E7D32',
     accent: '#001F54',
     warning: '#FFB300',
-    error: '#E53935',
-    lightprimary: '#FFF7D1',
-    lightsecondary: '#E6EDF8',
+    error: '#D32F2F',
+
+    lightprimary: '#F0F4FA', // Very light navy tint
+    lightsecondary: '#FFFBF0', // Very light gold tint
     lightsuccess: '#E8F5E9',
-    lighterror: '#FCE8E6',
-    lightwarning: '#FFF4DA',
-    darkText: '#0A0F1F',
-    lightText: '#4B5563',
-    darkprimary: '#C79F00',
-    darksecondary: '#000C2A',
-    borderLight: '#D0D7E3',
-    inputBorder: '#A5AEC1',
-    containerBg: '#F5F7FB',
+    lighterror: '#FFEBEE',
+    lightwarning: '#FFF8E1',
+
+    darkText: '#000814', // Deep navy black
+    lightText: '#475569', // Slate gray
+    darkprimary: '#001438', // Deeper Navy
+    darksecondary: '#A67C00', // Deeper Gold
+
+    borderLight: '#CBD5E1', // Slate 300
+    inputBorder: '#94A3B8', // Slate 400
+    containerBg: '#F8FAFC', // Clean slate background
     surface: '#FFFFFF',
     'on-surface-variant': '#FFFFFF',
+
     facebook: '#4267b2',
     twitter: '#1da1f2',
     linkedin: '#0e76a8',
-    gray100: '#F8FAFC',
-    primary200: '#FFE38C',
-    secondary200: '#93A4C4',
-    white: '#FFFFFF',
-    primary300: '#FFDD70',
-    primary400: '#FFD347',
-    primary500: '#E7B600',
-    primary600: '#C79F00',
-    primary700: '#B38600',
-    primary800: '#8A6A00',
-    primary900: '#664F00',
+    gray100: '#F1F5F9',
 
-    secondary400: '#2A4B87',
-    secondary600: '#17356B',
-    secondary800: '#0C214B'
+    primary200: '#D1D9E6', // Muted Navy 100
+    secondary200: '#FFE38C', // Gold 100
+    white: '#FFFFFF',
+
+    // اصلاح شد: Primary Shades باید سرمه‌ای باشند
+    primary300: '#667999',
+    primary400: '#334C77',
+    primary500: '#001F54', // Base Navy
+    primary600: '#001C4B',
+    primary700: '#001843',
+    primary800: '#001438',
+    primary900: '#000C2A',
+
+    // اصلاح شد: Secondary Shades باید طلایی باشند
+    secondary400: '#E7B600',
+    secondary600: '#d1a407', // Base Gold
+    secondary800: '#B38600',
+
+    // Chart Palette: ترکیب لوکس سرمه‌ای و طلایی با مکمل‌های باکلاس
+    chartColor1: '#001F54', // Navy
+    chartColor2: '#d1a407', // Gold
+    chartColor3: '#1E3A8A', // Royal Blue
+    chartColor4: '#B8860B', // Goldenrod
+    chartColor5: '#0F172A', // Slate 900
+    chartColor6: '#EAB308', // Yellow Gold
+    chartColor7: '#334155', // Slate 700
+    chartColor8: '#991B1B', // Deep Red
+    chartColor9: '#0369A1', // Sky Deep
+    chartColor10: '#78350F', // Bronze
+    chartColor11: '#475569', // Slate 600
+    chartColor12: '#166534', // Forest Green
+    chartColor13: '#BE123C', // Rose
+    chartColor14: '#4338CA', // Indigo
+    chartColor15: '#C2410C', // Burnt Orange
+    chartColor16: '#155E75', // Cyan Deep
+    chartColor17: '#581C87', // Deep Purple
+    chartColor18: '#525252', // Neutral
+    chartColor19: '#3F6212', // Olive
+    chartColor20: '#000000' // Black
   }
 };
 

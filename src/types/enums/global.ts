@@ -279,3 +279,28 @@ export const ApprovalTypeNameOptions = [
   { title: 'اعتبار اسنادی', value: ApprovalTypeNameEnum.LETTER_OF_CREDIT },
   { title: 'جواز سبز', value: ApprovalTypeNameEnum.GREEN_LICENSE }
 ];
+
+// approval type name enum
+export const LoanRequestTypeEnum = {
+  ContractCode: 'ContractCode',
+  GuaranteeType: 'GuaranteeType',
+  LetterOfCredit: 'LetterOfCredit',
+  greenLicense: 'greenLicense',
+  ContractCodeCustomer: 'ContractCodeCustomer',
+  GuaranteeTypeCustomer: 'GuaranteeTypeCustomer',
+  LetterOfCreditCustomer: 'LetterOfCreditCustomer',
+  greenLicenseCustomer: 'greenLicenseCustomer'
+} as const;
+
+export type LoanRequestType = (typeof LoanRequestTypeEnum)[keyof typeof LoanRequestTypeEnum];
+
+export const LoanRequestTypeOptions = [
+  { title: 'انواع تسهیلات', value: LoanRequestTypeEnum.ContractCode },
+  { title: 'انواع ضمانت نامه', value: LoanRequestTypeEnum.GuaranteeType },
+  { title: 'اعتبار اسنادی', value: LoanRequestTypeEnum.LetterOfCredit },
+  { title: 'جواز سبز', value: LoanRequestTypeEnum.greenLicense },
+  { title: 'انواع تسهیلات درخواست مشتری', value: LoanRequestTypeEnum.ContractCodeCustomer },
+  { title: 'انواع ضمانت نامه درخواست مشتری', value: LoanRequestTypeEnum.GuaranteeTypeCustomer },
+  { title: 'اعتبار اسنادی درخواست مشتری ', value: LoanRequestTypeEnum.LetterOfCreditCustomer },
+  { title: 'جواز سبز درخواست مشتری', value: LoanRequestTypeEnum.greenLicenseCustomer }
+];

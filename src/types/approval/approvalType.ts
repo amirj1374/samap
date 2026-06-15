@@ -326,13 +326,19 @@ export interface FacilitiesRequest {
   sitDuration: string;
   frequency: string;
   durationMonth: string;
-  other?: string
+  other?: string;
 }
 
 export interface FacilitySelection {
-  contractType: ContractType;
-  facility: FacilityDto;
+  facility: FacilityDto | null
+  contractType: ContractType | null
 }
+
+interface FacilitySelectionPayload {
+  contractType: ContractType;
+  facility: FacilityDto | null;
+}
+
 
 export interface GuaranteeRequest {
   id: number;
@@ -470,7 +476,7 @@ export interface BranchDto {
 
 export interface RecentlyApprovalDTO {
   recentApprovalsDesc: string;
-  remainDebtParsian: string;
+  remainDebtParsian: number | null;
   creditEstimation: string;
 }
 
