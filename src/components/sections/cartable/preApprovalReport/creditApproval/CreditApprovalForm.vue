@@ -172,6 +172,42 @@
             output-format="date-only"
           />
         </v-col>
+        <v-col cols="12" md="3">
+          <MoneyInput v-model="form.netSales" :rules="[nonNegative]" label="فروش خالص" variant="outlined" density="comfortable" />
+        </v-col>
+        <v-col cols="12" md="3">
+          <MoneyInput
+            v-model="form.tradeAndOtherPayables"
+            :rules="[nonNegative]"
+            label="پرداختی های تجاری و سایر پرداختی ها"
+            variant="outlined"
+            density="comfortable"
+          />
+        </v-col>
+        <v-col cols="12" md="3">
+          <MoneyInput
+            v-model="form.receivedFinancialFacilities"
+            :rules="[nonNegative]"
+            label="تسهیلات مالی دریافتی"
+            variant="outlined"
+            density="comfortable"
+          />
+        </v-col>
+        <v-col cols="12" md="3">
+          <v-text-field
+            v-model="form.financialSummaryYear"
+            :rules="[nonNegative]"
+            label="سال خلاصه وضعیت مالی"
+            variant="outlined"
+            density="comfortable"
+          />
+        </v-col>
+        <v-col cols="12" md="3">
+          <v-text-field v-model.number="form.activityLicenses" label="مجوزهای فعالیت" variant="outlined" density="comfortable" />
+        </v-col>
+        <v-col cols="12" md="3">
+          <v-text-field v-model.number="form.ownership" label="مالکیت" variant="outlined" density="comfortable" />
+        </v-col>
       </v-row>
     </v-form>
   </div>
@@ -182,7 +218,6 @@ import { ref, onMounted } from 'vue';
 import { api } from '@/services/api';
 import type { CreditApprovalFinancialSummaryDTO } from '@/types/preApproval/preApprovalTypes';
 import { ShamsiDatePicker, MoneyInput } from '@amirjalili1374/ui-kit';
-
 const props = defineProps<{
   cartableId: string;
 }>();
@@ -215,6 +250,14 @@ const form = ref({
   guaranteeOutstanding: null as number | null,
   creditOutstanding: null as number | null,
   debtOutstanding: null as number | null,
+
+  netSales: null as number | null,
+  tradeAndOtherPayables: null as number | null,
+  receivedFinancialFacilities: null as number | null,
+  financialSummaryYear: null as number | null,
+
+  activityLicenses: '',
+  ownership: '',
 
   lastVisit: ''
 });
@@ -270,7 +313,14 @@ onMounted(async () => {
           creditOutstanding: d.creditOutstanding ?? null,
           debtOutstanding: d.debtOutstanding ?? null,
 
-          lastVisit: d.lastVisit ?? null
+          lastVisit: d.lastVisit ?? null,
+
+          netSales: d.netSales ?? null,
+          tradeAndOtherPayables: d.tradeAndOtherPayables ?? null,
+          receivedFinancialFacilities: d.receivedFinancialFacilities ?? null,
+          financialSummaryYear: d.financialSummaryYear ?? null,
+          activityLicenses: d.activityLicenses ?? '',
+          ownership: d.ownership ?? ''
         };
       }
     }
@@ -310,6 +360,12 @@ const submitData = async () => {
     debtRatio: form.value.debtRatio,
 
     hasReturnedChecks: form.value.hasReturnedChecks,
+    netSales: form.value.netSales,
+    tradeAndOtherPayables: form.value.tradeAndOtherPayables,
+    receivedFinancialFacilities: form.value.receivedFinancialFacilities,
+    financialSummaryYear: form.value.financialSummaryYear,
+    activityLicenses: form.value.activityLicenses,
+    ownership: form.value.ownership,
 
     lastVisit: form.value.lastVisit,
 

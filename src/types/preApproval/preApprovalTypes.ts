@@ -34,8 +34,14 @@ export interface CreditApprovalFinancialSummaryDTO {
   debtOutstanding: number | null;
 
   lastVisit: string | null;
-}
 
+  netSales: number | null;
+  tradeAndOtherPayables: number | null;
+  receivedFinancialFacilities: number | null;
+  financialSummaryYear: number | null;
+  activityLicenses: string | '';
+  ownership: string | '';
+}
 
 export interface ApplicantRequestDTO {
   letterNo: string;
