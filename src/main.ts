@@ -114,7 +114,10 @@ async function handleInitializerAuth(): Promise<void> {
   if (authMode === 'dev') {
     logger.log('🔧 Dev mode: ensuring loading state is cleared');
     customizer.SET_LOADING(false);
-    // Small delay to ensure state update is processed
+    // TODO: The duplicate deferred SET_LOADING(false) below is a workaround for a
+    // loading-state timing issue in dev mode. Do not remove without first identifying
+    // the underlying race (likely a reactivity/order-of-init problem); removing it
+    // blindly may leave the app stuck on the loading screen in dev.
     setTimeout(() => customizer.SET_LOADING(false), 100);
   }
 }
@@ -135,11 +138,12 @@ async function handleDemoAuth(): Promise<void> {
 
     // Set a demo user if store is empty
     if (!authStore.user) {
-      authStore.user = {
+      const demoUser: { id: string; name: string; username: string } = {
         id: 'demo-user',
         name: 'Demo User',
         username: 'demo'
-      } as unknown;
+      };
+      authStore.user = demoUser;
       logger.log('✅ Demo user set in auth store');
     }
 

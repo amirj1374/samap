@@ -10,10 +10,14 @@ export const useAuthStore = defineStore({
   id: 'auth',
   state: () => ({
     // initialize state from local storage to enable user to stay logged in
-    /* eslint-disable-next-line @typescript-eslint/ban-ts-comment */
-    // @ts-ignore
-    user: JSON.parse(localStorage.getItem('user')),
-    returnUrl: null
+    user: (() => {
+      try {
+        return JSON.parse(localStorage.getItem('user') ?? 'null');
+      } catch {
+        return null;
+      }
+    })(),
+    returnUrl: null as string | null
   }),
   actions: {
     async login(username: string, password: string) {

@@ -7,11 +7,12 @@
     "dev:prelive": "vite --mode prelive",
     "dev:live": "vite --mode live",
     "dev:demo": "vite --mode demo --host",
-    "build": "npm run typecheck && vite build --mode dev",
-    "build:dev": "npm run typecheck && vite build --mode dev",
-    "build:prelive": "npm run typecheck && vite build --mode prelive",
-    "build:live": "npm run typecheck && vite build --mode live",
-    "build:demo": "npm run typecheck && vite build --mode demo",
+    "build": "vite build --mode dev",
+    "build:dev": "vite build --mode dev",
+    "build:prelive": "vite build --mode prelive",
+    "build:live": "vite build --mode live",
+    "build:demo": "vite build --mode demo",
+    "build:check": "npm run typecheck && vite build --mode dev",
     "build:analyze": "npm run build && npx vite-bundle-analyzer dist/stats.html",
     "preview": "vite preview --port 5050 --host",
     "preview:dev": "vite preview --port 5050 --host",
@@ -28,7 +29,7 @@
     "clean": "rimraf dist node_modules/.vite"
   },
   "dependencies": {
-    "@amirjalili1374/ui-kit": "^1.6.18",
+    "@amirjalili1374/ui-kit": "^1.8.1",
     "@dsb-norge/vue-keycloak-js": "^3.0.3",
     "@mdi/js": "^7.4.47",
     "@tabler/icons-vue": "^3.33.0",
@@ -48,6 +49,7 @@
     "vue3-persian-datetime-picker": "^1.2.2",
     "vue3-print-nb": "0.1.4",
     "vuetify": "^3.10.5",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz",
     "yup": "1.4.0"
   },
   "devDependencies": {

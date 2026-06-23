@@ -378,7 +378,6 @@ const collateralTableItems = computed(() =>
     ...item
   }))
 );
-console.log(collateralTableItems);
 
 const props = defineProps<{
   loading?: boolean;
