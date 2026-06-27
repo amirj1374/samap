@@ -61,7 +61,7 @@ const headers = [
   },
   {
     title: 'میانگین موجودی شش ماه گذشته',
-    key: 'finalBalance',
+    key: 'avgBalanceHalf',
     sortable: true,
     width: 500,
     type: 'money'
