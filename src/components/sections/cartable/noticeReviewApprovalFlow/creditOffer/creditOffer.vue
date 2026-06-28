@@ -9,7 +9,7 @@
             placeholder="متن پیشنهاد اعتباری را وارد کنید..."
             variant="outlined"
             :rows="8"
-            :maxlength="2000"
+            :maxlength="4000"
             counter
             :rules="[required]"
             auto-grow

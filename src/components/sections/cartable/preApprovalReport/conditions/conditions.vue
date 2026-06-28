@@ -11,7 +11,7 @@
             :start-number="1"
             :auto-numbering="true"
             :rows="8"
-            :maxlength="2000"
+            :maxlength="4000"
           />
         </v-col>
       </v-row>
