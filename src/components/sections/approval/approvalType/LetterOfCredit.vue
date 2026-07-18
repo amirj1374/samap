@@ -6,7 +6,7 @@
         v-if="!props.readonly"
         color="secondary"
         @click="openDialog"
-        :disabled="loading || approvalStore.loanRequestStatus === 'CORRECT_FROM_REGION' || lc.length >= 1"
+        :disabled="loading || approvalStore.loanRequestStatus === 'CORRECT_FROM_REGION' || lc.length >= 4"
       >
         افزودن اعتبار اسنادی</v-btn
       >

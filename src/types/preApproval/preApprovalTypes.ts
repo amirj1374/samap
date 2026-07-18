@@ -41,6 +41,8 @@ export interface CreditApprovalFinancialSummaryDTO {
   financialSummaryYear: number | null;
   activityLicenses: string | '';
   ownership: string | '';
+
+  startCreditActivityDate: string | null;
 }
 
 export interface ApplicantRequestDTO {

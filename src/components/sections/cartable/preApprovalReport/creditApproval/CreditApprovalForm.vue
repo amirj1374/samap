@@ -208,6 +208,19 @@
         <v-col cols="12" md="3">
           <v-text-field v-model.number="form.ownership" label="مالکیت" variant="outlined" density="comfortable" />
         </v-col>
+        <v-col cols="12" md="3" v-if="customerType === CustomerTypeEnum.Corporate">
+          <ShamsiDatePicker
+            v-model="form.startCreditActivityDate"
+            label="تاریخ شروع فعالیت اعتباری"
+            variant="outlined"
+            density="comfortable"
+            mode="single"
+            format="YYYY-MM-DD"
+            displayFormat="jYYYY/jMM/jDD"
+            placeholder="تاریخ شروع فعالیت اعتباری را انتخاب کنید"
+            output-format="date-only"
+          />
+        </v-col>
       </v-row>
     </v-form>
   </div>
@@ -217,6 +230,7 @@
 import { ref, onMounted } from 'vue';
 import { api } from '@/services/api';
 import type { CreditApprovalFinancialSummaryDTO } from '@/types/preApproval/preApprovalTypes';
+import { CustomerTypeEnum, type CustomerType } from '@/types/enums/global';
 import { ShamsiDatePicker, MoneyInput } from '@amirjalili1374/ui-kit';
 const props = defineProps<{
   cartableId: string;
@@ -224,6 +238,7 @@ const props = defineProps<{
 
 const formRef = ref();
 const isValid = ref(false);
+const customerType = ref<CustomerType | null>(null);
 
 const form = ref({
   employmentCount: null as number | null,
@@ -259,7 +274,9 @@ const form = ref({
   activityLicenses: '',
   ownership: '',
 
-  lastVisit: ''
+  lastVisit: '',
+
+  startCreditActivityDate: null as string | null
 });
 
 const nonNegative = (v: unknown) => {
@@ -284,6 +301,8 @@ onMounted(async () => {
     const res = await api.cartable.getCreditApproval(props.cartableId);
 
     if (res?.status === 200 && res.data) {
+      customerType.value = res.data.customerType ?? null;
+
       const d = res.data.creditApprovalFinancialSummaryDTO;
 
       if (d) {
@@ -320,7 +339,9 @@ onMounted(async () => {
           receivedFinancialFacilities: d.receivedFinancialFacilities ?? null,
           financialSummaryYear: d.financialSummaryYear ?? null,
           activityLicenses: d.activityLicenses ?? '',
-          ownership: d.ownership ?? ''
+          ownership: d.ownership ?? '',
+
+          startCreditActivityDate: d.startCreditActivityDate ?? null
         };
       }
     }
@@ -368,6 +389,8 @@ const submitData = async () => {
     ownership: form.value.ownership,
 
     lastVisit: form.value.lastVisit,
+
+    startCreditActivityDate: form.value.startCreditActivityDate,
 
     createdAt: null,
     updatedAt: null,

@@ -3,7 +3,7 @@
     <CustomDataTable
       ref="dataTableRef"
       :headers="headers"
-      api-resource="back/api/v1/deposit-info"
+      api-resource="back/api/v1/deposit-info/selected"
       :queryParams="{ loanRequestId: props.loanRequestId }"
       :auto-fetch="true"
       :height="380"
@@ -68,26 +68,26 @@ const headers = [
   },
   {
     title: 'مبلغ گردش بدهکار',
-    key: 'creditTurnoverHalf',
+    key: 'debitTurnoverHalf',
     sortable: true,
     width: 400,
     type: 'money'
   },
   {
     title: 'تعداد گردش بدهکار',
-    key: 'countCreditTurnoverHalf',
-    sortable: true,
-    width: 400
-  },
-  {
-    title: 'تعداد گردش بستانکار',
     key: 'countDebitTurnoverHalf',
     sortable: true,
     width: 400
   },
   {
+    title: 'تعداد گردش بستانکار',
+    key: 'countCreditTurnoverHalf',
+    sortable: true,
+    width: 400
+  },
+  {
     title: 'مبلغ گردش بستانکار',
-    key: 'debitTurnoverHalf',
+    key: 'creditTurnoverHalf',
     sortable: true,
     width: 250,
     type: 'money'

@@ -6,7 +6,7 @@
         v-if="!props.readonly"
         color="secondary"
         @click="openDialog"
-        :disabled="loading || guarantee.length >= 1 || approvalStore.loanRequestStatus === 'CORRECT_FROM_REGION'"
+        :disabled="loading || guarantee.length >= 4 || approvalStore.loanRequestStatus === 'CORRECT_FROM_REGION'"
       >
         افزودن ضمانت‌نامه</v-btn
       >

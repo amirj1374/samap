@@ -27,7 +27,7 @@
       </v-card-text>
       <v-card-actions style="display: flex; justify-content: space-evenly">
         <v-btn v-if="!isEditingDisabled" color="success" variant="elevated" text="ثبت" @click="handleSave"></v-btn>
-        <v-btn color="error" variant="elevated" text="بستن" @click="isDialogActive = false"></v-btn>
+<!--        <v-btn color="error" variant="elevated" text="بستن" @click="isDialogActive = false"></v-btn>-->
       </v-card-actions>
     </v-card>
   </v-dialog>
