@@ -4,12 +4,11 @@
       <!-- Financial Metrics -->
       <v-row>
         <v-col cols="12" md="12">
-          <DescriptionInput
+          <v-textarea
             v-model="form.otherConditionsAndObservations"
             label="پیشنهادات و توضیحات"
             placeholder="لطفا توضیحات را وارد کنید..."
-            :start-number="1"
-            :auto-numbering="true"
+            variant="outlined"
             :rows="8"
             :maxlength="4000"
           />

@@ -1,9 +1,9 @@
 <template>
   <div class="approval-section">
-    <v-form ref="formRef" v-model="isValid" lazy-validation>
+    <v-form v-if="customerType" ref="formRef" v-model="isValid" lazy-validation>
       <!-- Financial Metrics -->
       <v-row>
-        <v-col cols="12" md="3">
+        <v-col v-if="customerType === CustomerTypeEnum.Corporate" cols="12" md="3">
           <MoneyInput
             v-model="form.employmentCount"
             :rules="[nonNegative]"
@@ -13,11 +13,11 @@
           />
         </v-col>
 
-        <v-col cols="12" md="3">
+        <v-col v-if="customerType === CustomerTypeEnum.Corporate" cols="12" md="3">
           <MoneyInput v-model="form.exportValue" :rules="[nonNegative]" label="صادرات" variant="outlined" density="comfortable" />
         </v-col>
 
-        <v-col cols="12" md="3">
+        <v-col v-if="customerType === CustomerTypeEnum.Corporate" cols="12" md="3">
           <MoneyInput
             v-model="form.operatingRevenue"
             :rules="[nonNegative]"
@@ -27,7 +27,7 @@
           />
         </v-col>
 
-        <v-col cols="12" md="3">
+        <v-col v-if="customerType === CustomerTypeEnum.Corporate" cols="12" md="3">
           <MoneyInput
             v-model="form.operatingCosts"
             :rules="[nonNegative]"
@@ -36,22 +36,19 @@
             density="comfortable"
           />
         </v-col>
-      </v-row>
-
-      <v-row>
-        <v-col cols="12" md="3">
+        <v-col v-if="customerType === CustomerTypeEnum.Individual" cols="12" md="3">
           <MoneyInput v-model="form.goodsPurchased" :rules="[nonNegative]" label="خرید کالا" variant="outlined" density="comfortable" />
         </v-col>
 
-        <v-col cols="12" md="3">
+        <v-col v-if="customerType === CustomerTypeEnum.Individual" cols="12" md="3">
           <MoneyInput v-model="form.operatingProfit" label="سود عملیاتی" variant="outlined" density="comfortable" />
         </v-col>
 
-        <v-col cols="12" md="3">
+        <v-col v-if="customerType === CustomerTypeEnum.Individual" cols="12" md="3">
           <MoneyInput v-model="form.netProfit" label="سود (زیان) خالص" variant="outlined" density="comfortable" />
         </v-col>
 
-        <v-col cols="12" md="3">
+        <v-col v-if="customerType === CustomerTypeEnum.Corporate" cols="12" md="3">
           <v-text-field
             v-model.number="form.currentRatio"
             type="number"
@@ -62,10 +59,7 @@
             density="comfortable"
           />
         </v-col>
-      </v-row>
-
-      <v-row>
-        <v-col cols="12" md="3">
+        <v-col v-if="customerType === CustomerTypeEnum.Corporate" cols="12" md="3">
           <v-text-field
             v-model.number="form.otherRatio"
             type="number"
@@ -77,7 +71,7 @@
           />
         </v-col>
 
-        <v-col cols="12" md="3">
+        <v-col v-if="customerType === CustomerTypeEnum.Individual" cols="12" md="3">
           <MoneyInput
             v-model="form.tradeReceivables"
             :rules="[nonNegative]"
@@ -87,7 +81,7 @@
           />
         </v-col>
 
-        <v-col cols="12" md="3">
+        <v-col v-if="customerType === CustomerTypeEnum.Individual" cols="12" md="3">
           <MoneyInput
             v-model="form.inventoryValue"
             :rules="[nonNegative]"
@@ -97,13 +91,10 @@
           />
         </v-col>
 
-        <v-col cols="12" md="3">
+        <v-col v-if="customerType === CustomerTypeEnum.Individual" cols="12" md="3">
           <MoneyInput v-model="form.totalAssets" :rules="[nonNegative]" label="جمع کل دارایی‌ها" variant="outlined" density="comfortable" />
         </v-col>
-      </v-row>
-
-      <v-row>
-        <v-col cols="12" md="3">
+        <v-col v-if="customerType === CustomerTypeEnum.Corporate" cols="12" md="3">
           <MoneyInput
             v-model="form.shareholdersEquity"
             :rules="[nonNegative]"
@@ -113,11 +104,11 @@
           />
         </v-col>
 
-        <v-col cols="12" md="3">
+        <v-col v-if="customerType === CustomerTypeEnum.Corporate" cols="12" md="3">
           <MoneyInput v-model="form.retainedEarnings" label="سود (زیان) انباشته" variant="outlined" density="comfortable" />
         </v-col>
 
-        <v-col cols="12" md="3">
+        <v-col v-if="customerType === CustomerTypeEnum.Corporate" cols="12" md="3">
           <v-text-field
             v-model.number="form.debtRatio"
             type="number"
@@ -128,14 +119,11 @@
           />
         </v-col>
 
-        <v-col cols="12" md="3" class="d-flex align-center">
+        <v-col v-if="customerType === CustomerTypeEnum.Corporate" cols="12" md="3" class="d-flex align-center">
           <v-switch v-model="form.hasReturnedChecks" inset color="primary" hide-details class="me-2" />
           <span>چک برگشتی نزد سیستم بانکی</span>
         </v-col>
-      </v-row>
-
-      <v-row>
-        <v-col cols="12" md="3">
+        <v-col v-if="customerType === CustomerTypeEnum.Corporate" cols="12" md="3">
           <MoneyInput
             v-model="form.guaranteeOutstanding"
             :rules="[nonNegative]"
@@ -145,7 +133,7 @@
           />
         </v-col>
 
-        <v-col cols="12" md="3">
+        <v-col v-if="customerType === CustomerTypeEnum.Corporate" cols="12" md="3">
           <MoneyInput
             v-model="form.creditOutstanding"
             :rules="[nonNegative]"
@@ -155,11 +143,11 @@
           />
         </v-col>
 
-        <v-col cols="12" md="3">
+        <v-col v-if="customerType === CustomerTypeEnum.Corporate" cols="12" md="3">
           <MoneyInput v-model="form.debtOutstanding" :rules="[nonNegative]" label="مانده بدهی" variant="outlined" density="comfortable" />
         </v-col>
 
-        <v-col cols="12" md="3">
+        <v-col v-if="customerType === CustomerTypeEnum.Corporate" cols="12" md="3">
           <ShamsiDatePicker
             v-model="form.lastVisit"
             label="بازدید"
@@ -172,10 +160,10 @@
             output-format="date-only"
           />
         </v-col>
-        <v-col cols="12" md="3">
+        <v-col cols="12" md="3" v-if="customerType === CustomerTypeEnum.Individual">
           <MoneyInput v-model="form.netSales" :rules="[nonNegative]" label="فروش خالص" variant="outlined" density="comfortable" />
         </v-col>
-        <v-col cols="12" md="3">
+        <v-col cols="12" md="3" v-if="customerType === CustomerTypeEnum.Individual">
           <MoneyInput
             v-model="form.tradeAndOtherPayables"
             :rules="[nonNegative]"
@@ -184,7 +172,7 @@
             density="comfortable"
           />
         </v-col>
-        <v-col cols="12" md="3">
+        <v-col cols="12" md="3" v-if="customerType === CustomerTypeEnum.Individual">
           <MoneyInput
             v-model="form.receivedFinancialFacilities"
             :rules="[nonNegative]"
@@ -193,7 +181,7 @@
             density="comfortable"
           />
         </v-col>
-        <v-col cols="12" md="3">
+        <v-col v-if="customerType === CustomerTypeEnum.Corporate" cols="12" md="3">
           <v-text-field
             v-model="form.financialSummaryYear"
             :rules="[nonNegative]"
@@ -202,10 +190,10 @@
             density="comfortable"
           />
         </v-col>
-        <v-col cols="12" md="3">
+        <v-col cols="12" md="3" v-if="customerType === CustomerTypeEnum.Individual">
           <v-text-field v-model.number="form.activityLicenses" label="مجوزهای فعالیت" variant="outlined" density="comfortable" />
         </v-col>
-        <v-col cols="12" md="3">
+        <v-col v-if="customerType === CustomerTypeEnum.Individual" cols="12" md="3">
           <v-text-field v-model.number="form.ownership" label="مالکیت" variant="outlined" density="comfortable" />
         </v-col>
         <v-col cols="12" md="3" v-if="customerType === CustomerTypeEnum.Corporate">
@@ -219,6 +207,25 @@
             displayFormat="jYYYY/jMM/jDD"
             placeholder="تاریخ شروع فعالیت اعتباری را انتخاب کنید"
             output-format="date-only"
+          />
+        </v-col>
+        <v-col cols="12" md="3" v-if="customerType === CustomerTypeEnum.Corporate">
+          <v-text-field v-model="form.majorShareholders" label="سهامداران / شرکای عمده" variant="outlined" density="comfortable" />
+        </v-col>
+        <v-col cols="12" md="3" v-if="customerType === CustomerTypeEnum.Corporate">
+          <v-text-field v-model="form.boardMembers" label="اعضای هیئت مدیره و مدیرعامل" variant="outlined" density="comfortable" />
+        </v-col>
+        <v-col cols="12" md="3" v-if="customerType === CustomerTypeEnum.Corporate">
+          <v-text-field
+            v-model.number="form.paidUpCapitalPercentage"
+            type="number"
+            min="0"
+            max="100"
+            step="0.01"
+            :rules="[percentage]"
+            label="درصد پرداخت‌شده سرمایه"
+            variant="outlined"
+            density="comfortable"
           />
         </v-col>
       </v-row>
@@ -276,7 +283,10 @@ const form = ref({
 
   lastVisit: '',
 
-  startCreditActivityDate: null as string | null
+  startCreditActivityDate: null as string | null,
+  majorShareholders: '',
+  boardMembers: '',
+  paidUpCapitalPercentage: null as number | null
 });
 
 const nonNegative = (v: unknown) => {
@@ -295,6 +305,7 @@ const nonNegative = (v: unknown) => {
 };
 
 const ratio = (v: number | null) => v === null || (v >= 0 && v <= 9999) || 'مقدار نامعتبر';
+const percentage = (v: number | null) => v === null || (v >= 0 && v <= 100) || 'درصد باید بین ۰ تا ۱۰۰ باشد';
 
 onMounted(async () => {
   try {
@@ -341,7 +352,10 @@ onMounted(async () => {
           activityLicenses: d.activityLicenses ?? '',
           ownership: d.ownership ?? '',
 
-          startCreditActivityDate: d.startCreditActivityDate ?? null
+          startCreditActivityDate: d.startCreditActivityDate ?? null,
+          majorShareholders: d.majorShareholders ?? '',
+          boardMembers: d.boardMembers ?? '',
+          paidUpCapitalPercentage: d.paidUpCapitalPercentage ?? null
         };
       }
     }
@@ -391,6 +405,9 @@ const submitData = async () => {
     lastVisit: form.value.lastVisit,
 
     startCreditActivityDate: form.value.startCreditActivityDate,
+    majorShareholders: form.value.majorShareholders,
+    boardMembers: form.value.boardMembers,
+    paidUpCapitalPercentage: form.value.paidUpCapitalPercentage,
 
     createdAt: null,
     updatedAt: null,

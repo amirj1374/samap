@@ -43,6 +43,10 @@ export interface CreditApprovalFinancialSummaryDTO {
   ownership: string | '';
 
   startCreditActivityDate: string | null;
+
+  majorShareholders: string;
+  boardMembers: string;
+  paidUpCapitalPercentage: number | null;
 }
 
 export interface ApplicantRequestDTO {

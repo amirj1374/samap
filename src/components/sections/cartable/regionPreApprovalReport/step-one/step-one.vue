@@ -86,7 +86,7 @@ const fetchData = async () => {
 
     if (response.status === 200 && response.data) {
       formData.value = {
-        templateBody: response.data.templateBody || '',
+        templateBody: response.data.description || '',
         conditions: response.data.conditions || ''
       };
     }
