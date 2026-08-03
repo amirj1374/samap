@@ -36,15 +36,15 @@
             density="comfortable"
           />
         </v-col>
-        <v-col v-if="customerType === CustomerTypeEnum.Individual" cols="12" md="3">
+        <v-col cols="12" md="3">
           <MoneyInput v-model="form.goodsPurchased" :rules="[nonNegative]" label="خرید کالا" variant="outlined" density="comfortable" />
         </v-col>
 
-        <v-col v-if="customerType === CustomerTypeEnum.Individual" cols="12" md="3">
+        <v-col cols="12" md="3">
           <MoneyInput v-model="form.operatingProfit" label="سود عملیاتی" variant="outlined" density="comfortable" />
         </v-col>
 
-        <v-col v-if="customerType === CustomerTypeEnum.Individual" cols="12" md="3">
+        <v-col cols="12" md="3">
           <MoneyInput v-model="form.netProfit" label="سود (زیان) خالص" variant="outlined" density="comfortable" />
         </v-col>
 
@@ -71,7 +71,7 @@
           />
         </v-col>
 
-        <v-col v-if="customerType === CustomerTypeEnum.Individual" cols="12" md="3">
+        <v-col cols="12" md="3">
           <MoneyInput
             v-model="form.tradeReceivables"
             :rules="[nonNegative]"
@@ -81,7 +81,7 @@
           />
         </v-col>
 
-        <v-col v-if="customerType === CustomerTypeEnum.Individual" cols="12" md="3">
+        <v-col cols="12" md="3">
           <MoneyInput
             v-model="form.inventoryValue"
             :rules="[nonNegative]"
@@ -181,7 +181,7 @@
             density="comfortable"
           />
         </v-col>
-        <v-col v-if="customerType === CustomerTypeEnum.Corporate" cols="12" md="3">
+        <v-col cols="12" md="3">
           <v-text-field
             v-model="form.financialSummaryYear"
             :rules="[nonNegative]"
