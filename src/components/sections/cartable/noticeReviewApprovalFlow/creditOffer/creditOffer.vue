@@ -24,7 +24,7 @@
             variant="outlined"
             :start-number="1"
             :rows="6"
-            :maxlength="1500"
+            :maxlength="4000"
             counter
             :rules="[required]"
             auto-grow

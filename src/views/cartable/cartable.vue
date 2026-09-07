@@ -153,7 +153,7 @@ const customActions = computed(() => [
   {
     title: '⚙️ عملیات',
     component: (props: any) => h(Reference, { ...props, onSuccess: handleReferenceSuccess }),
-    condition: (item: any) => item.canSubmit === true && item.status === 'IN_PROGRESS'
+    condition: (item: any) => item.canSubmit === true
   },
   {
     title: '✍️امضا',

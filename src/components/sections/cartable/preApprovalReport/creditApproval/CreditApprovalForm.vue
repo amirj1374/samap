@@ -91,7 +91,7 @@
           />
         </v-col>
 
-        <v-col v-if="customerType === CustomerTypeEnum.Individual" cols="12" md="3">
+        <v-col cols="12" md="3">
           <MoneyInput v-model="form.totalAssets" :rules="[nonNegative]" label="جمع کل دارایی‌ها" variant="outlined" density="comfortable" />
         </v-col>
         <v-col v-if="customerType === CustomerTypeEnum.Corporate" cols="12" md="3">
@@ -193,7 +193,7 @@
         <v-col cols="12" md="3" v-if="customerType === CustomerTypeEnum.Individual">
           <v-text-field v-model.number="form.activityLicenses" label="مجوزهای فعالیت" variant="outlined" density="comfortable" />
         </v-col>
-        <v-col v-if="customerType === CustomerTypeEnum.Individual" cols="12" md="3">
+        <v-col cols="12" md="3">
           <v-text-field v-model.number="form.ownership" label="مالکیت" variant="outlined" density="comfortable" />
         </v-col>
         <v-col cols="12" md="3" v-if="customerType === CustomerTypeEnum.Corporate">
