@@ -38,7 +38,7 @@ const initializeFormData = () => {
     } else {
       selectedLotusRoles.value = [];
     }
-    
+
     // Set description if available
     if (props.item.description) {
       description.value = props.item.description;
@@ -68,44 +68,40 @@ const submitForm = async () => {
 
     // Normalize selection to an array of objects (always array of objects)
     const rawSelection = selectedLotusRoles.value as unknown;
-    const normalizedSelection: any[] = Array.isArray(rawSelection)
-      ? rawSelection
-      : rawSelection != null
-        ? [rawSelection]
-        : [];
+    const normalizedSelection: any[] = Array.isArray(rawSelection) ? rawSelection : rawSelection != null ? [rawSelection] : [];
 
     const lotusRolesPayload: Array<{ id: string | number; [key: string]: any }> = normalizedSelection
       .map((r: any) => (typeof r === 'object' ? r : { id: r }))
       .filter(Boolean);
 
-    // Validate form
-    if (lotusRolesPayload.length === 0) {
-      error.value = 'لطفا حداقل یک نقش لوتوسی انتخاب کنید';
-      snackbarMessage.value = error.value;
-      snackbarColor.value = 'error';
-      snackbar.value = true;
-      return;
-    }
+    // // Validate form
+    // if (lotusRolesPayload.length === 0) {
+    //   error.value = 'لطفا حداقل یک نقش لوتوسی انتخاب کنید';
+    //   snackbarMessage.value = error.value;
+    //   snackbarColor.value = 'error';
+    //   snackbar.value = true;
+    //   return;
+    // }
 
     // Prepare update payload (always array of objects)
     const updatePayload = {
       id: id.value,
       lotusRoles: lotusRolesPayload,
       minUserNumber: minUserNumber.value,
-      maxUserNumber: maxUserNumber.value,
+      maxUserNumber: maxUserNumber.value
     };
 
     // Call update API using the department-role resource
     const response = await apiService(axiosInstance, 'department-role').update(updatePayload);
-    
+
     if (response.status === 200) {
       snackbarMessage.value = 'نقش با موفقیت بروزرسانی شد';
       snackbarColor.value = 'success';
       snackbar.value = true;
-      
+
       // Call success callback if provided
       props.onSuccess?.();
-      
+
       // Close the dialog
       emit('close');
     } else {
@@ -135,22 +131,10 @@ onMounted(async () => {
   <form @submit.prevent="submitForm">
     <v-row>
       <v-col cols="12" md="3">
-        <v-text-field
-          v-model="props.item.departmentLevelName"
-          label="دپارتمان"
-          variant="outlined"
-          readonly
-          density="comfortable"
-        />
+        <v-text-field v-model="props.item.departmentLevelName" label="دپارتمان" variant="outlined" readonly density="comfortable" />
       </v-col>
       <v-col cols="12" md="3">
-        <v-text-field
-          v-model="props.item.samapRole.description"
-          label="نقش سماپی"
-          variant="outlined"
-          readonly
-          density="comfortable"
-        />
+        <v-text-field v-model="props.item.samapRole.description" label="نقش سماپی" variant="outlined" readonly density="comfortable" />
       </v-col>
       <v-col cols="12" md="6">
         <v-autocomplete
@@ -168,6 +152,7 @@ onMounted(async () => {
           clearable
           placeholder="نقش‌های لوتوسی را انتخاب کنید"
           :disabled="props.item.canAssignLotusRole === false"
+          :menu-props="{ attach: 'body', zIndex: 10000 }"
         />
       </v-col>
     </v-row>
@@ -190,34 +175,23 @@ onMounted(async () => {
           type="number"
           density="comfortable"
           :disabled="props.item.canSetMinMaxUser === false"
-
         />
       </v-col>
     </v-row>
     <v-row>
       <v-col cols="12" md="12" class="d-flex justify-center gap-3">
-        <v-btn 
-          type="submit" 
-          color="primary" 
-          :loading="loading"
-          :disabled="!selectedLotusRoles || selectedLotusRoles.length === 0"
-        >
-          <IconDeviceFloppy size="16" class="mr-1" />
+        <v-btn type="submit" color="primary" :loading="loading">
+          <IconDeviceFloppy size="16" class="ml-1" />
           بروزرسانی نقش
         </v-btn>
-        <v-btn 
-          color="grey" 
-          variant="outlined"
-          @click="emit('close')"
-          :disabled="loading"
-        >
-          <IconX size="16" class="mr-1" />
+        <v-btn color="grey" variant="outlined" @click="emit('close')" :disabled="loading">
+          <IconX size="16" class="ml-1" />
           انصراف
         </v-btn>
       </v-col>
     </v-row>
   </form>
-  
+
   <!-- Success/Error Messages -->
   <v-snackbar v-model="snackbar" :color="snackbarColor" timeout="3000" location="top">
     {{ snackbarMessage }}

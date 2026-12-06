@@ -1,9 +1,8 @@
 <script setup lang="ts">
-import { ref } from 'vue';
-import { api } from '@/services/api';
-import { useApprovalStore } from '@/stores/approval';
-import CustomDataTable from '@/components/shared/CustomDataTable.vue';
+import { CustomDataTable } from '@amirjalili1374/ui-kit';
+import type { TableItem } from '@amirjalili1374/ui-kit';
 import { RelationTypeOptions } from '@/types/enums/global';
+import { ref, watch } from 'vue';
 
 interface Document {
   nationalCode: string;
@@ -42,6 +41,13 @@ const emit = defineEmits<{
 
 const docs = ref<Document[]>([]);
 const error = ref<string | null>(null);
+const showError = ref(false);
+
+// Watch for error changes
+watch(error, (newError) => {
+  showError.value = !!newError;
+});
+
 // Removed upload and image dialog refs since we only show download buttons
 const dataTableRef = ref();
 
@@ -56,7 +62,8 @@ const getGroupHeaderTemplate = (groupKey: string | number, groupItems: any[]): s
 
 const headers = [
   { title: 'مدرک', key: 'relationType', translate: true, options: RelationTypeOptions },
-  { title: 'عنوان مدرک', key: 'fileName', width: 500 }
+  { title: 'عنوان مدرک', key: 'fileName', width: 500 },
+  { title: 'تاریخ آپلود', key: 'uploadDate', isDate: true, type: 'date' },
 ];
 // Removed handleUpload function since we only show download buttons
 
@@ -75,7 +82,8 @@ const handleView = (doc: Document) => {
 
 // Removed handleFileUpload function since we only show download buttons
 
-function getCustomButtons(doc: Document) {
+function getCustomButtons(item: TableItem) {
+  const doc = item as unknown as Document;
   const hasFile = !!doc.filePath;
   return [
     {
@@ -101,7 +109,7 @@ defineExpose({ submitData });
       <CustomDataTable
         ref="dataTableRef"
         :headers="headers"
-        api-resource="general/get-all-doc"
+        api-resource="back/api/v1/general/get-all-doc"
         :query-params="{ loanRequestId: props.loanRequestId }"
         :show-refresh-button="true"
         :auto-fetch="true"
@@ -118,7 +126,7 @@ defineExpose({ submitData });
 
   <!-- Removed image dialog since we only show download buttons -->
 
-  <v-snackbar v-model="error" color="error" timeout="5500">
+  <v-snackbar v-model="showError" color="error" timeout="5500">
     {{ error }}
   </v-snackbar>
 </template>

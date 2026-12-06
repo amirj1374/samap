@@ -9,7 +9,7 @@
             placeholder="متن پیشنهاد اعتباری را وارد کنید..."
             variant="outlined"
             :rows="8"
-            :maxlength="2000"
+            :maxlength="4000"
             counter
             :rules="[required]"
             auto-grow
@@ -19,12 +19,7 @@
     </v-form>
 
     <!-- Success Snackbar -->
-    <v-snackbar
-      v-model="showSuccess"
-      color="success"
-      timeout="3000"
-      location="top"
-    >
+    <v-snackbar v-model="showSuccess" color="success" timeout="3000" location="top">
       <div class="d-flex align-center">
         <v-icon class="me-2" :icon="icons.checkCircle"></v-icon>
         {{ successMessage }}
@@ -32,12 +27,7 @@
     </v-snackbar>
 
     <!-- Error Snackbar -->
-    <v-snackbar
-      v-model="showError"
-      color="error"
-      timeout="5000"
-      location="top"
-    >
+    <v-snackbar v-model="showError" color="error" timeout="5000" location="top">
       <div class="d-flex align-center">
         <v-icon class="me-2" :icon="icons.alertCircle"></v-icon>
         {{ errorMessage }}
@@ -49,7 +39,6 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue';
 import { api } from '@/services/api';
-import DescriptionInput from '@/components/shared/DescriptionInput.vue';
 import { icons } from '@/plugins/mdi-icon';
 
 interface Props {
@@ -97,7 +86,7 @@ const fetchData = async () => {
 
     if (response.status === 200 && response.data) {
       formData.value = {
-        templateBody: response.data.templateBody || '',
+        templateBody: response.data.description || '',
         conditions: response.data.conditions || ''
       };
     }
@@ -133,7 +122,7 @@ const submitData = async () => {
   try {
     const payload = {
       cartableId: Number(props.cartableId),
-      description: formData.value.templateBody,
+      description: formData.value.templateBody
     };
 
     console.log('Submitting payload:', payload);

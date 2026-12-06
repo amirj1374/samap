@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import CustomDataTable from '@/components/shared/CustomDataTable.vue';
-import { ref, computed } from 'vue';
+import { CustomDataTable } from '@amirjalili1374/ui-kit';
+import { ref, computed, watch } from 'vue';
 import { useApprovalStore } from '@/stores/approval';
 
 // Define props
@@ -14,7 +14,13 @@ const props = withDefaults(defineProps<Props>(), {
 
 const isDialogActive = ref(false);
 const error = ref<string | null>(null);
-const approvalStore = useApprovalStore()
+const showError = ref(false);
+const approvalStore = useApprovalStore();
+
+// Watch for error changes
+watch(error, (newError) => {
+  showError.value = !!newError;
+});
 
 // Check if editing is disabled
 const isEditingDisabled = computed(() => {
@@ -44,21 +50,19 @@ const header = ref([
   { title: 'مبلغ وثایق / سفته', key: 'promissoryNoteAmount', sortable: true, editable: true, type: 'money' },
   { title: 'مبلغ وثایق / غیر منقول', key: 'estateAmount', sortable: true, editable: true, type: 'money' },
   { title: 'مبلغ وثایق / سپرده', key: 'depositAmount', sortable: true, editable: true, type: 'money' },
-  { title: 'مبلغ وثایق / سایر', key: 'otherCollateralAmount', sortable: true, editable: true, type: 'money' },
+  { title: 'مبلغ وثایق / سایر', key: 'otherCollateralAmount', sortable: true, editable: true, type: 'money' }
 ]);
 </script>
 
 <template>
-  <v-btn size="large" @click="isDialogActive = true">
-    سوابق ضمانت نامه غیر ریالی
-  </v-btn>
+  <v-btn size="large" @click="isDialogActive = true"> سوابق ضمانت نامه غیر ریالی </v-btn>
   <v-dialog max-width="full" min-height="full" v-model="isDialogActive">
     <v-card title="سوابق ضمانت نامه غیر ریالی">
       <v-card-text>
         <v-row>
           <v-col cols="12" md="12">
             <CustomDataTable
-              :apiResource="`bank-guarantee-non-rial`"
+              :apiResource="`back/api/v1/bank-guarantee-non-rial`"
               :headers="header"
               :actions="tableActions"
               :pagination="false"
@@ -68,12 +72,12 @@ const header = ref([
           </v-col>
         </v-row>
       </v-card-text>
-          <v-card-actions style="display: flex; justify-content: space-evenly">
-          <v-btn color="error" variant="elevated" text="بستن" @click="isDialogActive = false"></v-btn>
-        </v-card-actions>
+      <v-card-actions style="display: flex; justify-content: space-evenly">
+        <v-btn color="error" variant="elevated" text="بستن" @click="isDialogActive = false"></v-btn>
+      </v-card-actions>
     </v-card>
   </v-dialog>
-  <v-snackbar v-if="error" v-model="error" color="error" timeout="2500">
+  <v-snackbar v-if="error" v-model="showError" color="error" timeout="2500">
     {{ error }}
   </v-snackbar>
 </template>

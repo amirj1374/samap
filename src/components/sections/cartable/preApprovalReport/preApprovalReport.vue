@@ -1,23 +1,11 @@
 <template>
   <BaseBreadcrumb :title="page.title" :breadcrumbs="breadcrumbs"></BaseBreadcrumb>
-  <AppStepper
-    v-model="stepper" 
-    :steps="steps" 
-    :step-props="stepProps" 
-    contentMinHeight="60vh"
-    ref="stepperRef" 
-  />
+  <AppStepper v-model="stepper" :steps="steps" :step-props="stepProps" contentMinHeight="60vh" ref="stepperRef" />
 
   <div class="actions">
-    <v-btn v-if="stepper < totalSteps" color="secondary" @click="nextStep" :loading="submitting">
-      مرحله بعد
-    </v-btn>
-    <v-btn v-else color="secondary" @click="handleSubmit" :loading="submitting">
-      ثبت گزارش
-    </v-btn>
-    <v-btn @click="prevStep" :disabled="stepper === 1">
-      مرحله قبلی
-    </v-btn>
+    <v-btn v-if="stepper < totalSteps" color="secondary" @click="nextStep" :loading="submitting"> مرحله بعد </v-btn>
+    <v-btn v-else color="secondary" @click="handleSubmit" :loading="submitting"> ثبت گزارش </v-btn>
+    <v-btn @click="prevStep" :disabled="stepper === 1"> مرحله قبلی </v-btn>
   </div>
 
   <v-snackbar v-model="showError" color="error" timeout="2500">
@@ -29,8 +17,8 @@
 import { ref, computed, defineAsyncComponent, onMounted } from 'vue';
 import { useRoute } from 'vue-router';
 import { api } from '@/services/api';
-import AppStepper from '@/components/common/AppStepper.vue';
-import BaseBreadcrumb from '@/components/shared/BaseBreadcrumb.vue';
+import { AppStepper } from '@amirjalili1374/ui-kit';
+import { BaseBreadcrumb } from '@amirjalili1374/ui-kit';
 
 const { id } = useRoute().params;
 const stepper = ref(1);
@@ -115,13 +103,12 @@ const handleSubmit = async () => {
     if (currentStepComponent && typeof currentStepComponent.submitData === 'function') {
       await currentStepComponent.submitData();
     }
-    
+
     // Here you can add logic to submit the entire report
     console.log('Submitting pre-approval report for loan request:', loanRequestId.value);
-    
+
     // You can navigate back to cartable or show success message
     // await router.push('/cartable');
-    
   } catch (err) {
     error.value = typeof err === 'string' ? err : 'خطا در ثبت گزارش';
     showError.value = true;

@@ -35,6 +35,11 @@ export default defineConfig(({ command, mode }) => {
     build: {
       chunkSizeWarningLimit: 1024 * 1024, // Set the limit to 1 MB
       rollupOptions: {
+        // `xlsx` is only referenced by ui-kit's CustomDataTableV2 (Excel export),
+        // which this app does not use. The lazy `import('xlsx')` inside the bundled
+        // ui-kit is never executed here, so we exclude xlsx from the bundle instead
+        // of shipping a ~500 kB chunk that would never load.
+        external: ['xlsx'],
         output: {
           manualChunks: {
             'vendor': ['vue', 'vue-router', 'pinia'],
@@ -53,7 +58,12 @@ export default defineConfig(({ command, mode }) => {
     },
     optimizeDeps: {
       exclude: ['vuetify'],
-      entries: ['./src/**/*.vue']
+      entries: ['./src/**/*.vue'],
+      // Keep the dev pre-bundler from trying to resolve ui-kit's lazy `import('xlsx')`
+      // (xlsx is intentionally not installed — see rollupOptions.external above).
+      esbuildOptions: {
+        external: ['xlsx']
+      }
     },
     server: {
       host: true, // Allow external connections (same as --host)

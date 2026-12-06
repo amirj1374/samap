@@ -13,9 +13,12 @@ const numbers = ref<number[]>([]);
 const isLoading = ref<boolean>(true);
 const loadError = ref<string | null>(null);
 
-watch(() => customizerStore.value.getActTheme, (newTheme) => {
-  currentTheme.value = vuetify.theme.themes.value[newTheme];
-});
+watch(
+  () => customizerStore.value.getActTheme,
+  (newTheme) => {
+    currentTheme.value = vuetify.theme.themes.value[newTheme];
+  }
+);
 
 onMounted(async () => {
   isLoading.value = true;
@@ -109,7 +112,7 @@ const series = computed(() => percentages.value);
 
 <template>
   <v-card elevation="0">
-    <v-card variant="outlined">
+    <v-card>
       <v-card-text>
         <span class="text-subtitle-2 text-disabled font-weight-bold">وضعیت درخواست های کارتابل</span>
         <h3 class="text-h3 mt-1">بر اساس نوع وضعیت</h3>
@@ -120,10 +123,10 @@ const series = computed(() => percentages.value);
             </div>
           </template>
           <template v-else>
-            <apexchart 
-              type="radialBar" 
-              height="350" 
-              :options="chartOptions" 
+            <apexchart
+              type="radialBar"
+              height="350"
+              :options="chartOptions"
               :series="series"
               :key="`chart-${percentages.length}-${labels.length}`"
             ></apexchart>
@@ -133,7 +136,4 @@ const series = computed(() => percentages.value);
       </v-card-text>
     </v-card>
   </v-card>
-  
 </template>
-
-

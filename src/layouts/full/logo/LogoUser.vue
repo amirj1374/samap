@@ -1,13 +1,6 @@
 <template>
   <div class="logo">
-    <svg
-      version="1.1"
-      id="Capa_1"
-      width="25px"
-      height="25px"
-      viewBox="0 0 45.532 45.532"
-      xml:space="preserve"
-    >
+    <svg version="1.1" id="Capa_1" width="25px" height="25px" viewBox="0 0 45.532 45.532" xml:space="preserve">
       <g>
         <path
           :fill="currentColorText"
@@ -37,5 +30,4 @@ watch(
     console.log(newTheme);
   }
 );
-
 </script>

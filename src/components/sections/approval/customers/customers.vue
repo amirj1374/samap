@@ -68,7 +68,7 @@ const formData = ref({
 
 const headers = ref([
   { title: 'کد مشتری', key: 'cif', width: '200px', sortable: true },
-  { title: 'کدملی / شناسه ملی', align: 'center', key: 'nationalCode', width: '250px', sortable: true },
+  { title: 'کدملی / شناسه ملی', align: 'center' as const, key: 'nationalCode', width: '250px', sortable: true },
   { title: 'نام مشتری', key: 'customerName', width: '160px', sortable: true },
   { title: 'گروه مشتری', key: 'clientGroupName', width: '140px', sortable: true },
   { title: 'نام شعبه', key: 'branchName', width: '140px', sortable: true },
@@ -92,13 +92,10 @@ const guaranteeData = ref<Guarantee[]>([]);
 onMounted(() => {
   // Check if customerInfo has any meaningful data (not just an empty object)
   const customerInfo = approvalStore.customerInfo;
-  const hasCustomerData = customerInfo && 
-    (customerInfo.cif || 
-     customerInfo.nationalCode || 
-     customerInfo.customerName || 
-     customerInfo.clientgroupname || 
-     customerInfo.branchName);
-  
+  const hasCustomerData =
+    customerInfo &&
+    (customerInfo.cif || customerInfo.nationalCode || customerInfo.customerName || customerInfo.clientgroupname || customerInfo.branchName);
+
   if (hasCustomerData) {
     items.value = [customerInfo];
     isValid.value = true;
@@ -190,28 +187,28 @@ const submitData = async () => {
     // Store single objects (not arrays) for each section based on environment
     if (isLiveEnvironment.value) {
       // In live environment, only handle facilities data
-      const facilitiesObj = facilitiesData.value && facilitiesData.value.length > 0 ? facilitiesData.value[0] : undefined
+      const facilitiesObj = facilitiesData.value && facilitiesData.value.length > 0 ? facilitiesData.value[0] : undefined;
 
       approvalStore.setCustomerInfo({
         ...firstItem,
         facilities: facilitiesObj,
         guarantee: undefined,
         lc: undefined,
-        greenLicense: undefined,
+        greenLicense: undefined
       });
     } else {
       // In other environments, handle all data types
-      const lcObj = lcData.value && lcData.value.length > 0 ? lcData.value[0] : undefined
-      const facilitiesObj = facilitiesData.value && facilitiesData.value.length > 0 ? facilitiesData.value[0] : undefined
-      const guaranteeObj = guaranteeData.value && guaranteeData.value.length > 0 ? guaranteeData.value[0] : undefined
-      const greenLicenseObj = greenLicenseData.value && greenLicenseData.value.length > 0 ? greenLicenseData.value[0] : undefined
+      const lcObj = lcData.value && lcData.value.length > 0 ? lcData.value[0] : undefined;
+      const facilitiesObj = facilitiesData.value && facilitiesData.value.length > 0 ? facilitiesData.value[0] : undefined;
+      const guaranteeObj = guaranteeData.value && guaranteeData.value.length > 0 ? guaranteeData.value[0] : undefined;
+      const greenLicenseObj = greenLicenseData.value && greenLicenseData.value.length > 0 ? greenLicenseData.value[0] : undefined;
 
       approvalStore.setCustomerInfo({
         ...firstItem,
         facilities: facilitiesObj,
         guarantee: guaranteeObj,
         lc: lcObj,
-        greenLicense: greenLicenseObj,
+        greenLicense: greenLicenseObj
       });
     }
     return Promise.resolve();
@@ -245,7 +242,8 @@ function handleSaveFacility(data: any) {
 }
 
 function handleDeleteFacility(item: any) {
-  // Handle deleting facility
+  approvalStore.removeCustomerFacilities();
+  facilitiesData.value = [];
 }
 
 function handleSaveLC(data: any) {
@@ -253,7 +251,8 @@ function handleSaveLC(data: any) {
 }
 
 function handleDeleteLC(item: any) {
-  // Handle deleting LC
+  approvalStore.removeCustomerLc();
+  lcData.value = [];
 }
 
 function handleSaveGuarantee(data: any) {
@@ -261,7 +260,8 @@ function handleSaveGuarantee(data: any) {
 }
 
 function handleDeleteGuarantee(item: any) {
-  // Handle deleting guarantee
+  approvalStore.removeCustomerGuarantee();
+  guaranteeData.value = [];
 }
 
 function handleSaveGreenLicense(data: any) {
@@ -269,7 +269,8 @@ function handleSaveGreenLicense(data: any) {
 }
 
 function handleDeleteGreenLicense(item: any) {
-  // Handle deleting green license
+  approvalStore.removeCustomerGreenLicense();
+  greenLicenseData.value = [];
 }
 
 defineExpose({ submitData });
@@ -286,7 +287,6 @@ defineExpose({ submitData });
             v-model="searchParam"
             :items="searchTypes"
             label="نوع جستجو"
-            variant="outlined"
             density="comfortable"
             :disabled="customizerStore.loading || approvalStore.loanRequestStatus === 'CORRECT_FROM_REGION'"
             @update:model-value="changePattern"
@@ -307,8 +307,8 @@ defineExpose({ submitData });
           <v-text-field
             v-model="formData.cif"
             label="شماره مشتری"
-            variant="outlined"
             density="comfortable"
+            type="number"
             :disabled="customizerStore.loading || approvalStore.loanRequestStatus === 'CORRECT_FROM_REGION'"
             :error-messages="errors.cif"
           />
@@ -323,11 +323,18 @@ defineExpose({ submitData });
             v-digit-limit="11"
             :error-messages="errors.nationalCode"
             :disabled="customizerStore.loading || approvalStore.loanRequestStatus === 'CORRECT_FROM_REGION'"
-
           />
         </v-col>
         <v-col cols="12" md="12" class="customer-search-btn">
-          <v-btn color="secondary" @click="search" type="button" :loading="customizerStore.loading" :disabled="customizerStore.loading || approvalStore.loanRequestStatus === 'CORRECT_FROM_REGION'"> جستجو</v-btn>
+          <v-btn
+            color="secondary"
+            @click="search"
+            type="button"
+            :loading="customizerStore.loading"
+            :disabled="customizerStore.loading || approvalStore.loanRequestStatus === 'CORRECT_FROM_REGION'"
+          >
+            جستجو</v-btn
+          >
         </v-col>
         <v-col cols="12" md="12">
           <v-data-table-virtual
@@ -343,7 +350,13 @@ defineExpose({ submitData });
             ref="dataTableRef"
           >
             <template #item.actions="{ item }">
-              <v-btn v-if="item && Object.keys(item).length > 0" variant="text" color="error" @click="deleteCustomer()" :disabled="approvalStore.loanRequestStatus === 'CORRECT_FROM_REGION'">
+              <v-btn
+                v-if="item && Object.keys(item).length > 0"
+                variant="text"
+                color="error"
+                @click="deleteCustomer()"
+                :disabled="approvalStore.loanRequestStatus === 'CORRECT_FROM_REGION'"
+              >
                 <IconTrash size="20" />
               </v-btn>
             </template>
@@ -356,18 +369,42 @@ defineExpose({ submitData });
   <div class="approval-section">
     <h4 class="group-title">درخواست مشتری</h4>
     <v-tabs v-model="activeTab" class="mb-2" v-if="!isLiveEnvironment">
-      <v-tab 
-        v-for="tab in availableTabs" 
-        :key="tab.value" 
-        :value="tab.value"
-      >
+      <v-tab v-for="tab in availableTabs" :key="tab.value" :value="tab.value">
         {{ tab.label }}
       </v-tab>
     </v-tabs>
-    <Facilities ref="facilitiesRef" v-show="isLiveEnvironment || activeTab === 'facilities'" :loading="customizerStore.loading" @save="handleSaveFacility" @delete="handleDeleteFacility" @update:facilities="facilitiesData = $event" />
-    <Guarantee ref="guaranteeRef" :loading="customizerStore.loading" v-show="!isLiveEnvironment && activeTab === 'guarantee'" @save="handleSaveGuarantee" @delete="handleDeleteGuarantee" @update:guarantee="guaranteeData = $event" />
-    <LetterOfCredit ref="lcRef" :loading="customizerStore.loading" v-show="!isLiveEnvironment && activeTab === 'lc'" @save="handleSaveLC" @delete="handleDeleteLC" @update:lc="lcData = $event" />
-    <GreenLicense ref="greenLicenseRef" :loading="customizerStore.loading" v-show="!isLiveEnvironment && activeTab === 'greenLicense'" @save="handleSaveGreenLicense" @delete="handleDeleteGreenLicense" @update:greenLicense="greenLicenseData = $event" />
+    <Facilities
+      ref="facilitiesRef"
+      v-show="isLiveEnvironment || activeTab === 'facilities'"
+      :loading="customizerStore.loading"
+      @save="handleSaveFacility"
+      @delete="handleDeleteFacility"
+      @update:facilities="facilitiesData = $event"
+    />
+    <Guarantee
+      ref="guaranteeRef"
+      :loading="customizerStore.loading"
+      v-show="!isLiveEnvironment && activeTab === 'guarantee'"
+      @save="handleSaveGuarantee"
+      @delete="handleDeleteGuarantee"
+      @update:guarantee="guaranteeData = $event"
+    />
+    <LetterOfCredit
+      ref="lcRef"
+      :loading="customizerStore.loading"
+      v-show="!isLiveEnvironment && activeTab === 'lc'"
+      @save="handleSaveLC"
+      @delete="handleDeleteLC"
+      @update:lc="lcData = $event"
+    />
+    <GreenLicense
+      ref="greenLicenseRef"
+      :loading="customizerStore.loading"
+      v-show="!isLiveEnvironment && activeTab === 'greenLicense'"
+      @save="handleSaveGreenLicense"
+      @delete="handleDeleteGreenLicense"
+      @update:greenLicense="greenLicenseData = $event"
+    />
   </div>
   <v-snackbar v-model="showError" color="error" timeout="5500">
     {{ error }}

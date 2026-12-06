@@ -2,11 +2,7 @@
   <div class="action-type-form">
     <v-row class="mt-2">
       <v-col cols="12" md="6">
-        <v-text-field
-          v-model="filterModel.trackingCode"
-          label="کد رهگیری"
-          variant="outlined"
-        />
+        <v-text-field v-model="filterModel.trackingCode" label="کد رهگیری" variant="outlined" />
       </v-col>
       <v-col cols="12" md="6">
         <ShamsiDatePicker
@@ -23,48 +19,34 @@
     </v-row>
     <v-row class="mt-2">
       <v-col cols="12" md="6">
-        <v-text-field
-          v-model="filterModel.customerCode"
-          label="کد مشتری"
-          variant="outlined"
-        />
+        <v-text-field v-model="filterModel.customerCode" label="کد مشتری" variant="outlined" />
       </v-col>
       <v-col cols="12" md="6">
-        <v-text-field
-          v-model="filterModel.customerName"
-          label="نام مشتری"
-          variant="outlined"
-        />
+        <v-text-field v-model="filterModel.customerName" label="نام مشتری" variant="outlined" />
       </v-col>
     </v-row>
     <!-- Filter Actions -->
     <v-row class="mt-4">
       <v-col cols="12" class="d-flex justify-center gap-2">
-        <v-btn color="error" variant="outlined" @click="clearFilters">
-          پاک کردن فیلترها
-        </v-btn>
-        <v-btn color="primary" @click="applyFilters">
-          اعمال فیلتر
-        </v-btn>
+        <v-btn color="error" variant="outlined" @click="clearFilters"> پاک کردن فیلترها </v-btn>
+        <v-btn color="primary" @click="applyFilters"> اعمال فیلتر </v-btn>
       </v-col>
     </v-row>
   </div>
 </template>
 
 <script setup lang="ts">
-import { reactive, watch, defineProps, defineEmits, onMounted } from 'vue';
-import ShamsiDatePicker from '@/components/shared/ShamsiDatePicker.vue';
+import { ShamsiDatePicker } from '@amirjalili1374/ui-kit';
+import { onMounted, reactive, watch } from 'vue';
 
 interface FilterModel {
-  trackingCode: string
-  creationDate: string
-  customerCode: string
-  customerName: string
+  trackingCode: string;
+  creationDate: string;
+  customerCode: string;
+  customerName: string;
 }
 
-onMounted(async () => {
-
-});
+onMounted(async () => {});
 
 const props = defineProps<{
   modelValue?: Partial<FilterModel>;
@@ -72,12 +54,12 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   'update:modelValue': [value: FilterModel];
-  'apply': [value: FilterModel];
+  apply: [value: FilterModel];
 }>();
 
 // Clear all filters
 const clearFilters = () => {
-  Object.keys(filterModel).forEach(key => {
+  Object.keys(filterModel).forEach((key) => {
     filterModel[key as keyof FilterModel] = '';
   });
   emit('update:modelValue', { ...filterModel });

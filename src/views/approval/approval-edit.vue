@@ -4,7 +4,7 @@
     <CustomDataTable
       ref="dataTableRef"
       :headers="headers"
-      api-resource="loan-requests/all"
+      api-resource="back/api/v1/loan-requests/all"
       :auto-fetch="true"
       :show-pagination="true"
       :height="550"
@@ -12,6 +12,7 @@
       :routes="routes"
       :filter-component="ApprovalEdit"
       :custom-buttons-fn="getCustomButtons"
+      :actions="['filter']"
     />
   </div>
   <!-- Success/Error Messages -->
@@ -39,19 +40,20 @@
 </template>
 
 <script lang="ts" setup>
-import { onMounted, ref } from 'vue';
-import { useRouteGuard } from '@/composables/useRouteGuard';
-import CustomDataTable from '@/components/shared/CustomDataTable.vue';
-import { LoanRequestStatusOptions } from '@/types/enums/global';
-import BaseBreadcrumb from '@/components/shared/BaseBreadcrumb.vue';
 import ApprovalEdit from '@/components/sections/approval/approvalEdit/approvalEdit.vue';
-import type { ApprovalRequest } from '@/types/approval/approvalType';
+import { CustomDataTable, BaseBreadcrumb } from '@amirjalili1374/ui-kit';
+import { useRouteGuard } from '@/composables/useRouteGuard';
 import { api } from '@/services/api';
+import type { ApprovalRequest } from '@/types/approval/approvalType';
+import type { TableItem } from '@amirjalili1374/ui-kit';
+import { LoanRequestStatusOptions } from '@/types/enums/global';
+import { onMounted, ref } from 'vue';
 
 const routes = {
   'جزییات بیشتر⬅️': '/approval/{id}'
 };
-function getCustomButtons(approval: ApprovalRequest) {
+function getCustomButtons(item: TableItem) {
+  const approval = item as unknown as ApprovalRequest;
   const buttons = [];
   if (approval.status === 'TEMPORARY_REGISTRATION') {
     // delete button when just with TEMPORARY_REGISTRATION status
@@ -86,23 +88,21 @@ const confirmDelete = async () => {
 
   try {
     console.log('Deleting approval request:', selectedApproval.value.id);
-    
+
     const res = await api.approval.deleteApprovalRequest(selectedApproval.value.id);
-    
+
     if (res.status === 200) {
       // Show success message
       snackbarMessage.value = 'درخواست با موفقیت حذف شد';
       snackbarColor.value = 'success';
       showSnackbar.value = true;
-      
+
       // Refresh the data table to reflect the changes
       if (dataTableRef.value) {
         dataTableRef.value.fetchData();
       }
-      
     }
   } catch (error) {
-
     // Show error message
     snackbarMessage.value = 'خطا در حذف درخواست. لطفاً دوباره تلاش کنید';
     snackbarColor.value = 'error';
@@ -149,20 +149,20 @@ const headers = [
     title: 'کد رهگیری',
     key: 'trackingCode',
     sortable: true,
-    width: 200
+    width: 250
   },
   {
     title: 'تاریخ درخواست',
     key: 'requestDate',
     sortable: true,
-    width: 150,
+    width: 200,
     isDate: true
   },
   {
     title: 'وضعیت',
     key: 'status',
     sortable: true,
-    width: 150,
+    width: 200,
     options: LoanRequestStatusOptions,
     translate: true
   }

@@ -15,24 +15,12 @@
           />
         </v-col>
         <v-col cols="12" class="d-flex justify-center">
-          <v-btn
-            type="submit"
-            color="primary"
-            :loading="loading"
-            :disabled="!selectedFile"
-          >
-            ارسال گزارش کارشناسی
-          </v-btn>
+          <v-btn type="submit" color="primary" :loading="loading" :disabled="!selectedFile"> ارسال گزارش کارشناسی </v-btn>
         </v-col>
-        
+
         <!-- Download Button for existing report -->
         <v-col v-if="props.item?.expertReportUrl" cols="12" class="d-flex justify-center">
-          <DownloadButton
-            :url="props.item.expertReportUrl"
-            title="دانلود گزارش کارشناسی"
-            color="success"
-            variant="outlined"
-          />
+          <DownloadButton :url="props.item.expertReportUrl" title="دانلود گزارش کارشناسی" color="success" variant="outlined" />
         </v-col>
       </v-row>
     </v-form>
@@ -58,7 +46,7 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue';
 import { api } from '@/services/api';
-import DownloadButton from '@/components/shared/DownloadButton.vue';
+import { DownloadButton } from '@amirjalili1374/ui-kit';
 import { icons } from '@/plugins/mdi-icon';
 
 interface Props {
@@ -72,7 +60,6 @@ const props = defineProps<Props>();
 const emit = defineEmits<{
   close: [];
 }>();
-
 
 // Get cartableId from either direct prop or from item
 const cartableId = computed((): string | number | undefined => {

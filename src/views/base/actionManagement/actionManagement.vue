@@ -1,22 +1,22 @@
 <template>
-    <BaseBreadcrumb :title="page.title" :breadcrumbs="breadcrumbs"></BaseBreadcrumb>
-    <div class="upload-form">
-      <CustomDataTable
-        ref="dataTableRef"
-        :headers="headers"
-        api-resource="referral-config-template"
-        :auto-fetch="true"
-        :show-pagination="true"
-        :height="550"
-        :actions="['create', 'edit', 'delete']"
-        :form-component="CreateActionManagement"
-        :filter-component="FilterActionManagment"
-        :show-refresh-button="true"
-        @item-created="onItemCreated"
-        @item-updated="onItemUpdated"
-        @item-deleted="onItemDeleted"
-      />
-    </div>
+  <BaseBreadcrumb :title="page.title" :breadcrumbs="breadcrumbs"></BaseBreadcrumb>
+  <div class="upload-form">
+    <CustomDataTable
+      ref="dataTableRef"
+      :headers="headers"
+      api-resource="back/api/v1/referral-config-template"
+      :auto-fetch="true"
+      :show-pagination="true"
+      :height="550"
+      :actions="['create', 'edit', 'delete', 'filter']"
+      :form-component="CreateActionManagement"
+      :filter-component="FilterActionManagment"
+      :show-refresh-button="true"
+      @item-created="onItemCreated"
+      @item-updated="onItemUpdated"
+      @item-deleted="onItemDeleted"
+    />
+  </div>
   <!-- Success/Error Messages -->
   <v-snackbar v-model="showSnackbar" :color="snackbarColor" timeout="3000">
     {{ snackbarMessage }}
@@ -24,15 +24,12 @@
 </template>
 
 <script lang="ts" setup>
-import { onMounted, ref } from 'vue';
-import { useRouteGuard } from '@/composables/useRouteGuard';
-import CustomDataTable from '@/components/shared/CustomDataTable.vue';
+import { ref } from 'vue';
+import { CustomDataTable, BaseBreadcrumb } from '@amirjalili1374/ui-kit';
 import CreateActionManagement from '@/components/sections/actionManagement/CreateActionManagement.vue';
 import { ActionTypeOptions, DepartmentTypeOptions } from '@/types/enums/global';
-import BaseBreadcrumb from '@/components/shared/BaseBreadcrumb.vue';
 import FilterActionManagment from '@/components/sections/actionManagement/FilterActionManagment.vue';
 
-const { requirePermission } = useRouteGuard();
 const breadcrumbs = ref([
   {
     title: 'اطلاعات پایه',
@@ -55,7 +52,7 @@ const headers = [
     sortable: true,
     width: 200,
     translate: true,
-    options: DepartmentTypeOptions,
+    options: DepartmentTypeOptions
   },
   {
     title: 'رکن مقصد',
@@ -63,13 +60,13 @@ const headers = [
     sortable: true,
     width: 200,
     translate: true,
-    options: DepartmentTypeOptions,
+    options: DepartmentTypeOptions
   },
   {
     title: 'نقش مبدا',
     key: 'fromRole',
     sortable: true,
-    width: 200,
+    width: 220,
     // Example of nested key usage
     nestedKey: 'fromRole.name',
     // Custom formatter example
@@ -84,7 +81,7 @@ const headers = [
     title: 'نقش مقصد',
     key: 'toRole',
     sortable: true,
-    width: 200,
+    width: 250,
     nestedKey: 'toRole.name',
     formatter: (value: any, item: any) => {
       if (item.toRole && typeof item.toRole === 'object') {
@@ -134,9 +131,4 @@ const onItemDeleted = (item: any) => {
   snackbarMessage.value = 'آیتم با موفقیت حذف شد';
   snackbarColor.value = 'success';
 };
-
-onMounted(() => {
-  // Check if user has permission to access this page
-  requirePermission('flowManagement');
-});
 </script>

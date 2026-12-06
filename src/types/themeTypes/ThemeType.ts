@@ -32,7 +32,6 @@ export type ThemeTypes = {
     primary200?: string;
     secondary200?: string;
     white?: string;
-    // Additional color variations
     primary300?: string;
     primary400?: string;
     primary500?: string;
@@ -43,5 +42,27 @@ export type ThemeTypes = {
     secondary400?: string;
     secondary600?: string;
     secondary800?: string;
+
+    // --- Chart Palette Addition ---
+    chartColor1?: string;
+    chartColor2?: string;
+    chartColor3?: string;
+    chartColor4?: string;
+    chartColor5?: string;
+    chartColor6?: string;
+    chartColor7?: string;
+    chartColor8?: string;
+    chartColor9?: string;
+    chartColor10?: string;
+    chartColor11?: string;
+    chartColor12?: string;
+    chartColor13?: string;
+    chartColor14?: string;
+    chartColor15?: string;
+    chartColor16?: string;
+    chartColor17?: string;
+    chartColor18?: string;
+    chartColor19?: string;
+    chartColor20?: string;
   };
 };

@@ -1,0 +1,32 @@
+// Global tooltip styles
+.v-tooltip {
+  .v-overlay__content {
+    background-color: #000000 !important;
+    color: white !important;
+
+    * {
+      color: white !important;
+    }
+  }
+
+  .v-tooltip__content {
+    background-color: #000000 !important;
+    color: white !important;
+
+    * {
+      color: white !important;
+    }
+  }
+}
+
+// Ensure tooltip text is always white regardless of theme
+.v-overlay__content.v-tooltip__content,
+.v-tooltip .v-overlay__content,
+.v-tooltip__content {
+  background-color: #000000 !important;
+  color: white !important;
+
+  * {
+    color: white !important;
+  }
+}

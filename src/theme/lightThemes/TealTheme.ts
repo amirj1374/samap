@@ -8,46 +8,77 @@ const TealTheme: ThemeTypes = {
     'carousel-control-size': 10
   },
   colors: {
-    primary: '#00695C',
-    secondary: '#4DB6AC',
+    primary: '#00695C', // Teal 800
+    secondary: '#4DB6AC', // Teal 300
+
     info: '#03c9d7',
     success: '#00c853',
     accent: '#FFAB91',
     warning: '#ffc107',
     error: '#f44336',
-    lightprimary: '#e0f2f1',
-    lightsecondary: '#e0f2f1',
-    lightsuccess: '#b9f6ca',
-    lighterror: '#f9d8d8',
-    lightwarning: '#fff8e1',
-    darkText: '#212121',
-    lightText: '#616161',
-    darkprimary: '#004d40',
-    darksecondary: '#00796b',
-    borderLight: '#d0d0d0',
-    inputBorder: '#787878',
-    containerBg: '#effdee',
-    surface: '#fff',
-    'on-surface-variant': '#fff',
-    facebook: '#4267b2',
-    twitter: '#1da1f2',
-    linkedin: '#0e76a8',
-    gray100: '#fafafa',
-    primary200: '#b2dfdb',
-    secondary200: '#b2dfdb',
+
+    lightprimary: '#E0F2F1', // Teal 50/100 vibe
+    lightsecondary: '#F0FDFA', // تمیزتر و سبک‌تر
+    lightsuccess: '#E8F5E9', // اصلاح: استاندارد لایت
+    lighterror: '#FEECEC',
+    lightwarning: '#FFF8E1',
+
+    darkText: '#111827',
+    lightText: '#6B7280',
+
+    darkprimary: '#004D40', // Teal 900
+    darksecondary: '#00796B', // Teal 700
+
+    borderLight: '#E5E7EB', // مدرن‌تر
+    inputBorder: '#CBD5E1', // هماهنگ با استاندارد جدید
+
+    containerBg: '#F6FBFA', // اصلاح: به‌جای سبز شدید، بک‌گراند لطیف teal-tint
+    surface: '#FFFFFF',
+    'on-surface-variant': '#FFFFFF',
+
+    facebook: '#4267B2',
+    twitter: '#1DA1F2',
+    linkedin: '#0E76A8',
+    gray100: '#FAFAFA',
+
+    primary200: '#B2DFDB',
+    secondary200: '#CCFBF1',
     white: '#FFFFFF',
-    // Additional color variations
-    primary300: '#73ece1',
-    primary400: '#15caab',
-    primary500: '#027a66',
-    primary600: '#025346',
-    primary700: '#012e25',
-    primary800: '#001b16',
-    primary900: '#000403',
+
+    // اصلاح: shades یکدست و واقعی بر پایه teal
+    primary300: '#80CBC4',
+    primary400: '#4DB6AC',
+    primary500: '#26A69A',
+    primary600: '#00897B',
+    primary700: '#00796B',
+    primary800: '#00695C',
+    primary900: '#004D40',
 
     secondary400: '#80CBC4',
     secondary600: '#26A69A',
-    secondary800: '#00695C'
+    secondary800: '#00695C',
+
+    // Chart palette: teal-centric + رنگ مکمل برای تفکیک
+    chartColor1: '#00695C',
+    chartColor2: '#4DB6AC',
+    chartColor3: '#26A69A',
+    chartColor4: '#80CBC4',
+    chartColor5: '#00796B',
+    chartColor6: '#004D40',
+    chartColor7: '#14B8A6',
+    chartColor8: '#0F766E',
+    chartColor9: '#B2DFDB',
+    chartColor10: '#115E59',
+    chartColor11: '#29B6F6',
+    chartColor12: '#03C9D7',
+    chartColor13: '#66BB6A',
+    chartColor14: '#FFC107',
+    chartColor15: '#FF7043',
+    chartColor16: '#EC407A',
+    chartColor17: '#AB47BC',
+    chartColor18: '#5C6BC0',
+    chartColor19: '#8D6E63',
+    chartColor20: '#607D8B'
   }
 };
 

@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
-import BaseBreadcrumb from '@/components/shared/BaseBreadcrumb.vue';
 import { api } from '@/services/api';
 import type { CartableDetail } from '@/types/cartable/cartableTypes';
 

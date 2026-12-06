@@ -1,51 +1,72 @@
 <script setup lang="ts">
-import { reactive, watch } from 'vue';
-import ShamsiDatePicker from '@/components/shared/ShamsiDatePicker.vue';
+import { computed } from 'vue'
+import { ShamsiDatePicker, MoneyInput } from '@amirjalili1374/ui-kit'
+import { LoanRequestTypeOptions } from '@/types/enums/global'
 
 interface ModelShape {
-  creditApprovalNo?: string;
-  creditApprovalDate?: string;
-  loanRequestType?: string;
-  cashDeposit?: string;
-  approvalCollaterals?: string;
-  activeRemainAmount?: string;
-  depositAmount?: string;
-  estateAmount?: string;
-  chequeAmount?: string;
-  promissoryNoteAmount?: string;
+  creditApprovalNo: string
+  creditApprovalDate: string
+  loanRequestType: string
+  cashDeposit: number | null
+  approvalCollaterals: number | null
+  activeRemainAmount: number | null
+  depositAmount: string
+  estateAmount: number | null
+  chequeAmount: number | null
+  promissoryNoteAmount: number | null
 }
 
-const props = defineProps<{ modelValue: ModelShape }>();
+const empty: ModelShape = {
+  creditApprovalNo: '',
+  creditApprovalDate: '',
+  loanRequestType: '',
+  cashDeposit: null,
+  approvalCollaterals: null,
+  activeRemainAmount: null,
+  depositAmount: '',
+  estateAmount: null,
+  chequeAmount: null,
+  promissoryNoteAmount: null
+}
+
+const props = defineProps<{
+  modelValue?: Partial<ModelShape>
+}>()
+
 const emit = defineEmits<{
-  (e: 'update:modelValue', v: ModelShape): void;
-  (e: 'apply', v: ModelShape): void;
-}>();
+  (e: 'update:modelValue', v: ModelShape): void
+  (e: 'apply', v: ModelShape): void
+}>()
 
-const model = reactive<ModelShape>({ ...(props.modelValue || {}) });
+const model = computed<ModelShape>({
+  get: () => ({
+    ...empty,
+    ...(props.modelValue ?? {})
+  }),
+  set: (val) => emit('update:modelValue', val)
+})
+function updateField<K extends keyof ModelShape>(key: K, value: ModelShape[K]) {
+  model.value = {
+    ...model.value,
+    [key]: value
+  }
+}
 
-watch(
-  () => props.modelValue,
-  (val) => {
-    Object.assign(model, val || {});
-  },
-  { deep: true }
-);
 
-watch(
-  model,
-  (val) => {
-    emit('update:modelValue', { ...val });
-  },
-  { deep: true }
-);
 
 function apply() {
-  emit('apply', { ...model });
+  emit('apply', { ...model.value })
 }
 
 function reset() {
-  Object.keys(model).forEach((k) => ((model as any)[k] = ''));
-  emit('apply', { ...model });
+  model.value = { ...empty }
+  emit('apply', { ...empty })
+}
+
+function updateDate(value: string | [string, string]) {
+  if (typeof value === 'string') {
+    updateField('creditApprovalDate', value)
+  }
 }
 </script>
 
@@ -53,49 +74,96 @@ function reset() {
   <v-form @submit.prevent="apply">
     <v-row>
       <v-col cols="12" md="4">
-        <v-text-field v-model="model.creditApprovalNo" label="شماره مصوبه" variant="outlined" hide-details="auto" type="number"/>
-      </v-col>
-      <v-col cols="12" md="4">
-        <ShamsiDatePicker
-          v-model="model.creditApprovalDate"
-          label="تاریخ مصوبه"
-          variant="outlined"
-          density="comfortable"
-          mode="single"
-          format="YYYY-MM-DD"
-          displayFormat="jYYYY/jMM/jDD"
-          emitWithTimezone
+        <v-text-field
+          :model-value="model.creditApprovalNo"
+          @update:model-value="v => updateField('creditApprovalNo', v)"
+          label="شماره مصوبه"
         />
       </v-col>
+
       <v-col cols="12" md="4">
-        <v-text-field v-model="model.loanRequestType" label="تعهدات / تسهیلات" variant="outlined" hide-details="auto" />
+        <ShamsiDatePicker
+  :model-value="model.creditApprovalDate"
+  @update:model-value="updateDate"
+  mode="single"
+  format="YYYY-MM-DD"
+  displayFormat="jYYYY/jMM/jDD"
+  output-format="date-only"
+/>
       </v-col>
 
       <v-col cols="12" md="4">
-        <v-text-field v-model="model.cashDeposit" label="سپرده نقدی" type="number" variant="outlined" hide-details="auto" />
-      </v-col>
-      <v-col cols="12" md="4">
-        <v-text-field v-model="model.approvalCollaterals" label="وثایق طبق مصوبه" type="number" variant="outlined" hide-details="auto" />
-      </v-col>
-      <v-col cols="12" md="4">
-        <v-text-field v-model="model.activeRemainAmount" label="مانده فعال" type="number" variant="outlined" hide-details="auto" />
-      </v-col>
-
-      <v-col cols="12" md="4">
-        <v-text-field v-model="model.depositAmount" label="ضمانت نامه / سپرده" type="number" variant="outlined" hide-details="auto" />
-      </v-col>
-      <v-col cols="12" md="4">
-        <v-text-field v-model="model.estateAmount" label="وثیقه غیر منقول" type="number" variant="outlined" hide-details="auto" />
-      </v-col>
-      <v-col cols="12" md="4">
-        <v-text-field v-model="model.chequeAmount" label="چک / وثیقه" type="number" variant="outlined" hide-details="auto" />
+        <v-autocomplete
+          :model-value="model.loanRequestType"
+          @update:model-value="v => updateField('loanRequestType', v)"
+          label="تعهدات / تسهیلات"
+          variant="outlined"
+          hide-details="auto"
+          :items="LoanRequestTypeOptions"
+          item-title="title"
+          item-value="value"
+          :menu-props="{ attach: 'body', zIndex: 10000 }"
+        />
       </v-col>
 
       <v-col cols="12" md="4">
-        <v-text-field v-model="model.promissoryNoteAmount" label="وثیقه - سفته" type="number" variant="outlined" hide-details="auto" />
+        <MoneyInput
+          :model-value="model.cashDeposit"
+          @update:model-value="v => updateField('cashDeposit', v)"
+          label="سپرده نقدی"
+        />
+      </v-col>
+
+      <v-col cols="12" md="4">
+        <MoneyInput
+          :model-value="model.approvalCollaterals"
+          @update:model-value="v => updateField('approvalCollaterals', v)"
+          label="وثایق طبق مصوبه"
+        />
+      </v-col>
+
+      <v-col cols="12" md="4">
+        <MoneyInput
+          :model-value="model.activeRemainAmount"
+          @update:model-value="v => updateField('activeRemainAmount', v)"
+          label="مانده فعال"
+        />
+      </v-col>
+
+      <v-col cols="12" md="4">
+        <v-text-field
+          :model-value="model.depositAmount"
+          @update:model-value="v => updateField('depositAmount', v)"
+          label="ضمانت نامه / سپرده"
+        />
+      </v-col>
+
+      <v-col cols="12" md="4">
+        <MoneyInput
+          :model-value="model.estateAmount"
+          @update:model-value="v => updateField('estateAmount', v)"
+          label="وثیقه غیر منقول"
+        />
+      </v-col>
+
+      <v-col cols="12" md="4">
+        <MoneyInput
+          :model-value="model.chequeAmount"
+          @update:model-value="v => updateField('chequeAmount', v)"
+          label="چک / وثیقه"
+        />
+      </v-col>
+
+      <v-col cols="12" md="4">
+        <MoneyInput
+          :model-value="model.promissoryNoteAmount"
+          @update:model-value="v => updateField('promissoryNoteAmount', v)"
+          label="وثیقه - سفته"
+        />
       </v-col>
     </v-row>
   </v-form>
 </template>
 
-<style scoped></style>
+<style scoped>
+</style>

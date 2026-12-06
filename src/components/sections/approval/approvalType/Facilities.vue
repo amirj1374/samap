@@ -2,7 +2,9 @@
   <div class="approval-section">
     <div class="section-header">
       <h4 class="section-title">تسهیلات</h4>
-      <v-btn v-if="!props.readonly" color="secondary" @click="openDialog" :disabled="customizerStore.loading || facilities.length >= 1"> افزودن تسهیلات</v-btn>
+      <v-btn v-if="!props.readonly" color="secondary" @click="openDialog" :disabled="customizerStore.loading || facilities.length >= 4">
+        افزودن تسهیلات
+      </v-btn>
     </div>
 
     <v-data-table-virtual
@@ -25,13 +27,30 @@
         {{ RepaymentTypeOptions.find((opt) => opt.value === item.repaymentType)?.title || '-' }}
       </template>
       <template #item.facility="{ item }">
-        {{ item.facility?.facilityName || '-' }}
+        <div v-if="Array.isArray(item.contractTypeAndFacilityList) && item.contractTypeAndFacilityList.length">
+          <div v-for="(selection, index) in item.contractTypeAndFacilityList" :key="`facility-${item.id}-${index}`">
+            {{ selection.facility?.facilityName || '-' }}
+          </div>
+        </div>
+        <span v-else>
+          {{ item.facility?.facilityName || '-' }}
+        </span>
       </template>
       <template #item.contractType="{ item }">
-        {{ item.contractType?.longTitle || '-' }}
+        <div v-if="Array.isArray(item.contractTypeAndFacilityList) && item.contractTypeAndFacilityList.length">
+          <div v-for="(selection, index) in item.contractTypeAndFacilityList" :key="`contract-${item.id}-${index}`">
+            {{ selection.contractType?.longTitle || '-' }}
+          </div>
+        </div>
+        <span v-else>
+          {{ item.contractType?.longTitle || '-' }}
+        </span>
       </template>
       <template #item.amount="{ item }">
         {{ formatNumberWithCommas(item.amount) }}
+      </template>
+      <template #item.expiryDate="{ item }">
+        {{ DateConverter.toShamsi((item as any).expiryDate) || '-' }}
       </template>
       <template #item.actions="{ item }">
         <div class="d-flex gap-2">
@@ -95,41 +114,48 @@
               </v-col>
             </v-row>
             <v-row>
-              <v-col cols="12" md="4">
-                <v-autocomplete
-                  v-model="formData.contractType"
-                  :items="contractTypes"
-                  item-title="longTitle"
-                  item-value="coreId"
-                  label="نوع عقد"
-                  variant="outlined"
-                  no-data-text="دیتا یافت نشد"
-                  clearable
-                  return-object
-                  :rules="[required]"
-                  @update:model-value="(val: ContractType | null) => {
-                    formData.facility = null;
-                    fetchFacilities(val);
-                  }"
-                  :disabled="props.readonly"
-                ></v-autocomplete>
-              </v-col>
-              <v-col cols="12" md="8">
-                <v-autocomplete
-                  :items="facilityList"
-                  v-model="formData.facility"
-                  item-title="facilityName"
-                  item-value="facilityCode"
-                  no-data-text="لطفا ابتدا نوع عقد رو انتخاب کنید"
-                  label="نوع محصول"
-                  variant="outlined"
-                  clearable
-                  return-object
-                  :rules="[required]"
-                  :disabled="props.readonly"
-                ></v-autocomplete>
+              <v-col cols="12">
+                <v-btn
+                  color="primary"
+                  variant="tonal"
+                  :disabled="props.readonly || (formData.approvalType !== 'ANNUAL_LIMIT' && contractTypeAndFacilityList.length >= 1)"
+                  class="mb-4"
+                  @click="showFacilityProductDialog = true"
+                >
+                  افزودن نوع عقد و محصول
+                </v-btn>
               </v-col>
             </v-row>
+            <v-data-table-virtual
+              v-if="facilitySelectionTableItems.length > 0"
+              :headers="[
+                { title: 'نوع عقد', key: 'contractTypeTitle', width: '250px' },
+                { title: 'نوع محصول', key: 'facilityTitle', width: '250px' },
+                { title: 'عملیات', key: 'actions', align: 'center', width: '100px' }
+              ]"
+              :items="facilitySelectionTableItems"
+              density="compact"
+              class="elevation-1 mb-4"
+              hide-default-footer
+              no-data-text="هیچ محصولی اضافه نشده است."
+            >
+              <template #item.actions="{ index }">
+                <v-tooltip location="top" text="حذف محصول">
+                  <template #activator="{ props: tooltipProps }">
+                    <v-btn
+                      :disabled="props.readonly"
+                      variant="text"
+                      size="small"
+                      color="error"
+                      v-bind="tooltipProps"
+                      @click="removeFacilitySelection(index)"
+                    >
+                      ❌
+                    </v-btn>
+                  </template>
+                </v-tooltip>
+              </template>
+            </v-data-table-virtual>
             <v-row>
               <v-col cols="12" md="2">
                 <v-text-field
@@ -231,19 +257,83 @@
                 />
               </v-col>
               <v-col cols="12" md="6">
-                  <v-checkbox
-                    :model-value="Boolean(formData.considerPreviousDebt)"
-                    @update:model-value="(value: any) => formData.considerPreviousDebt = Boolean(value)"
-                    label="بدهی قبلی لحاظ شود؟"
-                    density="comfortable"
-                    :disabled="props.readonly"
-                    v-if="formData.approvalType === 'ANNUAL_LIMIT'"
-                  />
-                </v-col>
+                <v-checkbox
+                  :model-value="Boolean(formData.considerPreviousDebt)"
+                  @update:model-value="(value: any) => (formData.considerPreviousDebt = Boolean(value))"
+                  label="بدهی قبلی لحاظ شود؟"
+                  density="comfortable"
+                  :disabled="props.readonly"
+                  v-if="formData.approvalType === 'ANNUAL_LIMIT'"
+                />
+              </v-col>
             </v-row>
             <v-row>
+              <v-col cols="12" md="4">
+                <v-text-field
+                  v-model="formData.durationMonth"
+                  label="تعداد اقساط"
+                  variant="outlined"
+                  density="comfortable"
+                  hide-details="auto"
+                  type="number"
+                  :disabled="props.readonly"
+                  :rules="[required]"
+                />
+              </v-col>
+              <v-col cols="12" md="4">
+                <v-text-field
+                  v-model="formData.frequency"
+                  label=" فاصله اقساط"
+                  variant="outlined"
+                  density="comfortable"
+                  hide-details="auto"
+                  type="number"
+                  :disabled="props.readonly"
+                  :rules="[required]"
+                />
+              </v-col>
+              <v-col cols="12" md="4">
+                <v-text-field
+                  v-model="formData.sitDuration"
+                  label="دوره تنفس"
+                  variant="outlined"
+                  density="comfortable"
+                  hide-details="auto"
+                  type="number"
+                  :disabled="props.readonly"
+                />
+              </v-col>
+            </v-row>
+            <v-row>
+              <v-col cols="12" md="4" v-if="props.period" class="my-3">
+                <v-text-field
+                  v-model="formData.expiryDays"
+                  label=" مدت اعتبار مصوبه"
+                  variant="outlined"
+                  :disabled="formData.approvalType !== 'CASE'"
+                  density="comfortable"
+                  hide-details="auto"
+                  type="number"
+                  :rules="[required]"
+                />
+              </v-col>
+              <v-col cols="12" md="12">
+                <v-textarea
+                  label="توضیحات"
+                  v-model="formData.other"
+                  variant="outlined"
+                  density="comfortable"
+                  hide-details="auto"
+                  :disabled="props.readonly"
+                />
+              </v-col>
+            </v-row>
+
+            <v-row>
               <v-col cols="12">
-                <v-btn color="primary" variant="tonal" :disabled="props.readonly" @click="showCollateralInputDialog = true" class="mb-4"> افزودن وثیقه </v-btn>
+                <v-btn color="primary" variant="tonal" :disabled="props.readonly" @click="showCollateralInputDialog = true" class="mb-4">
+                  افزودن وثیقه
+                </v-btn>
               </v-col>
             </v-row>
             <v-data-table-virtual
@@ -252,7 +342,6 @@
                 { title: 'نوع وثیقه', key: 'collateral.description', sortable: true, width: '250px' },
                 { title: 'مبلغ وثیقه', key: 'amount', sortable: true, align: 'end', width: '200px' },
                 { title: 'درصد پوشش', key: 'percent', sortable: true, align: 'end', width: '250px' },
-                { title: 'ارزش معادل وثیقه', key: 'equivalentValue', sortable: true, align: 'end', width: '250' },
                 { title: 'عملیات', key: 'actions', sortable: false, align: 'center', width: '100px' }
               ]"
               :items="collateralTableItems"
@@ -265,13 +354,19 @@
                 {{ formatNumberWithCommas(item.amount) }}
               </template>
               <template v-slot:item.percent="{ item }"> {{ item.percent }}%</template>
-              <template v-slot:item.equivalentValue="{ item }">
-                {{ item.equivalentValue.toLocaleString() }}
-              </template>
               <template v-slot:item.actions="{ index }">
                 <v-tooltip location="top" text="حذف وثیقه">
                   <template v-slot:activator="{ props: tooltipProps }">
-                    <v-btn :disabled="props.readonly" variant="text" size="small" color="error" v-bind="tooltipProps" @click="removeCollateralItem(index)"> ❌ </v-btn>
+                    <v-btn
+                      :disabled="props.readonly"
+                      variant="text"
+                      size="small"
+                      color="error"
+                      v-bind="tooltipProps"
+                      @click="removeCollateralItem(index)"
+                    >
+                      ❌
+                    </v-btn>
                   </template>
                 </v-tooltip>
               </template>
@@ -280,7 +375,16 @@
         </v-card-text>
         <v-card-actions>
           <div style="display: flex; justify-content: space-evenly; width: 100%">
-            <v-btn v-if="!props.readonly" color="primary" @click="saveFacility" :loading="loading" :disabled="!isFormValid || !collateralRequired">
+            <v-btn
+              v-if="!props.readonly"
+              color="primary"
+              @click="saveFacility"
+              :loading="loading"
+              :disabled="!isFormValid || !collateralRequired || !facilitySelectionValid"
+            >
+              {{ 'ذخیره' }}
+            </v-btn>
+            <v-btn v-if="props.period" color="primary" @click="savePeriodFacility" :loading="loading">
               {{ 'ذخیره' }}
             </v-btn>
             <v-btn v-if="!props.readonly" color="error" variant="text" @click="closeDialog"> انصراف</v-btn>
@@ -290,8 +394,28 @@
       </v-card>
     </v-dialog>
 
+    <FacilityProductDialog
+      v-model="showFacilityProductDialog"
+      :contract-types="contractTypes"
+      :existing-selections="contractTypeAndFacilityList"
+      :require-facility="formData.approvalType !== 'ANNUAL_LIMIT'"
+      @save="onFacilityProductDialogSave"
+    />
+
     <!-- CollateralInputDialog component -->
-    <CollateralInputDialog v-model="showCollateralInputDialog" :collateral-options="baseStore.collateral" @save="onCollateralDialogSave" />
+    <CollateralInputDialog
+      v-model="showCollateralInputDialog"
+      :collateral-options="baseStore.collateral"
+      :existing-collaterals="selectedCollaterals.map((item) => item.collateral)"
+      @save="onCollateralDialogSave"
+      @error="
+        (msg) => {
+          error = msg;
+          snackbarColor = 'error';
+          showError = true;
+        }
+      "
+    />
 
     <!-- Confirmation Dialog -->
     <v-dialog v-model="showDeleteConfirm" max-width="400">
@@ -306,26 +430,28 @@
       </v-card>
     </v-dialog>
 
-    <!-- Error Snackbar -->
-    <v-snackbar v-model="showError" color="error" timeout="3000">
+    <!-- Error/Success Snackbar -->
+    <v-snackbar v-model="showError" :color="snackbarColor" timeout="3000">
       {{ error }}
     </v-snackbar>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, onMounted, computed, watch } from 'vue';
-import { IconTrash, IconX, IconPencil } from '@tabler/icons-vue';
+import CollateralInputDialog from '@/components/approval/CollateralInputDialog.vue';
+import FacilityProductDialog from '@/components/approval/FacilityProductDialog.vue';
 import { ApprovalTypeOptions } from '@/constants/enums/approval';
-import { useBaseStore } from '@/stores/base';
 import { RepaymentTypeOptions } from '@/constants/enums/repaymentType';
 import { api } from '@/services/api';
-import MoneyInput from '@/components/shared/MoneyInput.vue';
 import { useApprovalStore } from '@/stores/approval';
-import type { CollateralDto, ContractType, FacilitiesRequest, FacilityDto } from '@/types/approval/approvalType';
-import CollateralInputDialog from '@/components/approval/CollateralInputDialog.vue';
-import { formatNumberWithCommas } from '@/utils/number-formatter';
+import { useBaseStore } from '@/stores/base';
 import { useCustomizerStore } from '@/stores/customizer';
+import type { CollateralDto, ContractType, FacilitiesRequest, FacilityDto, FacilitySelection } from '@/types/approval/approvalType';
+import { DateConverter } from '@/utils/date-convertor';
+import { formatNumberWithCommas } from '@/utils/number-formatter';
+import { MoneyInput } from '@amirjalili1374/ui-kit';
+import { IconPencil, IconTrash, IconX } from '@tabler/icons-vue';
+import { computed, onMounted, reactive, ref, watch } from 'vue';
 const customizerStore = useCustomizerStore();
 const baseStore = useBaseStore();
 const approvalStore = useApprovalStore();
@@ -333,13 +459,16 @@ const dialog = ref(false);
 const form = ref();
 const isFormValid = ref(false);
 const facilities = ref<FacilitiesRequest[]>([]);
+const isInitializingForm = ref(false);
 const isEditing = ref(false);
 const editingId = ref<number | null>(null);
 const showCollateralInputDialog = ref(false);
+const showFacilityProductDialog = ref(false);
 const showDeleteConfirm = ref(false);
 const collateralToDelete = ref<number | null>(null);
 const error = ref('');
 const showError = ref(false);
+const snackbarColor = ref<'error' | 'success'>('error');
 const selectedCollaterals = ref<
   Array<{
     collateral: CollateralDto;
@@ -349,18 +478,19 @@ const selectedCollaterals = ref<
 >([]);
 const required = (v: any) => !!v || 'این فیلد الزامی است';
 const contractTypes = ref<ContractType[]>([]);
-const facilityList = ref<FacilityDto[]>([]);
+const contractTypeAndFacilityList = ref<FacilitySelection[]>([]);
 const collateralTableItems = computed(() =>
   selectedCollaterals.value.map((item) => ({
     ...item,
     equivalentValue: (item.amount * item.percent) / 100
   }))
 );
-const percentRule = (v: string) =>  (Number(v) >= 0 && Number(v) <= 100) || 'درصد باید بین 1 تا 100 باشد';
+const percentRule = (v: string) => (Number(v) >= 0 && Number(v) <= 100) || 'درصد باید بین 1 تا 100 باشد';
 
 const props = defineProps<{
   loading?: boolean;
   readonly?: boolean;
+  period?: boolean;
 }>();
 
 // Computed property for disabled state
@@ -372,6 +502,17 @@ const emit = defineEmits<{
   (e: 'update:facilities', facilities: FacilitiesRequest[]): void;
 }>();
 const collateralRequired = computed(() => selectedCollaterals.value.length > 0);
+const expiryDateValid = computed(() => formData.expiryDays && String(formData.expiryDays).trim() !== '');
+
+const facilitySelectionTableItems = computed(() =>
+  contractTypeAndFacilityList.value
+    .filter((i) => i.contractType)
+    .map((i) => ({
+      contractTypeTitle: i.contractType?.longTitle || '-',
+      facilityTitle: i.facility?.facilityName || '---'
+    }))
+);
+
 const formData = reactive({
   approvalType: '',
   currency: '',
@@ -386,21 +527,44 @@ const formData = reactive({
   advancePayment: '',
   contractType: null as ContractType | null,
   facility: null as FacilityDto | null,
-  considerPreviousDebt: false
+  considerPreviousDebt: false,
+  expiryDays: '',
+  sitDuration: '',
+  frequency: '',
+  durationMonth: '',
+  other: ''
 });
 
-const headers = [
-  { title: 'نوع مصوبه', key: 'approvalType', width: '200px' },
-  { title: 'نوع ارز', key: 'currency', width: '200px' },
-  { title: 'نوع عقد', key: 'contractType', width: '200px' },
-  { title: 'نوع محصول', key: 'facility', width: '200px' },
-  { title: 'نحوه بازپرداخت', key: 'repaymentType', width: '250px' },
-  { title: 'نرخ ترجیحی', key: 'preferentialRate', width: '200px' },
-  { title: 'پیش دریافت', key: 'advancePayment', width: '250px' },
-  { title: 'مدت (روز)', key: 'durationDay', width: '200px' },
-  { title: 'مبلغ', key: 'amount', width: '200px' },
-  { title: 'عملیات', key: 'actions', align: 'center', width: '100px' }
-];
+const requiresFacilitySelection = computed(() => formData.approvalType === 'ANNUAL_LIMIT');
+const facilitySelectionValid = computed(() => {
+  if (formData.approvalType === 'ANNUAL_LIMIT') {
+    return contractTypeAndFacilityList.value.length > 0;
+  }
+
+  return contractTypeAndFacilityList.value.some((i) => i.contractType && i.facility);
+});
+const headers = computed(() => {
+  const baseHeaders = [
+    { title: 'نوع مصوبه', key: 'approvalType', width: '200px' },
+    { title: 'نوع ارز', key: 'currency', width: '200px' },
+    { title: 'نوع عقد', key: 'contractType', width: '400px' },
+    { title: 'نوع محصول', key: 'facility', width: '500px' },
+    { title: 'نحوه بازپرداخت', key: 'repaymentType', width: '200px' },
+    { title: 'نرخ ترجیحی', key: 'preferentialRate', width: '200px' },
+    { title: 'پیش دریافت', key: 'advancePayment', width: '200px' },
+    { title: 'مدت (روز)', key: 'durationDay', width: '200px' },
+    { title: 'مبلغ', key: 'amount', width: '50px' }
+  ];
+
+  // Conditionally add expiry date column
+  if (props.period) {
+    baseHeaders.push({ title: 'تاریخ انقضا', key: 'expiryDate', width: '200px' });
+  }
+
+  baseHeaders.push({ title: 'عملیات', key: 'actions', align: 'center', width: '50px' } as any);
+
+  return baseHeaders;
+});
 
 const onCollateralDialogSave = (data: { collateral: CollateralDto | null; amount: string; percent: string }) => {
   if (!data.collateral) {
@@ -413,11 +577,48 @@ const onCollateralDialogSave = (data: { collateral: CollateralDto | null; amount
     const percentValue = parseFloat(data.percent);
     if (isNaN(percentValue) || percentValue < 0 || percentValue > 100) throw new Error('درصد ارزش گذاری باید بین 0 تا 100 باشد');
     const newCollateralEntry = { collateral: data.collateral, amount: amountValue, percent: percentValue };
+    selectedCollaterals.value.map((item: { collateral: CollateralDto; amount: number; percent: number }) => {
+      if (newCollateralEntry.collateral.collateralTypeCode == item.collateral.collateralTypeCode)
+        throw new Error('نمیتوانید وثیقه تکراری ثبت کنید');
+    });
     selectedCollaterals.value = [...selectedCollaterals.value, newCollateralEntry];
     showCollateralInputDialog.value = false;
   } catch (err) {
     error.value = err instanceof Error ? err.message : 'خطا در افزودن وثیقه';
     showError.value = true;
+  }
+};
+
+const onFacilityProductDialogSave = (payload: FacilitySelection) => {
+  if (requiresFacilitySelection.value) {
+    contractTypeAndFacilityList.value = [...contractTypeAndFacilityList.value, payload];
+  } else {
+    contractTypeAndFacilityList.value = [payload];
+  }
+
+  if (!requiresFacilitySelection.value || contractTypeAndFacilityList.value.length === 1) {
+    formData.contractType = payload.contractType;
+    formData.facility = payload.facility;
+  }
+
+  showFacilityProductDialog.value = false;
+};
+
+const removeFacilitySelection = (index: number) => {
+  contractTypeAndFacilityList.value = contractTypeAndFacilityList.value.filter((_, i) => i !== index);
+
+  if (requiresFacilitySelection.value) {
+    if (contractTypeAndFacilityList.value.length > 0) {
+      const primary = contractTypeAndFacilityList.value[0];
+      formData.contractType = primary.contractType;
+      formData.facility = primary.facility;
+    } else {
+      formData.contractType = null;
+      formData.facility = null;
+    }
+  } else if (contractTypeAndFacilityList.value.length === 0) {
+    formData.contractType = null;
+    formData.facility = null;
   }
 };
 
@@ -463,14 +664,44 @@ const dayCalculate = async () => {
   }
 };
 
-  // Dynamic suffix based on currency code
-  const dynamicSuffix = computed(() => {
-    return formData.currency === 'IRR' ? ' میلیون ریال' : '';
-  });
+// Dynamic suffix based on currency code
+const dynamicSuffix = computed(() => {
+  return formData.currency === 'IRR' ? ' ریال' : '';
+});
+
+watch(
+  () => formData.approvalType,
+  (newVal, oldVal) => {
+    if (newVal === oldVal || isInitializingForm.value) {
+      return;
+    }
+
+    if (newVal === 'ANNUAL_LIMIT') {
+      return;
+    } else {
+      if (contractTypeAndFacilityList.value.length > 1) {
+        contractTypeAndFacilityList.value = [contractTypeAndFacilityList.value[0]];
+      }
+      if (contractTypeAndFacilityList.value.length > 0) {
+        formData.contractType = contractTypeAndFacilityList.value[0].contractType;
+        formData.facility = contractTypeAndFacilityList.value[0].facility;
+      } else {
+        formData.contractType = null;
+        formData.facility = null;
+      }
+    }
+  }
+);
 
 async function openDialog() {
+  if (facilities.value.length >= 4) {
+    error.value = 'حداکثر ۴ تسهیلات قابل ثبت است.';
+    showError.value = true;
+    return;
+  }
   isEditing.value = false;
   editingId.value = null;
+  form.value?.resetValidation();
   dialog.value = true;
 }
 
@@ -480,15 +711,24 @@ function closeDialog() {
 }
 
 function resetForm() {
+  isInitializingForm.value = true;
   formData.amount = 0;
   formData.repaymentType = '';
+  formData.contractType = null;
+  formData.facility = null;
+  formData.expiryDays = '';
   selectedCollaterals.value = [];
+  contractTypeAndFacilityList.value = [];
   form.value?.reset();
+  isInitializingForm.value = false;
+  formData.other = '';
 }
 
 function editItem(item: FacilitiesRequest) {
+  isInitializingForm.value = true;
   isEditing.value = true;
   editingId.value = item.id;
+
   formData.approvalType = item.approvalType || '';
   formData.currency = item.currency;
   formData.amount = item.amount;
@@ -496,56 +736,146 @@ function editItem(item: FacilitiesRequest) {
   formData.year = item.year || '';
   formData.month = item.month || '';
   formData.day = item.day || '';
+  formData.expiryDays = item.expiryDays ? String(item.expiryDays) : '';
   formData.durationDay = item.durationDay || '';
+  formData.frequency = item.frequency || '';
+  formData.sitDuration = item.sitDuration || '';
+  formData.durationMonth = item.durationMonth || '';
+  formData.other = item.other || '';
+
   selectedCollaterals.value = item.collaterals ? item.collaterals : [];
-  formData.contractType = item.contractType || null;
-  formData.facility = item.facility || null;
+
+  const existingSelections =
+    Array.isArray(item.contractTypeAndFacilityList) && item.contractTypeAndFacilityList.length > 0
+      ? item.contractTypeAndFacilityList
+      : item.contractType
+        ? [{ contractType: item.contractType, facility: item.facility || null }]
+        : [];
+
+  contractTypeAndFacilityList.value = existingSelections.map((selection) => ({
+    contractType: selection.contractType || null,
+    facility: selection.facility || null
+  }));
+
+  const primarySelection = contractTypeAndFacilityList.value[0];
+
+  if (item.approvalType === 'ANNUAL_LIMIT') {
+    formData.contractType = primarySelection?.contractType || null;
+    formData.facility = primarySelection?.facility || null;
+  } else {
+    formData.contractType = primarySelection?.contractType || item.contractType || null;
+    formData.facility = primarySelection?.facility || item.facility || null;
+
+    if (contractTypeAndFacilityList.value.length > 1) {
+      contractTypeAndFacilityList.value = [contractTypeAndFacilityList.value[0]];
+    }
+  }
+
   formData.preferentialRate = item.preferentialRate;
   formData.advancePayment = item.advancePayment;
   formData.considerPreviousDebt = item.considerPreviousDebt;
+
   dialog.value = true;
+  isInitializingForm.value = false;
 }
 
 function saveFacility() {
-  if (!isFormValid.value) return;
+  if (!isFormValid.value) {
+    return;
+  }
+
+  if (!facilitySelectionValid.value) {
+    if (requiresFacilitySelection.value) {
+      error.value = 'حداقل یک ترکیب عقد و محصول باید انتخاب شود.';
+      showError.value = true;
+    }
+    return;
+  }
+
+  if (requiresFacilitySelection.value) {
+    if (contractTypeAndFacilityList.value.length === 0) {
+      error.value = 'حداقل یک ترکیب عقد و محصول باید انتخاب شود.';
+      showError.value = true;
+      return;
+    }
+    const primarySelection = contractTypeAndFacilityList.value[0];
+    formData.contractType = primarySelection.contractType;
+    formData.facility = primarySelection.facility;
+  } else if (contractTypeAndFacilityList.value.length > 0) {
+    const primarySelection = contractTypeAndFacilityList.value[0];
+    formData.contractType = primarySelection.contractType;
+    formData.facility = primarySelection.facility;
+  }
+  const base_id = editingId.value ?? Date.now();
+
   const facilityData: FacilitiesRequest = {
-    id: editingId.value || Date.now(),
+    id: base_id,
     ...formData,
-    preferentialRate: formData.preferentialRate || '0',
+    preferentialRate: formData.preferentialRate,
     contractType: formData.contractType || ({} as ContractType),
     facility: formData.facility || ({} as FacilityDto),
-    collaterals: selectedCollaterals.value
+    collaterals: selectedCollaterals.value,
+    contractTypeAndFacilityList: contractTypeAndFacilityList.value.length
+      ? contractTypeAndFacilityList.value.map((selection) => ({
+          contractType: selection.contractType,
+          facility: selection.facility
+        }))
+      : undefined
   };
   if (isEditing.value) {
-    const index = facilities.value.findIndex((f) => f.id === editingId.value);
-    if (index !== -1) {
-      facilities.value[index] = facilityData;
+    const targetId = editingId.value;
+    if (targetId !== null && facilities.value.some((f) => f.id === targetId)) {
+      facilities.value = facilities.value.map((f) => (f.id === targetId ? facilityData : f));
       emit('edit', facilityData);
     }
   } else {
-    facilities.value.push(facilityData);
+    // Push locally so the first create immediately appears in the table
+    facilities.value = [...facilities.value, facilityData];
     emit('save', facilityData);
   }
   closeDialog();
 }
 
-function deleteItem(item: FacilitiesRequest) {
-  const index = facilities.value.findIndex((f) => f.id === item.id);
-  if (index !== -1) {
-    facilities.value.splice(index, 1);
-    emit('delete', item);
+async function savePeriodFacility() {
+  try {
+    const expiryDateData: any = {
+      id: editingId.value,
+      expiryDays: Number(formData.expiryDays)
+    };
+    const response = await api.cartable.saveExpiryDate(expiryDateData);
+    if (response.status === 200) {
+      error.value = 'مدت اعتبار مصوبه با موفقیت ذخیره شد';
+      snackbarColor.value = 'success';
+      showError.value = true;
+
+      // Find the updated facility and emit edit event
+      const updatedFacility = facilities.value.find((f) => f.id === editingId.value);
+      if (updatedFacility) {
+        const facilityData: FacilitiesRequest = {
+          ...updatedFacility,
+          expiryDays: String(formData.expiryDays)
+        };
+        emit('edit', facilityData);
+      }
+
+      closeDialog();
+    } else {
+      error.value = 'خطا در ذخیره مدت اعتبار مصوبه';
+      snackbarColor.value = 'error';
+      showError.value = true;
+    }
+  } catch (err: any) {
+    error.value = err?.message || 'خطا در ذخیره مدت اعتبار مصوبه';
+    snackbarColor.value = 'error';
+    showError.value = true;
   }
 }
 
-async function fetchFacilities(newContractType: ContractType | null) {
-  if (!newContractType) return;
-  try {
-    const res = await api.approval.getFacilities(newContractType.coreId, 'ContractCode');
-    facilityList.value = res.data.facilityDtoList || [];
-  } catch (err) {
-    error.value = 'خطا در دریافت لیست تسهیلات';
-    showError.value = true;
-    console.error('Error fetching facilities:', err);
+function deleteItem(item: FacilitiesRequest) {
+  const index = facilities.value.findIndex((f) => f.id === item.id);
+  if (index !== -1) {
+    facilities.value = facilities.value.filter((f) => f.id !== item.id);
+    emit('delete', item);
   }
 }
 
@@ -558,8 +888,9 @@ onMounted(async () => {
   try {
     const res = await api.approval.getContractType('ContractCode');
     contractTypes.value = res.data.generalParameterList || [];
-    if (approvalStore.loanRequestDetailList?.facilities && !isObjectEmpty(approvalStore.loanRequestDetailList.facilities)) {
-      facilities.value = [approvalStore.loanRequestDetailList.facilities];
+    const storeFacilities = approvalStore.loanRequestDetailList?.facilities as FacilitiesRequest[] | undefined;
+    if (Array.isArray(storeFacilities) && storeFacilities.length > 0) {
+      facilities.value = storeFacilities;
     }
   } catch (err) {
     error.value = 'خطا در دریافت انواع قرارداد';
@@ -569,21 +900,23 @@ onMounted(async () => {
 });
 
 watch(
-  facilities,
+  () => approvalStore.loanRequestDetailList?.facilities,
   (newVal) => {
-    emit('update:facilities', newVal);
+    const arr = newVal as FacilitiesRequest[] | undefined;
+    if (Array.isArray(arr)) {
+      facilities.value = arr;
+    }
   },
-  { deep: true }
+  { immediate: false }
 );
+
+watch(facilities, (newVal) => {
+  emit('update:facilities', newVal);
+});
 
 defineExpose({ facilities });
 </script>
 
 <style lang="scss" scoped>
 @import '@/scss/components/approval';
-
-:deep(th) {
-  background-color: rgb(var(--v-theme-containerBg)) !important;
-  font-weight: 600;
-}
 </style>

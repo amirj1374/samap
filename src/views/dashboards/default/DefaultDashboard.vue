@@ -10,8 +10,7 @@ import TotalPay from '@/views/dashboards/default/components/TotalPay.vue';
 
 <template>
   <v-row>
-
-<!--   first row-->
+    <!--   first row-->
 
     <v-col cols="12" md="4">
       <TotalOrder />
@@ -25,15 +24,15 @@ import TotalPay from '@/views/dashboards/default/components/TotalPay.vue';
       <TotalPay />
     </v-col>
 
-<!--    second row-->
+    <!--    second row-->
 
     <v-col cols="12" md="12">
       <TotalIncome />
     </v-col>
 
     <v-col cols="12" lg="8">
-      <TotalGrowth />
-    </v-col>`
+      <TotalGrowth /> </v-col
+    >`
 
     <v-col cols="12" lg="4">
       <PopularStocks />

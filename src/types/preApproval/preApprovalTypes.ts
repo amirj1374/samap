@@ -4,28 +4,49 @@ export interface CreditApprovalFinancialSummaryDTO {
   updatedAt: string | null;
   createdBy: string | null;
   updatedBy: string | null;
+
   id: number | null;
   cartableId: number | null;
-  employmentCount: number;
-  exportValue: number;
-  operatingRevenue: number;
-  operatingCosts: number;
-  goodsPurchased: number;
-  operatingProfit: number;
-  netProfit: number;
-  currentRatio: number;
-  otherRatio: number;
-  tradeReceivables: number;
-  inventoryValue: number;
-  totalAssets: number;
-  shareholdersEquity: number;
-  retainedEarnings: number;
-  debtRatio: number;
+
+  employmentCount: number | null;
+  exportValue: number | null;
+  operatingRevenue: number | null;
+  operatingCosts: number | null;
+  goodsPurchased: number | null;
+  operatingProfit: number | null;
+  netProfit: number | null;
+
+  currentRatio: number | null;
+  otherRatio: number | null;
+
+  tradeReceivables: number | null;
+  inventoryValue: number | null;
+  totalAssets: number | null;
+  shareholdersEquity: number | null;
+  retainedEarnings: number | null;
+
+  debtRatio: number | null;
+
   hasReturnedChecks: boolean;
-  guaranteeOutstanding: number;
-  creditOutstanding: number;
-  debtOutstanding: number;
-  lastVisit: string;
+
+  guaranteeOutstanding: number | null;
+  creditOutstanding: number | null;
+  debtOutstanding: number | null;
+
+  lastVisit: string | null;
+
+  netSales: number | null;
+  tradeAndOtherPayables: number | null;
+  receivedFinancialFacilities: number | null;
+  financialSummaryYear: number | null;
+  activityLicenses: string | '';
+  ownership: string | '';
+
+  startCreditActivityDate: string | null;
+
+  majorShareholders: string;
+  boardMembers: string;
+  paidUpCapitalPercentage: number | null;
 }
 
 export interface ApplicantRequestDTO {
@@ -34,7 +55,7 @@ export interface ApplicantRequestDTO {
   reqDescription: string;
 }
 export interface ConditionsDTO {
-  otherConditionsAndObservations: string
+  otherConditionsAndObservations: string;
 }
 export interface CreditApprovalLastDecisionDTO {
   createdAt: string | null;

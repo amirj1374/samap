@@ -1,3 +1,5 @@
+import type { CreditContractType } from '@/types/enums/global';
+
 export interface CustomerDto {
   createdAt?: string;
   updatedAt?: string;
@@ -68,7 +70,11 @@ export interface GreenLicense {
   approvalType: string;
   currency: string;
   amount: number;
+  expiryDays: string;
+  other: string;
   collaterals: Collaterals[];
+  expiryDate: string;
+  expiryDay:string
 }
 
 export interface Collaterals {
@@ -293,10 +299,10 @@ export interface Collateral {
 
 export interface LoanRequestDetail {
   summaryRequest: SummaryDto;
-  facilities: FacilitiesRequest;
-  guarantee: GuaranteeRequest;
-  lc: LcRequest;
-  greenLicense: GreenLicense;
+  facilities: FacilitiesRequest[];
+  guarantee: GuaranteeRequest[];
+  lc: LcRequest[];
+  greenLicense: GreenLicense[];
 }
 
 export interface FacilitiesRequest {
@@ -314,8 +320,25 @@ export interface FacilitiesRequest {
   advancePayment: string;
   contractType: ContractType;
   facility?: FacilityDto;
+  contractTypeAndFacilityList?: FacilitySelection[];
   considerPreviousDebt: boolean;
+  expiryDays: string;
+  sitDuration: string;
+  frequency: string;
+  durationMonth: string;
+  other?: string;
 }
+
+export interface FacilitySelection {
+  facility: FacilityDto | null
+  contractType: ContractType | null
+}
+
+interface FacilitySelectionPayload {
+  contractType: ContractType;
+  facility: FacilityDto | null;
+}
+
 
 export interface GuaranteeRequest {
   id: number;
@@ -330,6 +353,11 @@ export interface GuaranteeRequest {
   percentDeposit: string;
   contractType: ContractType;
   facility?: FacilityDto;
+  expiryDays?: string;
+  other?: string;
+  contractTypeAndFacilityList?: Array<{
+    contractType: ContractType;
+  }>;
   considerPreviousDebt: boolean;
 }
 
@@ -341,12 +369,13 @@ export interface LcRequest {
   year?: string;
   month?: string;
   day?: string;
-  creditType: string;
   durationDay?: string;
   collaterals: Collaterals[];
   intermediatePayment: string;
   advancePayment: string;
-  lcContractType: string;
+  creditContractType: CreditContractType[];
+  expiryDays: string;
+  other: string;
 }
 
 export interface ContractType {
@@ -447,7 +476,7 @@ export interface BranchDto {
 
 export interface RecentlyApprovalDTO {
   recentApprovalsDesc: string;
-  remainDebtParsian: string;
+  remainDebtParsian: number | null;
   creditEstimation: string;
 }
 
@@ -462,4 +491,9 @@ export interface ApprovalRequest {
   requestDate: string;
   status: string;
   trackingCode: string;
+}
+
+export interface ExpiryDateDTO {
+  id: number;
+  expiryDate: string;
 }

@@ -1,10 +1,10 @@
 <script lang="ts" setup>
-import { computed, ref, onMounted } from 'vue';
 import { api } from '@/services/api';
-import type { FetchGuarantorPayload, GuarantorDto, SaveGeneralPayload, GuarantorInfoDTO } from '@/types/approval/approvalType';
 import { useApprovalStore } from '@/stores/approval';
 import { useCustomizerStore } from '@/stores/customizer';
+import type { FetchGuarantorPayload, GuarantorDto, GuarantorInfoDTO, SaveGeneralPayload } from '@/types/approval/approvalType';
 import { IconRefresh } from '@tabler/icons-vue';
+import { computed, onMounted, ref } from 'vue';
 const customizerStore = useCustomizerStore();
 const approvalStore = useApprovalStore();
 const dialog = ref(false);
@@ -23,13 +23,13 @@ const searchTypes = ref<{ title: string; value: AllowedStatus }[]>([
   { title: 'کدملی', value: 'nationalCode' }
 ]);
 const headers = ref([
-  { title: 'نام ضامن', key: 'guarantorName', align: 'center' },
-  { title: 'کدملی / شناسه ملی', key: 'nationalCode', align: 'left' },
+  { title: 'نام ضامن', key: 'guarantorName', align: 'center' as const },
+  { title: 'کدملی / شناسه ملی', key: 'nationalCode', align: 'start' as const },
   { title: 'تاریخ', key: 'createdAt', isDate: true },
   { title: 'رتبه', key: 'label' },
   { title: 'امتیاز مشتری', key: 'value' },
   { title: 'وضعیت استعلام', key: 'sapInquiryStatus' },
-  { title: 'عملیات', key: 'actions', align: 'center' }
+  { title: 'عملیات', key: 'actions', align: 'center' as const }
 ]);
 
 // initial data
@@ -188,12 +188,12 @@ const submitData = async () => {
       success.value = response.data.trackingCode;
       approvalStore.setLoanRequestId(response.data.loanRequestId);
       approvalStore.setTrackingCode(response.data.trackingCode);
-      
+
       // Only show dialog if we didn't have a trackingCode before
       if (!hasExistingTrackingCode) {
         dialog.value = true;
       }
-      
+
       // Return success without waiting for dialog to close
       return data.value;
     } else {
@@ -255,7 +255,13 @@ defineExpose({ submitData });
           />
         </v-col>
         <v-col v-if="searchParam === 'cif'" cols="12" md="3">
-          <v-text-field v-model="formData.cif" label="شماره مشتری" variant="outlined" density="comfortable" :disabled="approvalStore.loanRequestStatus === 'CORRECT_FROM_REGION'" />
+          <v-text-field
+            v-model="formData.cif"
+            label="شماره مشتری"
+            variant="outlined"
+            density="comfortable"
+            :disabled="approvalStore.loanRequestStatus === 'CORRECT_FROM_REGION'"
+          />
         </v-col>
         <v-col v-if="searchParam === 'nationalCode'" cols="12" md="3">
           <v-text-field
@@ -270,10 +276,24 @@ defineExpose({ submitData });
         </v-col>
 
         <v-col v-if="hideInput" cols="12" md="4">
-          <v-text-field v-model="formData.GuarantorName" label="نام و نام خانوادگی" variant="outlined" density="comfortable" :disabled="approvalStore.loanRequestStatus === 'CORRECT_FROM_REGION'" />
+          <v-text-field
+            v-model="formData.GuarantorName"
+            label="نام و نام خانوادگی"
+            variant="outlined"
+            density="comfortable"
+            :disabled="approvalStore.loanRequestStatus === 'CORRECT_FROM_REGION'"
+          />
         </v-col>
         <v-col cols="12" md="12" class="text-center">
-          <v-btn color="secondary" @click="addGuarantor" type="button" :loading="customizerStore.loading" :disabled="approvalStore.loanRequestStatus === 'CORRECT_FROM_REGION'"> جستجو</v-btn>
+          <v-btn
+            color="secondary"
+            @click="addGuarantor"
+            type="button"
+            :loading="customizerStore.loading"
+            :disabled="approvalStore.loanRequestStatus === 'CORRECT_FROM_REGION'"
+          >
+            جستجو</v-btn
+          >
         </v-col>
         <v-col cols="12" md="12">
           <v-data-table
@@ -292,10 +312,12 @@ defineExpose({ submitData });
               </v-chip>
             </template>
             <template v-slot:item.createdAt="{ item }">
-              {{ new Date(item.createdAt).toLocaleDateString('fa-IR') }}
+              {{ item.createdAt ? new Date(item.createdAt).toLocaleDateString('fa-IR') : '-' }}
             </template>
             <template v-slot:item.actions="{ item }">
-              <v-btn size="x-small" @click="deleteGuarantor(item)" :disabled="approvalStore.loanRequestStatus === 'CORRECT_FROM_REGION'"> ❌حذف</v-btn>
+              <v-btn size="x-small" @click="deleteGuarantor(item)" :disabled="approvalStore.loanRequestStatus === 'CORRECT_FROM_REGION'">
+                ❌حذف</v-btn
+              >
             </template>
           </v-data-table>
         </v-col>

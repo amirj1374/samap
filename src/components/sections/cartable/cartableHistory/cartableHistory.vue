@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import CustomDataTable from '@/components/shared/CustomDataTable.vue';
+import { CustomDataTable } from '@amirjalili1374/ui-kit';
 import { ref } from 'vue';
 import { ActionTypeOptions, RoleTypeOptions } from '@/types/enums/global';
+import { DateConverter } from '@/utils/date-convertor';
 const props = defineProps<{
   item: any;
   onSuccess?: () => void;
@@ -16,14 +17,14 @@ const header = ref([
     editable: true,
     translate: true,
     options: ActionTypeOptions,
-    width: 200,
+    width: 200
   },
   {
     title: 'توضیحات',
     key: 'comments',
     sortable: true,
     editable: true,
-    width: 200,
+    width: 200
   },
   {
     title: 'نقش',
@@ -31,44 +32,48 @@ const header = ref([
     sortable: true,
     width: 200,
     translate: true,
-    options: RoleTypeOptions,
+    options: RoleTypeOptions
   },
   {
     title: 'ایجاد شده توسط',
     key: 'createdBy',
     sortable: true,
-    width: 200,
+    width: 200
   },
   {
     title: 'تاریخ ایجاد',
     key: 'createdAt',
     sortable: true,
-    isDate: true,
     width: 200,
+    formatter: (value: any, item: any) => {
+      return `${new Date(value).toLocaleTimeString('fa-IR', {
+        hour: '2-digit',
+        minute: '2-digit'
+      })} -- ${DateConverter.toShamsi(value)}`;
+    }
   },
   {
     title: 'ویرایش شده توسط',
     key: 'updatedBy',
     sortable: true,
-    width: 200,
+    width: 200
   },
   {
     title: 'تاریخ ویرایش',
     key: 'updatedAt',
     sortable: true,
     width: 200,
-    isDate: true,
-
+    formatter: (value: any, item: any) => {
+      return `${new Date(value).toLocaleTimeString('fa-IR', {
+        hour: '2-digit',
+        minute: '2-digit'
+      })} -- ${DateConverter.toShamsi(value)}`;
+    }
   }
 ]);
 </script>
 
 <template>
   <!-- Custom Data Table Component -->
-  <CustomDataTable
-    :apiResource="`cartable/${id}/history`"
-    :headers="header"
-    :auto-fetch="true"
-    :height="300"
-  />
+  <CustomDataTable :apiResource="`back/api/v1/cartable/${id}/history`" :headers="header" :auto-fetch="true" :height="300" />
 </template>

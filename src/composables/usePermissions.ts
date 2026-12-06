@@ -56,12 +56,12 @@ export function usePermissions() {
     hasAnyLotusRole,
     hasRole,
     hasLotusRole,
-    
+
     // Computed properties
     userRoles,
     userLotusRoles,
     isUserInfoLoaded,
-    
+
     // Common permission checks
     canCreateApproval,
     canEditApproval,
@@ -71,4 +71,4 @@ export function usePermissions() {
     canViewApprovalHistory,
     canCreateFlowManagement
   };
-} 
+}

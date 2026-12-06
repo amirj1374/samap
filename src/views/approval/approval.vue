@@ -1,12 +1,12 @@
 <script lang="ts" setup>
-import { ref, computed, defineAsyncComponent, onMounted, onBeforeUnmount, watch } from 'vue';
-import { useRoute, useRouter } from 'vue-router';
+import { AppStepper } from '@amirjalili1374/ui-kit';
 import { api } from '@/services/api';
 import { useApprovalStore } from '@/stores/approval';
-import AppStepper from '@/components/common/AppStepper.vue';
 import { useBaseStore } from '@/stores/base';
-import type { GuarantorInfoDTO, SaveGeneralPayload } from '@/types/approval/approvalType';
 import { useCustomizerStore } from '@/stores/customizer';
+import type { GuarantorInfoDTO, SaveGeneralPayload } from '@/types/approval/approvalType';
+import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
 
 const router = useRouter();
 const approvalStore = useApprovalStore();
@@ -158,18 +158,19 @@ const handleSave = async () => {
       loanRequestId: approvalStore.loanRequestId,
       trackingCode: approvalStore.trackingCode
     };
-    
+
     const res = await api.approval.saveGeneral(payload);
     if (res.status === 200) {
-      customizerStore.loading = false
-      showSuccess.value = true
-      successMessage.value = 'مصوبه با موفقیت بروزرسانی شد'
+      customizerStore.loading = false;
+      showSuccess.value = true;
+      successMessage.value = 'مصوبه با موفقیت بروزرسانی شد';
       await router.push('/approval/edit');
     }
   } catch (err) {
     console.error('Error in handleSave:', err);
     error.value = typeof err === 'string' ? err : err && (err as any).message ? (err as any).message : 'خطا در ذخیره‌سازی اطلاعات';
     showError.value = true;
+    customizerStore.loading = false;
   } finally {
     submitting.value = false;
     customizerStore.loading = false;
@@ -227,10 +228,10 @@ onBeforeUnmount(() => {
 
   <div class="actions">
     <div class="d-flex gap-2" v-if="stepper < totalSteps">
-      <v-btn v-if="id && approvalStore.trackingCode" color="primary" @click="handleSave" :loading="submitting"> ذخیره و خروج</v-btn>
-      <v-btn color="secondary" @click="handleSubmit" :loading="submitting"> مرحله بعد</v-btn>
+      <v-btn v-if="id && approvalStore.trackingCode" color="primary" @click="handleSave" :loading="submitting">ذخیره و خروج</v-btn>
+      <v-btn color="success" @click="handleSubmit" :loading="submitting">مرحله بعد</v-btn>
     </div>
-    <v-btn v-else color="secondary" @click="handleCartable" :loading="submitting"> ایجاد کارتابل</v-btn>
+    <v-btn v-else color="secondary" @click="handleCartable" :loading="submitting">ایجاد کارتابل</v-btn>
     <v-chip v-if="approvalStore.trackingCode" size="x-large" color="secondary" variant="tonal" readonly>
       کد درخواست : {{ approvalStore.trackingCode }}</v-chip
     >

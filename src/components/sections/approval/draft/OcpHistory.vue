@@ -1,8 +1,7 @@
 <script setup lang="ts">
-import CustomDataTable from '@/components/shared/CustomDataTable.vue';
-import { ref, computed } from 'vue';
+import { CustomDataTable } from '@amirjalili1374/ui-kit';
+import { ref, computed, watch } from 'vue';
 import { useApprovalStore } from '@/stores/approval';
-import { IconAlertCircle, IconCircleCheck } from '@tabler/icons-vue';
 
 // Define props
 interface Props {
@@ -15,7 +14,13 @@ const props = withDefaults(defineProps<Props>(), {
 
 const isDialogActive = ref(false);
 const error = ref<string | null>(null);
-const approvalStore = useApprovalStore()
+const showError = ref(false);
+const approvalStore = useApprovalStore();
+
+// Watch for error changes
+watch(error, (newError) => {
+  showError.value = !!newError;
+});
 
 // Check if editing is disabled
 const isEditingDisabled = computed(() => {
@@ -36,35 +41,32 @@ const tableActions = computed(() => {
 //   isDialogActive.value = false;
 // });
 const header = ref([
-  { title: 'مبلغ تصویبی سالانه', key: 'ocpAnnualAmount', sortable: true, editable: true ,type:'money'},
-  { title: 'مبلغ تصویبی سقف', key: 'ocpMaxAmount', sortable: true, editable: true ,type:'money'},
-  { title: 'مبلغ تصویبی  موردی', key: 'ocpCaseAmount', sortable: true, editable: true  ,type:'money'},
-  { title: 'مانده استفاده شده حد سالانه', key: 'ocpAnnualRemain', sortable: true, editable: true,type:'money'},
-  { title: 'مانده استفاده شده سقف', key: 'ocpMaxRemain', sortable: true, editable: true  ,type:'money'},
-  { title: 'مانده استفاده شده موردی', key: 'ocpCaseRemain', sortable: true, editable: true  ,type:'money'},
-  { title: 'جمع اسناد تحویل داده شده', key: 'ocpTotalOfReceived', sortable: true, editable: true  ,type:'money'},
-  { title: 'جمع اسناد تحویل نشده', key: 'ocpTotalOfUnreceived', sortable: true, editable: true  ,type:'money'},
-  { title: 'بدهکاران بابت اعتبارات اسنادی پرداخت شده', key: 'ocpDebtorsFor', sortable: true, editable: true  ,type:'money'},
-  { title: 'مبلغ وثیقه سفته', key: 'promissoryNoteAmount', sortable: true, editable: true  ,type:'money'},
-  { title: 'مبلغ وثیقه سپرده', key: 'depositAmount', sortable: true, editable: true  ,type:'money'},
-  { title: 'مبلغ وثیقه غیر منقول', key: 'estateAmount', sortable: true, editable: true  ,type:'money'},
-  { title: 'مبلغ وثیقه سایر', key: 'otherCollateralAmount', sortable: true, editable: true  ,type:'money'},
-    { title: 'مبلغ وثیقه چک', key: 'chequeAmount', sortable: true, editable: true  ,type:'money'},
+  { title: 'مبلغ تصویبی سالانه', key: 'ocpAnnualAmount', sortable: true, editable: true, type: 'money' },
+  { title: 'مبلغ تصویبی سقف', key: 'ocpMaxAmount', sortable: true, editable: true, type: 'money' },
+  { title: 'مبلغ تصویبی  موردی', key: 'ocpCaseAmount', sortable: true, editable: true, type: 'money' },
+  { title: 'مانده استفاده شده حد سالانه', key: 'ocpAnnualRemain', sortable: true, editable: true, type: 'money' },
+  { title: 'مانده استفاده شده سقف', key: 'ocpMaxRemain', sortable: true, editable: true, type: 'money' },
+  { title: 'مانده استفاده شده موردی', key: 'ocpCaseRemain', sortable: true, editable: true, type: 'money' },
+  { title: 'جمع اسناد تحویل داده شده', key: 'ocpTotalOfReceived', sortable: true, editable: true, type: 'money' },
+  { title: 'جمع اسناد تحویل نشده', key: 'ocpTotalOfUnreceived', sortable: true, editable: true, type: 'money' },
+  { title: 'بدهکاران بابت اعتبارات اسنادی پرداخت شده', key: 'ocpDebtorsFor', sortable: true, editable: true, type: 'money' },
+  { title: 'مبلغ وثیقه سفته', key: 'promissoryNoteAmount', sortable: true, editable: true, type: 'money' },
+  { title: 'مبلغ وثیقه سپرده', key: 'depositAmount', sortable: true, editable: true, type: 'money' },
+  { title: 'مبلغ وثیقه غیر منقول', key: 'estateAmount', sortable: true, editable: true, type: 'money' },
+  { title: 'مبلغ وثیقه سایر', key: 'otherCollateralAmount', sortable: true, editable: true, type: 'money' },
+  { title: 'مبلغ وثیقه چک', key: 'chequeAmount', sortable: true, editable: true, type: 'money' }
 ]);
-
 </script>
 
 <template>
-  <v-btn size="large" @click="isDialogActive = true">
-    حواله های اسنادی
-  </v-btn>
+  <v-btn size="large" @click="isDialogActive = true"> حواله های اسنادی </v-btn>
   <v-dialog max-width="full" min-height="full" v-model="isDialogActive">
     <v-card title="حواله های اسنادی">
       <v-card-text>
         <v-row>
           <v-col cols="12" md="12">
             <CustomDataTable
-              :apiResource="`ocp`"
+              :apiResource="`back/api/v1/ocp`"
               :headers="header"
               :actions="tableActions"
               :pagination="false"
@@ -79,7 +81,7 @@ const header = ref([
       </v-card-actions>
     </v-card>
   </v-dialog>
-  <v-snackbar v-if="error" v-model="error" color="error" timeout="2500">
+  <v-snackbar v-if="error" v-model="showError" color="error" timeout="2500">
     {{ error }}
   </v-snackbar>
 </template>

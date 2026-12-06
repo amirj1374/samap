@@ -1,12 +1,23 @@
 <script setup lang="ts">
 import { RouterView } from 'vue-router';
+import { computed, onMounted } from 'vue';
 import VerticalSidebarVue from './vertical-sidebar/VerticalSidebar.vue';
 import VerticalHeaderVue from './vertical-header/VerticalHeader.vue';
 import Customizer from './customizer/CustomizerPanel.vue';
 import { useCustomizerStore } from '@/stores/customizer';
-import Loading from '@/components/Loading.vue';
+import { Loading } from '@amirjalili1374/ui-kit';
+
 const customizer = useCustomizerStore();
 
+// Computed property to ensure sidebar is shown
+const showSidebar = computed(() => {
+  const orientation = customizer.menuOrientation || 'vertical';
+  return orientation === 'vertical';
+});
+onMounted(() => {
+  document.documentElement.style.setProperty('--scrollbar-color', 'black');
+  console.log(  document.documentElement.style.setProperty('--scrollbar-color', 'black'));
+});
 </script>
 
 <template>
@@ -17,10 +28,10 @@ const customizer = useCustomizerStore();
     >
       <Customizer />
       <!-- Show sidebar when menu orientation is vertical -->
-      <VerticalSidebarVue v-if="customizer.menuOrientation === 'vertical'"/>
-      <VerticalHeaderVue/>
+      <VerticalSidebarVue v-if="customizer.menuOrientation === 'vertical'" />
+      <VerticalHeaderVue />
       <v-main>
-        <Loading/>
+        <Loading />
         <v-container fluid class="page-wrapper">
           <div>
             <RouterView />
@@ -39,3 +50,15 @@ const customizer = useCustomizerStore();
     </v-app>
   </v-locale-provider>
 </template>
+<style lang="scss">
+// Ensure sidebar and main content are positioned correctly below fixed header
+:deep(.v-navigation-drawer.app-sidebar),
+:deep(.v-navigation-drawer.rightSidebar) {
+  top: 80px !important;
+  height: calc(100vh - 80px) !important;
+}
+
+:deep(.v-main) {
+  padding-top: 80px !important;
+}
+</style>

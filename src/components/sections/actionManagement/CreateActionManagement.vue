@@ -12,6 +12,7 @@
           density="comfortable"
           :rules="[required]"
           @update:model-value="updateForm"
+          :menu-props="{ attach: 'body', zIndex: 10000 }"
         />
       </v-col>
       <v-col cols="12" md="4">
@@ -25,6 +26,7 @@
           density="comfortable"
           :rules="[required]"
           @update:model-value="updateForm"
+          :menu-props="{ attach: 'body', zIndex: 10000 }"
         />
       </v-col>
       <v-col cols="12" md="4">
@@ -39,6 +41,7 @@
           :rules="[required]"
           @update:model-value="updateForm"
           return-object
+          :menu-props="{ attach: 'body', zIndex: 10000 }"
         />
       </v-col>
       <v-col cols="12" md="4">
@@ -53,6 +56,7 @@
           :rules="[required]"
           @update:model-value="updateForm"
           return-object
+          :menu-props="{ attach: 'body', zIndex: 10000 }"
         />
       </v-col>
       <v-col cols="12" md="4">
@@ -66,6 +70,7 @@
           density="comfortable"
           :rules="[required]"
           @update:model-value="updateForm"
+          :menu-props="{ attach: 'body', zIndex: 10000 }"
         />
       </v-col>
     </v-row>
@@ -74,16 +79,16 @@
 
 <script setup lang="ts">
 import { api } from '@/services/api';
-import { ActionTypeOptions, DepartmentTypeOptions } from '@/types/enums/global';
-import { ref, reactive, watch, defineProps, defineEmits, onMounted } from 'vue';
 import type { SamapRoleDTO } from '@/types/cartable/cartableTypes';
+import { ActionTypeOptions, DepartmentTypeOptions } from '@/types/enums/global';
+import { onMounted, reactive, ref, watch } from 'vue';
 const roleOptions = ref<SamapRoleDTO[]>([]);
 
 interface FormData {
   fromDepartmentLevel: string;
   toDepartmentLevel: string;
-  toRole: string;
-  fromRole: string;
+  toRole: any;
+  fromRole: any;
   actionType: string;
 }
 

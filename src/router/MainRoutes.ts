@@ -67,10 +67,10 @@ const MainRoutes = {
       component: () => import('@/components/sections/cartable/preApprovalReport/preApprovalReport.vue')
     },
     {
-      name: 'directiveReport',
-      path: '/directiveReport/:id',
+      name: 'noticeReviewApprovalFlow',
+      path: '/noticeReviewApprovalFlow/:id',
       meta: { requiresAuth: false, permission: 'directiveReport' },
-      component: () => import('@/components/sections/cartable/directiveReport/directiveReport.vue')
+      component: () => import('@/components/sections/cartable/noticeReviewApprovalFlow/noticeReviewApprovalFlow.vue')
     },
     {
       name: 'regionPreApprovalReport',
@@ -85,6 +85,18 @@ const MainRoutes = {
       component: () => import('@/components/sections/cartable/changeSigner/changeSigner.vue')
     },
     {
+      name: 'loanRequestHistory',
+      path: '/loanRequestHistory/:id',
+      meta: { requiresAuth: false, permission: 'approval_history' },
+      component: () => import('@/components/sections/cartable/loanRequestHistory/loanRequestHistory.vue')
+    },
+    {
+      name: 'loanRequestHistoryDetails',
+      path: '/loanRequestHistory/:id/details/:detailId',
+      meta: { requiresAuth: false, permission: 'approval_history' },
+      component: () => import('@/components/sections/cartable/loanRequestHistory/details/loanRequestHistoryDetails.vue')
+    },
+    {
       name: 'flowReportDetail',
       path: '/flowReportDetail/:id',
       meta: { requiresAuth: false, permission: '' },
@@ -96,6 +108,12 @@ const MainRoutes = {
       meta: { requiresAuth: false, permission: '' },
       component: () => import('@/views/flowReport/flowReport.vue')
     },
+    {
+      name: 'baseGroup',
+      path: '/base/baseGroup',
+      meta: { requiresAuth: false, permission: '' },
+      component: () => import('@/views/base/baseGroup/baseGroup.vue')
+    }
   ]
 };
 

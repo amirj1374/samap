@@ -1,5 +1,5 @@
-import { defineStore } from 'pinia'
-import type { CollateralDto, CurrenciesDto, RegionsDto , DepartmentLevelDto} from '@/types/approval/approvalType';
+import { defineStore } from 'pinia';
+import type { CollateralDto, CurrenciesDto, RegionsDto, DepartmentLevelDto } from '@/types/approval/approvalType';
 
 export const useBaseStore = defineStore('baseStore', {
   state: () => ({
@@ -11,19 +11,19 @@ export const useBaseStore = defineStore('baseStore', {
 
   actions: {
     setCurrencyList(payload: CurrenciesDto[]) {
-      this.currency = payload
+      this.currency = payload;
     },
     setCollateralList(payload: CollateralDto[]) {
-      this.collateral = payload
+      this.collateral = payload;
     },
     setRegionsList(payload: RegionsDto[]) {
-      this.regions = payload
+      this.regions = payload;
     },
     setDepartmentLevel(payload: DepartmentLevelDto[]) {
-      this.departmentLevel = payload
+      this.departmentLevel = payload;
     },
     resetAll() {
-      this.currency = [] as CurrenciesDto[]
-    },
+      this.currency = [] as CurrenciesDto[];
+    }
   }
-})
+});

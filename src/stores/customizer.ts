@@ -17,7 +17,7 @@ export const useCustomizerStore = defineStore({
   }),
 
   getters: {
-    getActTheme: (state) => state.actTheme,
+    getActTheme: (state) => state.actTheme
   },
   actions: {
     SET_SIDEBAR_DRAWER(payload?: boolean) {
@@ -52,5 +52,4 @@ export const useCustomizerStore = defineStore({
       this.menuOrientation = payload;
     }
   }
-
 });

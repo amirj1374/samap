@@ -1,7 +1,7 @@
 <script lang="ts" setup>
-import { ref, type PropType, watch } from 'vue';
 import type { CollateralDto } from '@/types/approval/approvalType'; // Import your CollateralDto
-import MoneyInput from '@/components/shared/MoneyInput.vue';
+import { CustomAutocomplete, MoneyInput } from '@amirjalili1374/ui-kit';
+import { ref, watch, type PropType } from 'vue';
 
 // Interface for the structure of emitted data
 interface EmittedCollateralData {
@@ -15,13 +15,18 @@ interface EmittedCollateralData {
 const props = defineProps({
   modelValue: {
     type: Boolean,
-    required: true,
+    required: true
   },
   collateralOptions: {
     type: Array as PropType<CollateralDto[]>,
     required: true,
     default: () => []
   },
+  existingCollaterals: {
+    type: Array as PropType<CollateralDto[]>,
+    required: false,
+    default: () => []
+  }
   // Prop to receive an item to edit, if needed in the future
   // editingItem: {
   //   type: Object as PropType<EmittedCollateralData | null>,
@@ -32,6 +37,7 @@ const props = defineProps({
 const emit = defineEmits<{
   (e: 'update:modelValue', value: boolean): void;
   (e: 'save', data: EmittedCollateralData): void;
+  (e: 'error', message: string): void;
 }>();
 
 const selectedCollateralDto = ref<CollateralDto | null>(null);
@@ -72,6 +78,41 @@ const handleSave = () => {
     return;
   }
 
+  // Validation: prevent adding group together with its subitems and vice versa
+  const selected = selectedCollateralDto.value as unknown as Record<string, any>;
+  const isGroup = !!selected.isMainGroup;
+  const groupId = selected.groupId;
+
+  if (groupId !== null && groupId !== undefined) {
+    // Check if we're trying to add a group when subitems already exist
+    if (isGroup) {
+      const hasSubitems = props.existingCollaterals.some((c: any) => {
+        const existingGroupId = c.groupId;
+        return existingGroupId !== null && existingGroupId !== undefined && String(existingGroupId) === String(groupId) && !c.isMainGroup;
+      });
+      if (hasSubitems) {
+        const errorMsg = 'امکان ثبت گروه در حالی که زیرگروه‌های آن قبلاً ثبت شده‌اند وجود ندارد.';
+        errorMessage.value = errorMsg;
+        emit('error', errorMsg);
+        return;
+      }
+    }
+
+    // Check if we're trying to add a subitem when its group already exists
+    if (!isGroup) {
+      const hasGroup = props.existingCollaterals.some((c: any) => {
+        const existingGroupId = c.groupId;
+        return existingGroupId !== null && existingGroupId !== undefined && String(existingGroupId) === String(groupId) && !!c.isMainGroup;
+      });
+      if (hasGroup) {
+        const errorMsg = 'امکان ثبت زیرگروه در حالی که گروه آن قبلاً ثبت شده است وجود ندارد.';
+        errorMessage.value = errorMsg;
+        emit('error', errorMsg);
+        return;
+      }
+    }
+  }
+
   emit('save', {
     collateral: selectedCollateralDto.value,
     amount: amount.value !== undefined && amount.value !== null ? amount.value.toString() : '0',
@@ -81,25 +122,22 @@ const handleSave = () => {
 };
 
 // Watch for dialog becoming visible to reset form (optional, good for fresh state)
-watch(() => props.modelValue, (isVisible) => {
-  if (isVisible) {
-    // Only reset if not editing an item (if editingItem prop was used)
-    // if (!props.editingItem) {
-    //   resetForm();
-    // }
-    resetForm(); // For now, always reset on open
+watch(
+  () => props.modelValue,
+  (isVisible) => {
+    if (isVisible) {
+      // Only reset if not editing an item (if editingItem prop was used)
+      // if (!props.editingItem) {
+      //   resetForm();
+      // }
+      resetForm(); // For now, always reset on open
+    }
   }
-});
-
+);
 </script>
 
 <template>
-  <v-dialog
-    :model-value="props.modelValue"
-    @update:model-value="closeDialog"
-    max-width="700px"
-    persistent
-  >
+  <v-dialog :model-value="props.modelValue" @update:model-value="closeDialog" max-width="700px" persistent>
     <v-card>
       <v-card-title>
         <span class="text-h5">افزودن وثیقه</span>
@@ -109,18 +147,23 @@ watch(() => props.modelValue, (isVisible) => {
         <v-container>
           <v-row>
             <v-col cols="12" md="12">
-              <v-select
+              <CustomAutocomplete
                 v-model="selectedCollateralDto"
                 :items="props.collateralOptions"
-                item-title="description" 
-                item-value="collateralTypeCode"
+                :fields="{
+                  title: 'description',
+                  value: 'collateralTypeCode',
+                  group: 'groupId',
+                  isMainGroup: 'isMainGroup'
+                }"
+                displayStyle="detailed"
                 label="نوع وثیقه"
-                variant="outlined"
+                placeholder="جستجو در انواع وثیقه..."
                 density="comfortable"
                 return-object
                 clearable
                 hide-details="auto"
-              ></v-select>
+              />
             </v-col>
 
             <v-col cols="12" md="6">
@@ -131,13 +174,13 @@ watch(() => props.modelValue, (isVisible) => {
                 variant="outlined"
                 density="comfortable"
                 hide-details="auto"
-                suffix="میلیون ریال"
+                suffix="ریال"
                 type="text"
               />
             </v-col>
 
             <v-col cols="12" md="6">
-              <v-text-field 
+              <v-text-field
                 v-model="percent"
                 label="درصد پوشش"
                 placeholder="0"
@@ -146,19 +189,10 @@ watch(() => props.modelValue, (isVisible) => {
                 hide-details="auto"
                 suffix="%"
                 type="number"
-                :rules="[
-                  (v: string) => !v || (Number(v) >= 1 && Number(v) <= 100) || 'درصد باید بین 1 تا 100 باشد'
-                ]"
+                :rules="[(v: string) => !v || (Number(v) >= 1 && Number(v) <= 100) || 'درصد باید بین 1 تا 100 باشد']"
                 min="1"
                 max="100"
               />
-            </v-col>
-          </v-row>
-          <v-row v-if="errorMessage" dense>
-            <v-col cols="12">
-              <v-alert type="error" density="compact" class="mt-3">
-                {{ errorMessage }}
-              </v-alert>
             </v-col>
           </v-row>
         </v-container>
@@ -167,12 +201,8 @@ watch(() => props.modelValue, (isVisible) => {
       <v-card-actions>
         <v-spacer></v-spacer>
         <div style="display: flex; justify-content: space-evenly; width: 100%">
-          <v-btn color="primary" variant="outlined" @click="handleSave">
-            ذخیره
-          </v-btn>
-          <v-btn color="error" variant="tonal" @click="closeDialog">
-            انصراف
-          </v-btn>
+          <v-btn color="primary" variant="outlined" @click="handleSave"> ذخیره </v-btn>
+          <v-btn color="error" variant="tonal" @click="closeDialog"> انصراف </v-btn>
         </div>
       </v-card-actions>
     </v-card>

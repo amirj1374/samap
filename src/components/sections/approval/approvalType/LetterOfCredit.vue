@@ -2,7 +2,14 @@
   <div class="approval-section">
     <div class="section-header">
       <h4 class="section-title">اعتبار اسنادی</h4>
-      <v-btn v-if="!props.readonly" color="secondary" @click="openDialog" :disabled="loading || lc.length >= 1"> افزودن اعتبار اسنادی</v-btn>
+      <v-btn
+        v-if="!props.readonly"
+        color="secondary"
+        @click="openDialog"
+        :disabled="loading || approvalStore.loanRequestStatus === 'CORRECT_FROM_REGION' || lc.length >= 4"
+      >
+        افزودن اعتبار اسنادی</v-btn
+      >
     </div>
 
     <v-data-table-virtual
@@ -22,27 +29,29 @@
         {{ baseStore.currency.find((cur) => cur.code === item.currency)?.description || '-' }}
       </template>
       <template #item.repaymentType="{ item }">
-        {{ RepaymentTypeOptions.find((opt) => opt.value === item.repaymentType)?.title || '-' }}
+        {{ RepaymentTypeOptions.find((opt) => opt.value === (item as any).repaymentType)?.title || '-' }}
       </template>
       <template #item.facility="{ item }">
-        {{ item.facility?.facilityName || '-' }}
+        {{ (item as any).facility?.facilityName || '-' }}
       </template>
       <template #item.contractType="{ item }">
-        {{ item.contractType?.longTitle || '-' }}
+        {{ (item as any).contractType?.longTitle || '-' }}
       </template>
-      <template #item.lcContractType="{ item }">
-        {{ LcTypeOptions.find((opt) => opt.value === item.lcContractType)?.title || '-' }}
-      </template>
-      <template #item.creditType="{ item }">
-        {{ CreditTypeOptions.find((opt) => opt.value === item.creditType)?.title || '-' }}
+      <template #item.CreditContractType="{ item }">
+        <div v-for="(selection, index) in item.creditContractType" :key="`creditContractType-${item.id}-${index}`">
+          {{ CreditContractTypeOptions.find((opt) => opt.value === (selection as any))?.title || '-' }}
+        </div>
       </template>
       <template #item.amount="{ item }">
         {{ formatNumberWithCommas(item.amount) }}
       </template>
+      <template #item.expiryDate="{ item }">
+        {{ DateConverter.toShamsi((item as any).expiryDate) || '-' }}
+      </template>
       <template #item.actions="{ item }">
         <div class="d-flex gap-2">
           <v-btn size="small" variant="text" @click="editItem(item)">
-            <IconPencil  color="blue" size="20" />
+            <IconPencil color="blue" size="20" />
           </v-btn>
           <v-btn v-if="!props.readonly" size="small" variant="text" @click="deleteItem(item)">
             <IconTrash color="red" size="20" />
@@ -85,18 +94,21 @@
                   item-value="code"
                   :items="baseStore.currency"
                   :rules="[required]"
-                    :disabled="props.readonly"
+                  :disabled="props.readonly"
                 />
               </v-col>
               <v-col cols="12" md="4">
                 <v-select
-                  v-model="formData.lcContractType"
+                  v-model="formData.creditContractType"
                   label="نوع اعتبار اسنادی"
+                  item-title="title"
+                  item-value="value"
                   variant="outlined"
                   density="comfortable"
-                  :items="LcTypeOptions || []"
+                  multiple
+                  :items="CreditContractTypeOptions || []"
                   :rules="[required]"
-                    :disabled="props.readonly"
+                  :disabled="props.readonly"
                 />
               </v-col>
             </v-row>
@@ -109,6 +121,7 @@
                   variant="outlined"
                   color="primary"
                   label="سال"
+                  :disabled="props.readonly"
                   type="number"
                 ></v-text-field>
               </v-col>
@@ -149,7 +162,7 @@
                   readonly
                   suffix="روز"
                   :rules="[required]"
-                    :disabled="props.readonly"
+                  :disabled="props.readonly"
                 ></v-text-field>
               </v-col>
             </v-row>
@@ -162,9 +175,9 @@
                   variant="outlined"
                   density="comfortable"
                   hide-details="auto"
-               :suffix="dynamicSuffix"
+                  :suffix="dynamicSuffix"
                   :rules="[required]"
-                    :disabled="props.readonly"
+                  :disabled="props.readonly"
                 />
               </v-col>
               <v-col cols="12" md="4">
@@ -179,8 +192,7 @@
                   min="1"
                   max="100"
                   :rules="[percentRule]"
-                    :disabled="props.readonly"
-
+                  :disabled="props.readonly"
                 />
               </v-col>
               <v-col cols="12" md="4">
@@ -195,26 +207,37 @@
                   min="1"
                   max="100"
                   :rules="[percentRule]"
-                    :disabled="props.readonly"
+                  :disabled="props.readonly"
                 />
               </v-col>
-            </v-row>
-            <v-row>
-              <v-col cols="12" md="4">
-                <v-select
-                  v-model="formData.creditType"
-                  label="نوع اعتبار"
+              <v-col cols="12" md="4" v-if="props.period">
+                <v-text-field
+                  v-model="formData.expiryDays"
+                  label=" مدت اعتبار مصوبه"
                   variant="outlined"
                   density="comfortable"
-                  :items="CreditTypeOptions || []"
+                  hide-details="auto"
+                  type="number"
                   :rules="[required]"
-                    :disabled="props.readonly"
+                  :disabled="formData.approvalType !== 'CASE'"
+                />
+              </v-col>
+              <v-col cols="12" md="12">
+                <v-textarea
+                  label="توضیحات"
+                  v-model="formData.other"
+                  variant="outlined"
+                  density="comfortable"
+                  hide-details="auto"
+                  :disabled="props.readonly"
                 />
               </v-col>
             </v-row>
             <v-row>
               <v-col cols="12">
-                <v-btn color="primary" variant="tonal" :disabled="props.readonly" @click="showCollateralInputDialog = true" class="mb-4"> افزودن وثیقه </v-btn>
+                <v-btn color="primary" variant="tonal" :disabled="props.readonly" @click="showCollateralInputDialog = true" class="mb-4">
+                  افزودن وثیقه
+                </v-btn>
               </v-col>
             </v-row>
             <v-data-table-virtual
@@ -223,7 +246,6 @@
                 { title: 'نوع وثیقه', key: 'collateral.description', sortable: true, width: '250px' },
                 { title: 'مبلغ وثیقه', key: 'amount', sortable: true, align: 'end', width: '200px' },
                 { title: 'درصد پوشش', key: 'percent', sortable: true, align: 'end', width: '250px' },
-                { title: 'ارزش معادل وثیقه', key: 'equivalentValue', sortable: true, align: 'end', width: '250' },
                 { title: 'عملیات', key: 'actions', sortable: false, align: 'center', width: '100px' }
               ]"
               :items="collateralTableItems"
@@ -236,13 +258,19 @@
                 {{ formatNumberWithCommas(item.amount) }}
               </template>
               <template v-slot:item.percent="{ item }"> {{ item.percent }}%</template>
-              <template v-slot:item.equivalentValue="{ item }">
-                {{ item.equivalentValue.toLocaleString() }}
-              </template>
               <template v-slot:item.actions="{ index }">
                 <v-tooltip location="top" text="حذف وثیقه">
                   <template v-slot:activator="{ props: tooltipProps }">
-                    <v-btn v-if="!props.readonly" variant="text" size="small" color="error" v-bind="tooltipProps" @click="removeCollateralItem(index)"> ❌ </v-btn>
+                    <v-btn
+                      v-if="!props.readonly"
+                      variant="text"
+                      size="small"
+                      color="error"
+                      v-bind="tooltipProps"
+                      @click="removeCollateralItem(index)"
+                    >
+                      ❌
+                    </v-btn>
                   </template>
                 </v-tooltip>
               </template>
@@ -251,19 +279,39 @@
         </v-card-text>
         <v-card-actions>
           <div style="display: flex; justify-content: space-evenly; width: 100%">
-            <v-btn v-if="!props.readonly" color="primary" @click="saveLc" :loading="loading" :disabled="!isFormValid || !collateralRequired">
+            <v-btn
+              v-if="!props.readonly"
+              color="primary"
+              @click="saveLc"
+              :loading="loading"
+              :disabled="!isFormValid || !collateralRequired"
+            >
+              {{ 'ذخیره' }}
+            </v-btn>
+            <v-btn v-if="props.period" color="primary" @click="savePeriodLc" :loading="loading">
               {{ 'ذخیره' }}
             </v-btn>
             <v-btn v-if="!props.readonly" color="error" variant="text" @click="closeDialog"> انصراف</v-btn>
             <v-btn v-if="props.readonly" color="error" variant="text" @click="closeDialog"> بستن</v-btn>
-
           </div>
         </v-card-actions>
       </v-card>
     </v-dialog>
 
     <!-- CollateralInputDialog component -->
-    <CollateralInputDialog v-model="showCollateralInputDialog" :collateral-options="baseStore.collateral" @save="onCollateralDialogSave" />
+    <CollateralInputDialog
+      v-model="showCollateralInputDialog"
+      :collateral-options="baseStore.collateral"
+      @save="onCollateralDialogSave"
+      :existing-collaterals="selectedCollaterals.map((item) => item.collateral)"
+      @error="
+        (msg) => {
+          error = msg;
+          snackbarColor = 'error';
+          showError = true;
+        }
+      "
+    />
 
     <!-- Confirmation Dialog -->
     <v-dialog v-model="showDeleteConfirm" max-width="400">
@@ -278,26 +326,27 @@
       </v-card>
     </v-dialog>
 
-    <!-- Error Snackbar -->
-    <v-snackbar v-model="showError" color="error" timeout="3000">
+    <!-- Error/Success Snackbar -->
+    <v-snackbar v-model="showError" :color="snackbarColor" timeout="3000">
       {{ error }}
     </v-snackbar>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, onMounted, computed, watch } from 'vue';
-import { IconTrash, IconX, IconPencil } from '@tabler/icons-vue';
+import CollateralInputDialog from '@/components/approval/CollateralInputDialog.vue';
 import { ApprovalTypeOptions } from '@/constants/enums/approval';
-import { useBaseStore } from '@/stores/base';
 import { RepaymentTypeOptions } from '@/constants/enums/repaymentType';
 import { api } from '@/services/api';
-import MoneyInput from '@/components/shared/MoneyInput.vue';
 import { useApprovalStore } from '@/stores/approval';
-import type { CollateralDto, ContractType, FacilitiesRequest, Facility, FacilityDto, LcRequest } from '@/types/approval/approvalType';
-import CollateralInputDialog from '@/components/approval/CollateralInputDialog.vue';
+import { useBaseStore } from '@/stores/base';
+import type { CollateralDto, ContractType, FacilityDto, LcRequest } from '@/types/approval/approvalType';
+import { CreditContractTypeOptions } from '@/types/enums/global';
+import { DateConverter } from '@/utils/date-convertor';
 import { formatNumberWithCommas } from '@/utils/number-formatter';
-import { CreditTypeOptions, LcTypeOptions } from '@/types/enums/global';
+import { MoneyInput } from '@amirjalili1374/ui-kit';
+import { IconPencil, IconTrash, IconX } from '@tabler/icons-vue';
+import { computed, onMounted, reactive, ref, watch } from 'vue';
 
 const baseStore = useBaseStore();
 const approvalStore = useApprovalStore();
@@ -312,6 +361,7 @@ const showDeleteConfirm = ref(false);
 const collateralToDelete = ref<number | null>(null);
 const error = ref('');
 const showError = ref(false);
+const snackbarColor = ref<'error' | 'success'>('error');
 const selectedCollaterals = ref<
   Array<{
     collateral: CollateralDto;
@@ -320,19 +370,19 @@ const selectedCollaterals = ref<
   }>
 >([]);
 const required = (v: any) => !!v || 'این فیلد الزامی است';
-const percentRule = (v: string) => ((Number(v) >= 0 && Number(v) <= 100) || 'درصد باید بین 1 تا 100 باشد');
+const percentRule = (v: string) => (Number(v) >= 0 && Number(v) <= 100) || 'درصد باید بین 1 تا 100 باشد';
 const contractTypes = ref<ContractType[]>([]);
 const facilityList = ref<FacilityDto[]>([]);
 const collateralTableItems = computed(() =>
   selectedCollaterals.value.map((item) => ({
-    ...item,
-    equivalentValue: (item.amount * item.percent) / 100
+    ...item
   }))
 );
 
 const props = defineProps<{
   loading?: boolean;
   readonly?: boolean;
+  period?: boolean;
 }>();
 const emit = defineEmits<{
   (e: 'save', data: LcRequest): void;
@@ -341,6 +391,7 @@ const emit = defineEmits<{
   (e: 'update:lc', lc: LcRequest[]): void;
 }>();
 const collateralRequired = computed(() => selectedCollaterals.value.length > 0);
+const expiryDateValid = computed(() => formData.expireDate && formData.expiryDate.trim() !== '');
 const formData = reactive({
   approvalType: '',
   currency: '',
@@ -352,21 +403,33 @@ const formData = reactive({
   collateral: true,
   intermediatePayment: '',
   advancePayment: '',
-  creditType: '',
-  lcContractType : ''
+  creditContractType: [],
+  expiryDays: '',
+  other: '',
+  expireDate: '',
+  expiryDate: ''
 });
 
-const headers = [
-  { title: 'نوع مصوبه', key: 'approvalType', width: '200px' },
-  { title: 'نوع ارز', key: 'currency', width: '200px' },
-  { title: 'مدت (روز)', key: 'durationDay', width: '200px' },
-  { title: 'نوع اعتبار', key: 'creditType', width: '250px' },
-  { title: 'نوع اعتبار اسنادی', key: 'lcContractType', width: '250px' },
-  { title: 'میان دریافت', key: 'intermediatePayment', width: '200px' },
-  { title: 'پیش دریافت', key: 'advancePayment', width: '200px' },
-  { title: 'مبلغ', key: 'amount', width: '150px' },
-  { title: 'عملیات', key: 'actions', align: 'center', width: '100px' }
-];
+const headers = computed(() => {
+  const baseHeaders = [
+    { title: 'نوع مصوبه', key: 'approvalType', width: '200px' },
+    { title: 'نوع ارز', key: 'currency', width: '200px' },
+    { title: 'مدت (روز)', key: 'durationDay', width: '200px' },
+    { title: 'نوع اعتبار اسنادی', key: 'CreditContractType', width: '250px' },
+    { title: 'میان دریافت', key: 'intermediatePayment', width: '200px' },
+    { title: 'پیش دریافت', key: 'advancePayment', width: '200px' },
+    { title: 'مبلغ', key: 'amount', width: '150px' }
+  ];
+
+  // Conditionally add expiry date column
+  if (props.period) {
+    baseHeaders.push({ title: 'تاریخ انقضا', key: 'expiryDate', width: '200px' });
+  }
+
+  baseHeaders.push({ title: 'عملیات', key: 'actions', align: 'center', width: '100px' } as any);
+
+  return baseHeaders;
+});
 
 const onCollateralDialogSave = (data: { collateral: CollateralDto | null; amount: string; percent: string }) => {
   if (!data.collateral) {
@@ -379,6 +442,10 @@ const onCollateralDialogSave = (data: { collateral: CollateralDto | null; amount
     const percentValue = parseFloat(data.percent);
     if (isNaN(percentValue) || percentValue < 0 || percentValue > 100) throw new Error('درصد ارزش گذاری باید بین 0 تا 100 باشد');
     const newCollateralEntry = { collateral: data.collateral, amount: amountValue, percent: percentValue };
+    selectedCollaterals.value.map((item: { collateral: CollateralDto; amount: number; percent: number }) => {
+      if (newCollateralEntry.collateral.collateralTypeCode == item.collateral.collateralTypeCode)
+        throw new Error('نمیتوانید وثیقه تکراری ثبت کنید');
+    });
     selectedCollaterals.value = [...selectedCollaterals.value, newCollateralEntry];
     showCollateralInputDialog.value = false;
   } catch (err) {
@@ -439,6 +506,8 @@ function closeDialog() {
 
 function resetForm() {
   formData.amount = 0;
+  formData.expiryDays = '';
+  formData.other = '';
   selectedCollaterals.value = [];
   form.value?.reset();
 }
@@ -456,16 +525,17 @@ function editItem(item: LcRequest) {
   selectedCollaterals.value = item.collaterals ? item.collaterals : [];
   formData.intermediatePayment = item.intermediatePayment;
   formData.advancePayment = item.advancePayment;
-  formData.creditType = item.creditType;
-  formData.lcContractType  = item.lcContractType;
+  formData.expiryDays = item.expiryDays;
+  formData.other = item.other;
+  (formData as any).creditContractType = (item as any).creditContractType;
   dialog.value = true;
 }
 
-  // Dynamic suffix based on currency code
-  const dynamicSuffix = computed(() => {
-    return formData.currency === 'IRR' ? ' میلیون ریال' : '';
-  });
-  
+// Dynamic suffix based on currency code
+const dynamicSuffix = computed(() => {
+  return formData.currency === 'IRR' ? 'ریال' : '';
+});
+
 function saveLc() {
   if (!isFormValid.value) return;
   const facilityData: LcRequest = {
@@ -474,22 +544,59 @@ function saveLc() {
     collaterals: selectedCollaterals.value
   };
   if (isEditing.value) {
-    const index = lc.value.findIndex((f) => f.id === editingId.value);
-    if (index !== -1) {
-      lc.value[index] = facilityData;
+    const targetId = editingId.value;
+    if (targetId !== null && lc.value.some((f) => f.id === targetId)) {
+      lc.value = lc.value.map((f) => (f.id === targetId ? facilityData : f));
       emit('edit', facilityData);
     }
   } else {
-    lc.value.push(facilityData);
+    // For new records, update local list so the table shows the first item immediately
+    lc.value = [...lc.value, facilityData];
+    // Also notify parent so it can update its refs/store, same pattern as other sections
     emit('save', facilityData);
   }
   closeDialog();
 }
 
+async function savePeriodLc() {
+  try {
+    const expiryDateData: any = {
+      id: editingId.value,
+      expiryDays: Number(formData.expiryDays)
+    };
+    const response = await api.cartable.saveExpiryDate(expiryDateData);
+    if (response.status === 200) {
+      error.value = 'مدت اعتبار مصوبه با موفقیت ذخیره شد';
+      snackbarColor.value = 'success';
+      showError.value = true;
+
+      // Find the updated LC and emit edit event
+      const updatedLc = lc.value.find((l) => l.id === editingId.value);
+      if (updatedLc) {
+        const lcData: LcRequest = {
+          ...updatedLc,
+          expiryDays: String(formData.expiryDays)
+        } as LcRequest;
+        emit('edit', lcData);
+      }
+
+      closeDialog();
+    } else {
+      error.value = 'خطا در ذخیره مدت اعتبار مصوبه';
+      snackbarColor.value = 'error';
+      showError.value = true;
+    }
+  } catch (err: any) {
+    error.value = err?.message || 'خطا در ذخیره مدت اعتبار مصوبه';
+    snackbarColor.value = 'error';
+    showError.value = true;
+  }
+}
+
 function deleteItem(item: LcRequest) {
   const index = lc.value.findIndex((f) => f.id === item.id);
   if (index !== -1) {
-    lc.value.splice(index, 1);
+    lc.value = lc.value.filter((f) => f.id !== item.id);
     emit('delete', item);
   }
 }
@@ -508,18 +615,26 @@ function isObjectEmpty(obj: any): boolean {
 onMounted(async () => {
   const res = await api.approval.getContractType('LetterOfCredit');
   contractTypes.value = res.data.generalParameterList || [];
-  if (approvalStore.loanRequestDetailList?.lc && !isObjectEmpty(approvalStore.loanRequestDetailList.lc)) {
-    lc.value = [approvalStore.loanRequestDetailList.lc];
+  const storeLc = approvalStore.loanRequestDetailList?.lc as LcRequest[] | undefined;
+  if (Array.isArray(storeLc) && storeLc.length > 0) {
+    lc.value = storeLc;
   }
 });
 
 watch(
-  lc,
-  (newVal) => {
-    emit('update:lc', newVal);
+  () => approvalStore.loanRequestDetailList?.lc,
+  (newVal: LcRequest[] | undefined) => {
+    const arr = newVal as LcRequest[] | undefined;
+    if (Array.isArray(arr)) {
+      lc.value = arr;
+    }
   },
-  { deep: true }
+  { immediate: false }
 );
+
+watch(lc, (newVal) => {
+  emit('update:lc', newVal);
+});
 
 defineExpose({ lc });
 </script>

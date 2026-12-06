@@ -2,12 +2,7 @@
   <transition name="fade">
     <div class="loading-overlay" v-if="customizer.loading">
       <div class="loading-wrapper">
-        <Vue3Lottie
-          :animation-link="'/persian.json'"
-          :loop="true"
-          :autoplay="true"
-          class="lottie-animation"
-        />
+        <Vue3Lottie :animation-link="'/persian.json'" :loop="true" :autoplay="true" class="lottie-animation" />
         <!-- Add a separate transition for the span -->
         <transition name="fade-slide">
           <span v-if="customizer.loading">لطفا منتظر بمانید</span>
@@ -26,19 +21,25 @@ const customizer = useCustomizerStore();
 
 <style scoped>
 /* Fade transition for the loading overlay */
-.fade-enter-active, .fade-leave-active {
+.fade-enter-active,
+.fade-leave-active {
   transition: opacity 0.5s ease;
 }
-.fade-enter-from, .fade-leave-to {
+.fade-enter-from,
+.fade-leave-to {
   opacity: 0;
 }
-.fade-enter-to, .fade-leave-from {
+.fade-enter-to,
+.fade-leave-from {
   opacity: 1;
 }
 
 /* Fade and slide transition for the span */
-.fade-slide-enter-active, .fade-slide-leave-active {
-  transition: opacity 0.5s ease, transform 0.5s ease;
+.fade-slide-enter-active,
+.fade-slide-leave-active {
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease;
 }
 .fade-slide-enter-from {
   opacity: 0;

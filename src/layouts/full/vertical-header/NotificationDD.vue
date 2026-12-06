@@ -16,8 +16,7 @@ const selectNotify = ref<string>('همه اعلان ها');
         همه اعلان ها
         <v-chip color="warning" variant="flat" size="small" class="ml-2 text-white">01</v-chip>
       </h6>
-      <a href="#" class="text-decoration-underline text-primary text-subtitle-2">علامت گذاری به عنوان همه خوانده شده
-      </a>
+      <a href="#" class="text-decoration-underline text-primary text-subtitle-2">علامت گذاری به عنوان همه خوانده شده </a>
     </div>
     <v-select :items="notificationDD" v-model="selectNotify" color="primary" variant="outlined" density="default" hide-details></v-select>
   </div>

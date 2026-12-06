@@ -4,14 +4,13 @@
       <!-- Financial Metrics -->
       <v-row>
         <v-col cols="12" md="12">
-          <DescriptionInput
+          <v-textarea
             v-model="form.otherConditionsAndObservations"
             label="پیشنهادات و توضیحات"
             placeholder="لطفا توضیحات را وارد کنید..."
-            :start-number="1"
-            :auto-numbering="true"
+            variant="outlined"
             :rows="8"
-            :maxlength="2000"
+            :maxlength="4000"
           />
         </v-col>
       </v-row>
@@ -23,7 +22,7 @@
 import { ref, onMounted } from 'vue';
 import { api } from '@/services/api';
 import type { ConditionsDTO } from '@/types/preApproval/preApprovalTypes';
-import DescriptionInput from '@/components/shared/DescriptionInput.vue';
+import { DescriptionInput } from '@amirjalili1374/ui-kit';
 
 const props = defineProps<{
   cartableId: string;
@@ -72,7 +71,7 @@ const submitData = async () => {
     // Use local form data for submission
     const payload = {
       ...form.value,
-      cartableId: parseInt(props.cartableId),
+      cartableId: parseInt(props.cartableId)
     } as unknown as ConditionsDTO;
 
     // Call saveCreditApproval API

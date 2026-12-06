@@ -1,68 +1,54 @@
 <template>
   <div class="approval-section">
-    <v-form ref="formRef" v-model="isValid" lazy-validation>
+    <v-form v-if="customerType" ref="formRef" v-model="isValid" lazy-validation>
       <!-- Financial Metrics -->
       <v-row>
-        <v-col cols="12" md="3">
-          <v-text-field
-            v-model.number="form.employmentCount"
-            type="number"
+        <v-col v-if="customerType === CustomerTypeEnum.Corporate" cols="12" md="3">
+          <MoneyInput
+            v-model="form.employmentCount"
             :rules="[nonNegative]"
             label="تعداد اشتغال موجود"
             variant="outlined"
             density="comfortable"
           />
         </v-col>
-        <v-col cols="12" md="3">
-          <v-text-field
-            v-model.number="form.exportValue"
-            type="number"
-            :rules="[nonNegative]"
-            label="صادرات"
-            variant="outlined"
-            density="comfortable"
-          />
+
+        <v-col v-if="customerType === CustomerTypeEnum.Corporate" cols="12" md="3">
+          <MoneyInput v-model="form.exportValue" :rules="[nonNegative]" label="صادرات" variant="outlined" density="comfortable" />
         </v-col>
-        <v-col cols="12" md="3">
-          <v-text-field
-            v-model.number="form.operatingRevenue"
-            type="number"
+
+        <v-col v-if="customerType === CustomerTypeEnum.Corporate" cols="12" md="3">
+          <MoneyInput
+            v-model="form.operatingRevenue"
             :rules="[nonNegative]"
             label="درآمدهای عملیاتی"
             variant="outlined"
             density="comfortable"
           />
         </v-col>
-        <v-col cols="12" md="3">
-          <v-text-field
-            v-model.number="form.operatingCosts"
-            type="number"
+
+        <v-col v-if="customerType === CustomerTypeEnum.Corporate" cols="12" md="3">
+          <MoneyInput
+            v-model="form.operatingCosts"
             :rules="[nonNegative]"
             label="بهای تمام شده درآمدهای عملیاتی"
             variant="outlined"
             density="comfortable"
           />
         </v-col>
-      </v-row>
+        <v-col cols="12" md="3">
+          <MoneyInput v-model="form.goodsPurchased" :rules="[nonNegative]" label="خرید کالا" variant="outlined" density="comfortable" />
+        </v-col>
 
-      <v-row>
         <v-col cols="12" md="3">
-          <v-text-field
-            v-model.number="form.goodsPurchased"
-            type="number"
-            :rules="[nonNegative]"
-            label="خرید کالا"
-            variant="outlined"
-            density="comfortable"
-          />
+          <MoneyInput v-model="form.operatingProfit" label="سود عملیاتی" variant="outlined" density="comfortable" />
         </v-col>
+
         <v-col cols="12" md="3">
-          <v-text-field v-model.number="form.operatingProfit" type="number" label="سود عملیاتی" variant="outlined" density="comfortable" />
+          <MoneyInput v-model="form.netProfit" label="سود (زیان) خالص" variant="outlined" density="comfortable" />
         </v-col>
-        <v-col cols="12" md="3">
-          <v-text-field v-model.number="form.netProfit" type="number" label="سود (زیان) خالص" variant="outlined" density="comfortable" />
-        </v-col>
-        <v-col cols="12" md="3">
+
+        <v-col v-if="customerType === CustomerTypeEnum.Corporate" cols="12" md="3">
           <v-text-field
             v-model.number="form.currentRatio"
             type="number"
@@ -73,10 +59,7 @@
             density="comfortable"
           />
         </v-col>
-      </v-row>
-
-      <v-row>
-        <v-col cols="12" md="3">
+        <v-col v-if="customerType === CustomerTypeEnum.Corporate" cols="12" md="3">
           <v-text-field
             v-model.number="form.otherRatio"
             type="number"
@@ -87,59 +70,45 @@
             density="comfortable"
           />
         </v-col>
+
         <v-col cols="12" md="3">
-          <v-text-field
-            v-model.number="form.tradeReceivables"
-            type="number"
+          <MoneyInput
+            v-model="form.tradeReceivables"
             :rules="[nonNegative]"
             label="دریافتی های تجاری و غیرتجاری"
             variant="outlined"
             density="comfortable"
           />
         </v-col>
-        <v-col cols="12" md="3">
-          <v-text-field
-            v-model.number="form.inventoryValue"
-            type="number"
-            :rules="[nonNegative]"
-            label="موجودی مواد و كالا"
-            variant="outlined"
-            density="comfortable"
-          />
-        </v-col>
-        <v-col cols="12" md="3">
-          <v-text-field
-            v-model.number="form.totalAssets"
-            type="number"
-            :rules="[nonNegative]"
-            label="جمع کل دارایی‌ها"
-            variant="outlined"
-            density="comfortable"
-          />
-        </v-col>
-      </v-row>
 
-      <v-row>
         <v-col cols="12" md="3">
-          <v-text-field
-            v-model.number="form.shareholdersEquity"
-            type="number"
+          <MoneyInput
+            v-model="form.inventoryValue"
+            :rules="[nonNegative]"
+            label="موجودی مواد و کالا"
+            variant="outlined"
+            density="comfortable"
+          />
+        </v-col>
+
+        <v-col cols="12" md="3">
+          <MoneyInput v-model="form.totalAssets" :rules="[nonNegative]" label="جمع کل دارایی‌ها" variant="outlined" density="comfortable" />
+        </v-col>
+        <v-col v-if="customerType === CustomerTypeEnum.Corporate" cols="12" md="3">
+          <MoneyInput
+            v-model="form.shareholdersEquity"
             :rules="[nonNegative]"
             label="جمع حقوق صاحبان سهام"
             variant="outlined"
             density="comfortable"
           />
         </v-col>
-        <v-col cols="12" md="3">
-          <v-text-field
-            v-model.number="form.retainedEarnings"
-            type="number"
-            label="سود (زیان) انباشته"
-            variant="outlined"
-            density="comfortable"
-          />
+
+        <v-col v-if="customerType === CustomerTypeEnum.Corporate" cols="12" md="3">
+          <MoneyInput v-model="form.retainedEarnings" label="سود (زیان) انباشته" variant="outlined" density="comfortable" />
         </v-col>
-        <v-col cols="12" md="3">
+
+        <v-col v-if="customerType === CustomerTypeEnum.Corporate" cols="12" md="3">
           <v-text-field
             v-model.number="form.debtRatio"
             type="number"
@@ -149,44 +118,36 @@
             density="comfortable"
           />
         </v-col>
-        <v-col cols="12" md="3" class="d-flex align-center">
+
+        <v-col v-if="customerType === CustomerTypeEnum.Corporate" cols="12" md="3" class="d-flex align-center">
           <v-switch v-model="form.hasReturnedChecks" inset color="primary" hide-details class="me-2" />
           <span>چک برگشتی نزد سیستم بانکی</span>
         </v-col>
-      </v-row>
-
-      <v-row>
-        <v-col cols="12" md="3">
-          <v-text-field
-            v-model.number="form.guaranteeOutstanding"
-            type="number"
+        <v-col v-if="customerType === CustomerTypeEnum.Corporate" cols="12" md="3">
+          <MoneyInput
+            v-model="form.guaranteeOutstanding"
             :rules="[nonNegative]"
             label="مانده ضمانتنامه‌های صادره"
             variant="outlined"
             density="comfortable"
           />
         </v-col>
-        <v-col cols="12" md="3">
-          <v-text-field
-            v-model.number="form.creditOutstanding"
-            type="number"
+
+        <v-col v-if="customerType === CustomerTypeEnum.Corporate" cols="12" md="3">
+          <MoneyInput
+            v-model="form.creditOutstanding"
             :rules="[nonNegative]"
             label="مانده گشایش اعتبار اسنادی"
             variant="outlined"
             density="comfortable"
           />
         </v-col>
-        <v-col cols="12" md="3">
-          <v-text-field
-            v-model.number="form.debtOutstanding"
-            type="number"
-            :rules="[nonNegative]"
-            label="مانده بدهی"
-            variant="outlined"
-            density="comfortable"
-          />
+
+        <v-col v-if="customerType === CustomerTypeEnum.Corporate" cols="12" md="3">
+          <MoneyInput v-model="form.debtOutstanding" :rules="[nonNegative]" label="مانده بدهی" variant="outlined" density="comfortable" />
         </v-col>
-        <v-col cols="12" md="3">
+
+        <v-col v-if="customerType === CustomerTypeEnum.Corporate" cols="12" md="3">
           <ShamsiDatePicker
             v-model="form.lastVisit"
             label="بازدید"
@@ -196,7 +157,75 @@
             format="YYYY-MM-DD"
             displayFormat="jYYYY/jMM/jDD"
             placeholder="تاریخ بازدید را انتخاب کنید"
-            emitWithTimezone
+            output-format="date-only"
+          />
+        </v-col>
+        <v-col cols="12" md="3" v-if="customerType === CustomerTypeEnum.Individual">
+          <MoneyInput v-model="form.netSales" :rules="[nonNegative]" label="فروش خالص" variant="outlined" density="comfortable" />
+        </v-col>
+        <v-col cols="12" md="3" v-if="customerType === CustomerTypeEnum.Individual">
+          <MoneyInput
+            v-model="form.tradeAndOtherPayables"
+            :rules="[nonNegative]"
+            label="پرداختی های تجاری و سایر پرداختی ها"
+            variant="outlined"
+            density="comfortable"
+          />
+        </v-col>
+        <v-col cols="12" md="3" v-if="customerType === CustomerTypeEnum.Individual">
+          <MoneyInput
+            v-model="form.receivedFinancialFacilities"
+            :rules="[nonNegative]"
+            label="تسهیلات مالی دریافتی"
+            variant="outlined"
+            density="comfortable"
+          />
+        </v-col>
+        <v-col cols="12" md="3">
+          <v-text-field
+            v-model="form.financialSummaryYear"
+            :rules="[nonNegative]"
+            label="سال خلاصه وضعیت مالی"
+            variant="outlined"
+            density="comfortable"
+          />
+        </v-col>
+        <v-col cols="12" md="3" v-if="customerType === CustomerTypeEnum.Individual">
+          <v-text-field v-model.number="form.activityLicenses" label="مجوزهای فعالیت" variant="outlined" density="comfortable" />
+        </v-col>
+        <v-col cols="12" md="3">
+          <v-text-field v-model.number="form.ownership" label="مالکیت" variant="outlined" density="comfortable" />
+        </v-col>
+        <v-col cols="12" md="3" v-if="customerType === CustomerTypeEnum.Corporate">
+          <ShamsiDatePicker
+            v-model="form.startCreditActivityDate"
+            label="تاریخ شروع فعالیت اعتباری"
+            variant="outlined"
+            density="comfortable"
+            mode="single"
+            format="YYYY-MM-DD"
+            displayFormat="jYYYY/jMM/jDD"
+            placeholder="تاریخ شروع فعالیت اعتباری را انتخاب کنید"
+            output-format="date-only"
+          />
+        </v-col>
+        <v-col cols="12" md="3" v-if="customerType === CustomerTypeEnum.Corporate">
+          <v-text-field v-model="form.majorShareholders" label="سهامداران / شرکای عمده" variant="outlined" density="comfortable" />
+        </v-col>
+        <v-col cols="12" md="3" v-if="customerType === CustomerTypeEnum.Corporate">
+          <v-text-field v-model="form.boardMembers" label="اعضای هیئت مدیره و مدیرعامل" variant="outlined" density="comfortable" />
+        </v-col>
+        <v-col cols="12" md="3" v-if="customerType === CustomerTypeEnum.Corporate">
+          <v-text-field
+            v-model.number="form.paidUpCapitalPercentage"
+            type="number"
+            min="0"
+            max="100"
+            step="0.01"
+            :rules="[percentage]"
+            label="درصد پرداخت‌شده سرمایه"
+            variant="outlined"
+            density="comfortable"
           />
         </v-col>
       </v-row>
@@ -208,133 +237,190 @@
 import { ref, onMounted } from 'vue';
 import { api } from '@/services/api';
 import type { CreditApprovalFinancialSummaryDTO } from '@/types/preApproval/preApprovalTypes';
-import ShamsiDatePicker from '@/components/shared/ShamsiDatePicker.vue';
-
+import { CustomerTypeEnum, type CustomerType } from '@/types/enums/global';
+import { ShamsiDatePicker, MoneyInput } from '@amirjalili1374/ui-kit';
 const props = defineProps<{
   cartableId: string;
-  loanRequestId: string;
-  currentStep: number;
-  totalSteps: number;
-  loanRequestTypeOptions?: string[];
 }>();
 
 const formRef = ref();
 const isValid = ref(false);
+const customerType = ref<CustomerType | null>(null);
 
-// Local form data - only updates store on submit
 const form = ref({
-  // تعداد اشتغال موجود
-  employmentCount: null,
-  // صادرات
-  exportValue: null,
-  // درآمدهای عملیاتی
-  operatingRevenue: null,
-  // بهای تمام شده درآمدهای عملیاتی
-  operatingCosts: null,
-  // خرید کالا
-  goodsPurchased: null,
-  // سود عملیاتی
-  operatingProfit: null,
-  // سود (زیان) خالص
-  netProfit: null,
-  // نسبت جاری
-  currentRatio: null,
-  // نسبت آتی
-  otherRatio: null,
-  // دریافتی های تجاری و غیرتجاری
-  tradeReceivables: null,
-  // موجودی مواد و كالا
-  inventoryValue: null,
-  // جمع کل دارایی‌ها
-  totalAssets: null,
-  // جمع حقوق صاحبان سهام
-  shareholdersEquity: null,
-  // سود (زیان) انباشته
-  retainedEarnings: null,
-  // نسبت بدهی
-  debtRatio: null,
-  // چک برگشتی نزد سیستم بانکی
+  employmentCount: null as number | null,
+  exportValue: null as number | null,
+  operatingRevenue: null as number | null,
+  operatingCosts: null as number | null,
+  goodsPurchased: null as number | null,
+  operatingProfit: null as number | null,
+  netProfit: null as number | null,
+
+  currentRatio: null as number | null,
+  otherRatio: null as number | null,
+
+  tradeReceivables: null as number | null,
+  inventoryValue: null as number | null,
+  totalAssets: null as number | null,
+  shareholdersEquity: null as number | null,
+  retainedEarnings: null as number | null,
+
+  debtRatio: null as number | null,
+
   hasReturnedChecks: false,
-  // مانده ضمانتنامه‌های صادره نزد سیستم بانکی در حال حاضر
-  guaranteeOutstanding: null,
-  // مانده گشایش اعتبار اسنادی نزد سیستم بانکی در حال حاضر
-  creditOutstanding: null,
-  // مانده بدهی نزد سیستم بانکی در حال حاضر
-  debtOutstanding: null,
-  // بازدید
-  lastVisit: ''
+
+  guaranteeOutstanding: null as number | null,
+  creditOutstanding: null as number | null,
+  debtOutstanding: null as number | null,
+
+  netSales: null as number | null,
+  tradeAndOtherPayables: null as number | null,
+  receivedFinancialFacilities: null as number | null,
+  financialSummaryYear: null as number | null,
+
+  activityLicenses: '',
+  ownership: '',
+
+  lastVisit: '',
+
+  startCreditActivityDate: null as string | null,
+  majorShareholders: '',
+  boardMembers: '',
+  paidUpCapitalPercentage: null as number | null
 });
 
-const nonNegative = (v: any) => v == null || v === '' || Number(v) >= 0 || 'باید ≥ 0 باشد';
-const ratio = (v: any) => v == null || v === '' || (Number(v) >= 0 && Number(v) <= 9999) || 'مقدار نامعتبر';
+const nonNegative = (v: unknown) => {
+  if (v === null || v === undefined || v === '') return true;
+
+  let num: number;
+
+  if (typeof v === 'number') {
+    num = v;
+  } else {
+    const cleaned = String(v).replace(/,/g, '');
+    num = Number(cleaned);
+  }
+
+  return (!isNaN(num) && num >= 0) || 'باید ≥ 0 باشد';
+};
+
+const ratio = (v: number | null) => v === null || (v >= 0 && v <= 9999) || 'مقدار نامعتبر';
+const percentage = (v: number | null) => v === null || (v >= 0 && v <= 100) || 'درصد باید بین ۰ تا ۱۰۰ باشد';
 
 onMounted(async () => {
   try {
     const res = await api.cartable.getCreditApproval(props.cartableId);
+
     if (res?.status === 200 && res.data) {
-      // Populate local form with store data
-      const financialData = res.data.creditApprovalFinancialSummaryDTO;
-      if (financialData) {
+      customerType.value = res.data.customerType ?? null;
+
+      const d = res.data.creditApprovalFinancialSummaryDTO;
+
+      if (d) {
         form.value = {
-          employmentCount: financialData.employmentCount || null,
-          exportValue: financialData.exportValue || null,
-          operatingRevenue: financialData.operatingRevenue || null,
-          operatingCosts: financialData.operatingCosts || null,
-          goodsPurchased: financialData.goodsPurchased || null,
-          operatingProfit: financialData.operatingProfit || null,
-          netProfit: financialData.netProfit || null,
-          currentRatio: financialData.currentRatio || null,
-          otherRatio: financialData.otherRatio || null,
-          tradeReceivables: financialData.tradeReceivables || null,
-          inventoryValue: financialData.inventoryValue || null,
-          totalAssets: financialData.totalAssets || null,
-          shareholdersEquity: financialData.shareholdersEquity || null,
-          retainedEarnings: financialData.retainedEarnings || null,
-          debtRatio: financialData.debtRatio || null,
-          hasReturnedChecks: financialData.hasReturnedChecks || false,
-          guaranteeOutstanding: financialData.guaranteeOutstanding || null,
-          creditOutstanding: financialData.creditOutstanding || null,
-          debtOutstanding: financialData.debtOutstanding || null,
-          lastVisit: financialData.lastVisit || ''
+          employmentCount: d.employmentCount ?? null,
+          exportValue: d.exportValue ?? null,
+          operatingRevenue: d.operatingRevenue ?? null,
+          operatingCosts: d.operatingCosts ?? null,
+          goodsPurchased: d.goodsPurchased ?? null,
+          operatingProfit: d.operatingProfit ?? null,
+          netProfit: d.netProfit ?? null,
+
+          currentRatio: d.currentRatio ?? null,
+          otherRatio: d.otherRatio ?? null,
+
+          tradeReceivables: d.tradeReceivables ?? null,
+          inventoryValue: d.inventoryValue ?? null,
+          totalAssets: d.totalAssets ?? null,
+          shareholdersEquity: d.shareholdersEquity ?? null,
+          retainedEarnings: d.retainedEarnings ?? null,
+
+          debtRatio: d.debtRatio ?? null,
+
+          hasReturnedChecks: d.hasReturnedChecks ?? false,
+
+          guaranteeOutstanding: d.guaranteeOutstanding ?? null,
+          creditOutstanding: d.creditOutstanding ?? null,
+          debtOutstanding: d.debtOutstanding ?? null,
+
+          lastVisit: d.lastVisit ?? null,
+
+          netSales: d.netSales ?? null,
+          tradeAndOtherPayables: d.tradeAndOtherPayables ?? null,
+          receivedFinancialFacilities: d.receivedFinancialFacilities ?? null,
+          financialSummaryYear: d.financialSummaryYear ?? null,
+          activityLicenses: d.activityLicenses ?? '',
+          ownership: d.ownership ?? '',
+
+          startCreditActivityDate: d.startCreditActivityDate ?? null,
+          majorShareholders: d.majorShareholders ?? '',
+          boardMembers: d.boardMembers ?? '',
+          paidUpCapitalPercentage: d.paidUpCapitalPercentage ?? null
         };
       }
-
-      console.log('Credit approval data loaded to store and form:', res.data);
     }
   } catch (e) {
-    console.error('Error loading credit approval data:', e);
-  } finally {
+    console.error(e);
   }
 });
 
 const submitData = async () => {
   const result = await formRef.value?.validate();
+
   if (result?.valid === false) return Promise.reject('لطفاً خطاهای فرم را برطرف کنید');
-  try {
-    // Use local form data for submission
-    const payload = {
-      ...form.value,
-      cartableId: parseInt(props.cartableId),
-      // Add required fields with default values
-      createdAt: null,
-      updatedAt: null,
-      createdBy: null,
-      updatedBy: null,
-      id: null
-    } as unknown as CreditApprovalFinancialSummaryDTO;
 
-    // Call saveCreditApproval API
-    const res = await api.cartable.saveCreditApproval(props.cartableId, payload);
+  const payload: CreditApprovalFinancialSummaryDTO = {
+    cartableId: Number(props.cartableId),
 
-    if (res?.status === 200 && res.data) {
-      return Promise.resolve();
-    }
+    employmentCount: form.value.employmentCount,
+    exportValue: form.value.exportValue,
+    operatingRevenue: form.value.operatingRevenue,
+    operatingCosts: form.value.operatingCosts,
+    goodsPurchased: form.value.goodsPurchased,
+    operatingProfit: form.value.operatingProfit,
+    netProfit: form.value.netProfit,
 
-    return Promise.reject('خطا در ثبت اطلاعات');
-  } catch (e) {
-    console.error('Error saving credit approval data:', e);
-    return Promise.reject('خطا در ثبت اطلاعات');
-  }
+    tradeReceivables: form.value.tradeReceivables,
+    inventoryValue: form.value.inventoryValue,
+    totalAssets: form.value.totalAssets,
+    shareholdersEquity: form.value.shareholdersEquity,
+    retainedEarnings: form.value.retainedEarnings,
+
+    guaranteeOutstanding: form.value.guaranteeOutstanding,
+    creditOutstanding: form.value.creditOutstanding,
+    debtOutstanding: form.value.debtOutstanding,
+
+    currentRatio: form.value.currentRatio,
+    otherRatio: form.value.otherRatio,
+    debtRatio: form.value.debtRatio,
+
+    hasReturnedChecks: form.value.hasReturnedChecks,
+    netSales: form.value.netSales,
+    tradeAndOtherPayables: form.value.tradeAndOtherPayables,
+    receivedFinancialFacilities: form.value.receivedFinancialFacilities,
+    financialSummaryYear: form.value.financialSummaryYear,
+    activityLicenses: form.value.activityLicenses,
+    ownership: form.value.ownership,
+
+    lastVisit: form.value.lastVisit,
+
+    startCreditActivityDate: form.value.startCreditActivityDate,
+    majorShareholders: form.value.majorShareholders,
+    boardMembers: form.value.boardMembers,
+    paidUpCapitalPercentage: form.value.paidUpCapitalPercentage,
+
+    createdAt: null,
+    updatedAt: null,
+    createdBy: null,
+    updatedBy: null,
+    id: null
+  };
+
+  const res = await api.cartable.saveCreditApproval(props.cartableId, payload);
+
+  if (res?.status === 200) return Promise.resolve();
+
+  return Promise.reject('خطا در ثبت اطلاعات');
 };
 
 defineExpose({ submitData });

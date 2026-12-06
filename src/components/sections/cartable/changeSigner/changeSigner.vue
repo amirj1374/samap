@@ -1,11 +1,9 @@
 <script setup lang="ts">
-import CustomDataTable from '@/components/shared/CustomDataTable.vue';
-import { ref, h } from 'vue';
-import BaseBreadcrumb from '@/components/shared/BaseBreadcrumb.vue';
-import Reference from '@/components/sections/cartable/reference/Reference.vue';
-import { useRoute } from 'vue-router';
 import SelectSigner from '@/components/sections/cartable/changeSigner/selectSigner/SelectSigner.vue';
+import { CustomDataTable, BaseBreadcrumb } from '@amirjalili1374/ui-kit';
 import { BooleanEnumOptions } from '@/types/enums/global';
+import { h, ref } from 'vue';
+import { useRoute } from 'vue-router';
 
 const { id } = useRoute().params;
 const breadcrumbs = ref([
@@ -26,19 +24,19 @@ const header = ref([
     title: 'نام امضا دار',
     key: 'name',
     sortable: true,
-    editable: true,
+    editable: true
   },
   {
     title: 'توضیحات',
     key: 'comment',
     sortable: true,
-    editable: true,
+    editable: true
   },
   {
     title: 'نام اقدام',
     key: 'actionTypeName',
     sortable: true,
-    editable: true,
+    editable: true
   },
   {
     title: 'وضعیت اقدام',
@@ -47,7 +45,7 @@ const header = ref([
     editable: true,
     translate: true,
     options: BooleanEnumOptions
-  },
+  }
 ]);
 
 const tableRef = ref();
@@ -63,7 +61,7 @@ function handleChangeSignerSuccess() {
   <div class="upload-form">
     <CustomDataTable
       ref="tableRef"
-      :apiResource="`cartable/${id}/signer`"
+      :apiResource="`/back/api/v1/cartable/${id}/signer`"
       :headers="header"
       :height="550"
       :auto-fetch="true"
@@ -72,8 +70,11 @@ function handleChangeSignerSuccess() {
       :custom-actions="[
         {
           title: '⚙️ تغییر امضا دار',
-          component: (props) => h(SelectSigner, { ...props, id: id, onSuccess: handleChangeSignerSuccess }),
-        },
+          component: (props: any) => h(SelectSigner, { ...props, id: id, onSuccess: handleChangeSignerSuccess }),
+          condition: (item: any) => {
+            return item.actionType !== 'AGREED' && item.actionType !== 'DISAGREED';
+          }
+        }
       ]"
     />
   </div>
